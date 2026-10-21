@@ -62,6 +62,38 @@ Hapa nodes power AI agents and avatar-agents that build new nodes and enhance ex
 
 Humans and AIs use Hapa Cards to discuss, ideate, prototype, and deploy increasingly complex workflows through a playable, card-collecting mechanic. Collaboration history, skills, work artifacts, and canonical decisions are stored in [hapa-second-brain](https://github.com/calderwong/hapa-second-brain), enriched into [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) entries, and converted back into cards. Avatar-agents can also be combined or specialized into purpose-built identities with their own storage, lore, canon, card decks, skills, and protocols.
 
+## Setup and prerequisites
+
+Choose the surface you need before installing dependencies:
+
+- Read this Markdown and the owning node's docs with no app installation.
+- Open `site/index.html` for the static front door, or use the Website section's
+  loopback Python server. Browser/external asset availability is separate from
+  local-source availability; static viewing does not start sibling nodes.
+- Use Node 18 or newer for the core CLI and Node-only smoke paths; service
+  probes use the built-in `fetch`. The [package manifest](package.json) defines
+  these scripts. Electron is not needed for `npm run check`, `smoke:cli` or
+  `smoke:desktop`; the last name runs the feature spine in Node.
+- For the optional Electron window, prepare the declared desktop dependencies
+  with `npm ci` when a lockfile is present, then `npm run desktop`. Dependency
+  preparation can download Electron and is separate from reading docs or
+  checking the CLI. Follow the locked desktop toolchain requirements rather
+  than assuming the CLI's minimum Node version covers every desktop package.
+
+This historical checkout can live outside Desktop. Inspect the root defaults
+in [the feature spine](electron/hapa-local.js), and set `HAPA_DESKTOP_ROOT`,
+`HAPA_DOCUMENTS_ROOT` or specific owner-root overrides only to verified existing
+locations. Missing wiki, song or asset roots should remain explicit; do not
+create substitutes or launch the fleet to make inventory checks look complete.
+Directory counts elsewhere in this checkout are historical inventory references,
+not a fresh account-wide or runtime-health census.
+
+Start with read-only CLI health/capabilities. `serve-api` starts a listener;
+`flow-explainer` without `--dry-run` writes owning wiki/generated records. Those
+are distinct operating actions, not dependency-setup checks. See the
+[CLI contract](docs/CLI.md), [desktop guide](docs/NODE_SPACE_DESKTOP.md) and
+[parity limits](docs/FEATURE_PARITY.md) before using them.
+
 ## Start here
 
 If you are new to Hapa, read in this order:
