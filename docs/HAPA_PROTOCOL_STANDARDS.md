@@ -2,6 +2,10 @@
 
 This is the app-facing implementation summary for the canonical wiki page at `$HAPA_DESKTOP_ROOT/Hapa_Worldbuilding_Wiki/Operations/Hapa Protocol Standards.md`.
 
+## Base Hapa Node Standard — 2026-11-27 addition
+
+CJ has selected Hapa Second Brain as the custodian of the new [Base Hapa Node Standard](HAPA_NODE.md). Its [initial draft](standards/base-hapa-node/0.1.0-draft.1/STANDARD.md) formalizes the seven node obligations, including the shared I/O Bar; its governance profile specifies recurring checks and syndication. This ownership rule applies to that standard only. The older summary below remains context for existing protocols and Wiki-owned domain canon. Current publication is source-only, with live Second Brain ingestion and automated distribution pending the owner handoff.
+
 ## Purpose
 
 Hapa protocol standards make a capability behave consistently across UI, API, CLI, agent harnesses, node-to-node flows, and durable memory. A standard is complete when it has a source of truth, a feature spine, parity expectations, a testable success output, and a writeback path into the wiki, Second Brain, or app protocol storage.
@@ -70,3 +74,4 @@ Hapa protocol standards make a capability behave consistently across UI, API, CL
 - Protocol Card library: `$HAPA_DESKTOP_ROOT/hapa/site/generated/protocol-cards/protocol-card-library.json`
 - Registry: `$HAPA_DESKTOP_ROOT/hapa/docs/PROCESS_FLOW_EXPLAINER_REGISTRY.md`
 - Second Brain article: `hapa-protocol-standards`
+

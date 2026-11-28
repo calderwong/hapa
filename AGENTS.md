@@ -85,3 +85,8 @@ Canonical records:
 - The API surface is Electron IPC plus the local CommonJS module, with an opt-in read-only loopback HTTP service via `npm run api`. `docs/FEATURE_PARITY.md` tracks the remaining service-manifest and UI docs gaps.
 - The static front-door site includes safe Markdown/repo rendering. The Node Space Electron shell still needs an explicit in-app Docs/README panel before full UI docs compliance can be claimed.
 - Many capabilities depend on sibling roots such as `Hapa_Worldbuilding_Wiki`, `.Overwatch`, `hapa-song-registry`, and `hapa-dev-proto`; missing roots should be reported truthfully instead of hidden.
+
+
+## Base Hapa Node Standard adoption
+
+Read [docs/HAPA_NODE.md](docs/HAPA_NODE.md) and [hapa-standard.json](hapa-standard.json) for the versioned Base Node target and current gaps. Keep the normative mirror byte-identical; local choices belong in the adoption record. Preserve actual identities, owner boundaries and the current selected implementation work. Do not infer conformance, live registration, memory ingestion or scheduler activation from these source files.
