@@ -275,6 +275,21 @@ For local operators, deeper canon routes such as Canon, Cards, Systems, Names, D
 
 See `docs/WIKI_EXPANSION_MAP.md` for a longer routing table.
 
+## Local setup prerequisites
+
+Read the source documentation in any Markdown reader. For the static website
+preview, use the Python 3 command under [Website](#website). The Electron
+Node Space and optional loopback HTTP API are separate surfaces.
+
+Use Node.js 18 or newer for the standard-library CLI. Running
+`node bin/hapa-node-space.js help` does not require the desktop dependencies.
+Use `npm ci` to install the locked Electron dependency if you intend to run
+`npm run desktop`.
+
+Before local probes or writes, check the documented `HAPA_*_ROOT` overrides and
+resolved roots. The default paths may point at sibling Desktop checkouts.
+Dated maps and audits describe the scope and time of their evidence.
+
 ## How to use this repository
 
 For a human collaborator:
