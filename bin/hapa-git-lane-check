@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Compare one declared Hapa lane against its canonical remote. Read-only."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument("--repo", required=True, help="Owner/repository from the approved registry")
+p.add_argument("--board", required=True, help="Existing owner-visible board card ID")
+p.add_argument("--branch", required=True, help="Declared lane branch, not inferred")
+p.add_argument("--remote", default="origin")
+p.add_argument("--base", default="main")
+p.add_argument("--cwd", default=".")
+a = p.parse_args()
+out = dict(repository=a.repo, board=a.board, branch=a.branch, base=a.base)
+env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+def git(*argv):
+    r = subprocess.run(["git", "-C", a.cwd, *argv], capture_output=True,
+                       text=True, env=env, timeout=25)
+    if r.returncode:
+        raise RuntimeError("git_" + argv[0] + "_failed")
+    return r.stdout.strip()
+def stop(code):
+    out.update(status=code, next="Record this exact state on the existing board. Fix or reconcile in the canonical repo. Do not create a replacement checkout, repo, or demo.")
+    print(json.dumps(out, sort_keys=True))
+    raise SystemExit(2)
+try:
+    if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", a.repo):
+        stop("invalid_repo_identity")
+    if not a.board.strip() or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", a.remote):
+        stop("invalid_board_or_remote")
+    for name in (a.branch,a.base):
+        git("check-ref-format", "refs/heads/" + name)
+    valid = re.compile(r"^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)" + re.escape(a.repo) + r"(?:\.git)?/?$", re.I)
+    for direction in ([], ["--push"]):
+        urls = git("remote", "get-url", *direction, "--all", a.remote).splitlines()
+        if len(urls) != 1 or not valid.fullmatch(urls[0]):
+            stop("wrong_or_multiple_remote_destinations")
+    out["head"] = git("rev-parse", "HEAD")
+    try:
+        out["checkout_branch"] = git("symbolic-ref", "--short", "HEAD")
+    except RuntimeError:
+        stop("detached_head")
+    if out["checkout_branch"] != a.branch:
+        stop("wrong_checkout_branch")
+    out["dirty"] = bool(git("status", "--porcelain", "--untracked-files=normal"))
+    def remote_id(ref):
+        return git("ls-remote", "--refs", a.remote, "refs/heads/" + ref).split()[0:1]
+    lane = remote_id(a.branch)
+    base = lane if a.branch == a.base else remote_id(a.base)
+    if not base:
+        stop("canonical_base_missing")
+    out["remote_base_sha"] = base[0]
+    if not lane:
+        stop("lane_branch_not_checkpointed")
+    out["remote_lane_sha"] = lane[0]
+    def counts(sha):
+        try:
+            v = git("rev-list", "--left-right", "--count", out["head"] + "..." + sha).split()
+            return [int(i) for i in v]
+        except RuntimeError:
+            stop("fetch_required_for_comparison")
+    out["lane_local_ahead_behind"] = counts(lane[0])
+    out["base_local_ahead_behind"] = counts(base[0])
+    if all(out["lane_local_ahead_behind"]):
+        stop("lane_diverged")
+    if out["lane_local_ahead_behind"] != [0, 0]:
+        stop("lane_checkpoint_mismatch")
+    if out["base_local_ahead_behind"][1]:
+        stop("lane_base_advanced")
+    if out["dirty"]:
+        stop("uncheckpointed_working_tree")
+    out["status"] = "verified"
+    print(json.dumps(out, sort_keys=True))
+except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+    stop(str(e) if isinstance(e, RuntimeError) else "readback_unavailable")
