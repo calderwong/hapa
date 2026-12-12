@@ -58,7 +58,7 @@ function capabilities() {
         markdownViewer: 'site/app.js renders wiki/repo Markdown snapshots with escaped HTML; Node Space desktop docs surface remains a documented gap.',
       },
     },
-    commands: ['health', 'capabilities', 'context', 'nodes', 'music', 'ships', 'services', 'provider-costs', 'flow-explainer', 'serve-api', 'help'],
+    commands: ['health', 'capabilities', 'start', 'context', 'nodes', 'music', 'ships', 'services', 'provider-costs', 'flow-explainer', 'serve-api', 'help'],
   };
 }
 
@@ -98,6 +98,8 @@ Commands:
   provider-costs  Provider/local compute cost survey from the Second Brain
   flow-explainer  Create a flow explainer record
   serve-api       Start read-only loopback HTTP API
+  start           Review Hapa implementation sources (docs/HAPA_START.md)
+  context --continue TASK RECEIPT   Verify pickup before loading context
   help            Show this help
 
 provider-costs flags:
@@ -205,7 +207,23 @@ async function main() {
   if (command === 'health') return asJson(health());
   if (command === 'capabilities') return asJson(capabilities());
 
-  if (command === 'context') return asJson(local.getContext());
+  if (command === 'start' || (command === 'context' && args.includes('--continue'))) {
+    const continuation = command === 'context';
+    const argv = continuation ? ['continue', ...args.slice(1)] : ['start', ...args];
+    const env = Object.fromEntries(['PATH','HOME','GH_CONFIG_DIR','GH_TOKEN','GITHUB_TOKEN','SSH_AUTH_SOCK']
+      .filter(key => process.env[key]).map(key => [key,process.env[key]]));
+    const result = require('node:child_process').spawnSync('python3',
+      ['-I','-B',require('node:path').join(__dirname,'hapa-start.py'), ...argv],
+      {env,encoding:'utf8',timeout:145000,maxBuffer:1024*1024});
+    let entry = {ready:false,reason:'entry_unavailable'};
+    try { entry = JSON.parse(result.stdout); } catch {}
+    if (result.status !== 0 || (continuation && entry.ready !== true)) {
+      process.exitCode = 2;
+      return asJson({...entry,ready:false});
+    }
+    return asJson(continuation ? {...local.getContext(),hapaStart:entry} : entry);
+  }
+  if (command === 'context') return asJson({...local.getContext(),hapaStart:{ready:false,reason:'discovery_only'}});
   if (command === 'nodes') return asJson(local.getContext().nodes);
   if (command === 'music') return asJson(local.getMusicLibrary());
   if (command === 'ships') return asJson(local.getShipAssets());
