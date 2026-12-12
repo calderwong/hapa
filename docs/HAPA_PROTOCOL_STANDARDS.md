@@ -10,6 +10,10 @@ CJ has selected Hapa Second Brain as the custodian of the new [Base Hapa Node St
 
 Hapa protocol standards make a capability behave consistently across UI, API, CLI, agent harnesses, node-to-node flows, and durable memory. A standard is complete when it has a source of truth, a feature spine, parity expectations, a testable success output, and a writeback path into the wiki, Second Brain, or app protocol storage.
 
+## Action Capture extension
+
+Use the [Hapa Action Capture standard draft](standards/action-capture/v0.1-draft/STANDARD.md) to make demo clips repeatable from the existing action catalog. Capture adds to UI/API/CLI/desktop and telemetry; it does not redefine them or certify current nodes.
+
 ## Core Standards
 
 - Source truth hierarchy: live source and endpoints first, wiki canon second, `.Overwatch` ops evidence third, Node Space/front-door routing fourth, Second Brain retrieval and enrichment as the connection layer.

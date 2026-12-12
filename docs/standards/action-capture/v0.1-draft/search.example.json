@@ -1,0 +1,56 @@
+{
+  "contract": "hapa.action-capture.recipe/v0.1",
+  "node": "hapa-raw-library-intelligence",
+  "action": "catalog.search",
+  "revision": 1,
+  "surface": "web",
+  "kind": "synthetic",
+  "fixture": {
+    "ref": "fixtures/demo-synthetic-search.json",
+    "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "seed": 417
+  },
+  "profile": "web-silent-720p30-v1",
+  "reset": "dispose-isolated-home-and-catalog",
+  "startChecks": [
+    "catalog.fixture.ready",
+    "search.input.visible"
+  ],
+  "beats": [
+    {
+      "phase": "before",
+      "binding": "search.input",
+      "ready": "catalog.fixture.ready",
+      "holdMs": 1200,
+      "timeoutMs": 5000,
+      "caption": "Start in a catalog with one sample image."
+    },
+    {
+      "phase": "do",
+      "binding": "search.submit-dock-lantern",
+      "ready": "search.results.one",
+      "holdMs": 700,
+      "timeoutMs": 5000,
+      "caption": "Search for the dock lantern."
+    },
+    {
+      "phase": "result",
+      "binding": "result.open-evidence",
+      "ready": "evidence.synthetic-image-visible",
+      "holdMs": 3500,
+      "timeoutMs": 7500,
+      "caption": "Open the result and inspect its source."
+    }
+  ],
+  "resultChecks": [
+    "search.results.one",
+    "evidence.synthetic-image-visible",
+    "evidence.digest.matches-fixture"
+  ],
+  "inputs": [
+    "rawlib/search",
+    "public/search",
+    "fixtures/demo-synthetic-search.json"
+  ],
+  "audience": "owner-private"
+}

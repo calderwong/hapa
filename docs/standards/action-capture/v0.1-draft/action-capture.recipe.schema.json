@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hapa Action Capture recipe v0.1 draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "node",
+    "action",
+    "revision",
+    "surface",
+    "kind",
+    "fixture",
+    "profile",
+    "reset",
+    "startChecks",
+    "beats",
+    "resultChecks",
+    "inputs",
+    "audience"
+  ],
+  "properties": {
+    "contract": {
+      "const": "hapa.action-capture.recipe/v0.1"
+    },
+    "node": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "surface": {
+      "enum": [
+        "web",
+        "electron-renderer",
+        "native-desktop",
+        "game",
+        "terminal",
+        "inspector"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "synthetic",
+        "replay",
+        "live-approved"
+      ]
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "digest",
+        "seed"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "reset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startChecks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase",
+            "binding",
+            "ready",
+            "holdMs",
+            "timeoutMs"
+          ],
+          "properties": {
+            "phase": {
+              "const": "before"
+            },
+            "binding": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "ready": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "holdMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30000
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120000
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase",
+            "binding",
+            "ready",
+            "holdMs",
+            "timeoutMs"
+          ],
+          "properties": {
+            "phase": {
+              "const": "do"
+            },
+            "binding": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "ready": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "holdMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30000
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120000
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase",
+            "binding",
+            "ready",
+            "holdMs",
+            "timeoutMs"
+          ],
+          "properties": {
+            "phase": {
+              "const": "result"
+            },
+            "binding": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "ready": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "holdMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30000
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120000
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "resultChecks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "audience": {
+      "enum": [
+        "owner-private",
+        "review",
+        "public-eligible"
+      ]
+    }
+  }
+}

@@ -10,6 +10,8 @@ Astra, Sol, and other Hapa coding lanes use the existing node’s canonical GitH
 
 ## Source-of-truth files
 
+- When creating or changing a user-facing action, see the [Action Capture standard draft](docs/standards/action-capture/v0.1-draft/STANDARD.md): one repeatable recording recipe per exposed action, with an explicit evidence state.
+
 - `README.md` — human onboarding map and quickstart.
 - `docs/NODE_MAP.md` — node inventory used by the desktop context loader.
 - `docs/NODE_SPACE_DESKTOP.md` — Node Space desktop behavior and operating notes.
