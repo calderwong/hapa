@@ -30,3 +30,7 @@ Use the maintained front door’s docs/PROTOCOL_AWARENESS.md and Second Brain pr
 ## Authority and version
 
 Use the [protocol summary](HAPA_PROTOCOL_STANDARDS.md), [flow registry](PROCESS_FLOW_EXPLAINER_REGISTRY.md), [node adoption record](../hapa-standard.json), [Base Node 0.1.0-draft.1](https://github.com/calderwong/hapa-second-brain-node/blob/main/docs/standards/base-hapa-node/0.1.0-draft.1/STANDARD.md) and [release registry](https://github.com/calderwong/hapa-second-brain-node/tree/main/docs/standards/base-hapa-node). Second Brain owns that draft and the local node_registration_revisions ledger. The [public directory](https://github.com/calderwong/hapa-awesome/blob/main/data/nodes.json) covers its public subset. Local starter edits cannot revise a pinned specification. Verify the actual owner’s adopted version separately.
+
+## Quest Keeper lifecycle
+
+Resolve the canonical node ID and its existing Quest Keeper board before starting or resuming Hapa work. Record or claim the task on that board; append meaningful progress, blockers, branch/commit, verification and handoff evidence as the work changes. Verify the live card and its link from the overall Quest Keeper view before closing it. If the board or mirror is unavailable, say which check failed and reconcile when available; never create a duplicate or silently mark the work synced. Follow the [Quest Keeper board sync standard](QUEST_KEEPER_BOARD_SYNC.md).
