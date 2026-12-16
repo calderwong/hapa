@@ -34,3 +34,7 @@ Use the [protocol summary](HAPA_PROTOCOL_STANDARDS.md), [flow registry](PROCESS_
 ## Quest Keeper lifecycle
 
 Resolve the canonical node ID and its existing Quest Keeper board before starting or resuming Hapa work. Record or claim the task on that board; append meaningful progress, blockers, branch/commit, verification and handoff evidence as the work changes. Verify the live card and its link from the overall Quest Keeper view before closing it. If the board or mirror is unavailable, say which check failed and reconcile when available; never create a duplicate or silently mark the work synced. Follow the [Quest Keeper board sync standard](QUEST_KEEPER_BOARD_SYNC.md).
+
+## Match human and agent data state
+
+Read [Hapa data-state parity](DATA_STATE_PARITY.md) for tasks that display or publish evidence, metrics or state across surfaces. Record exact readings and stale/offline/archive behavior, and distinguish a remote commit from deployed, rendered and agent-readable results.

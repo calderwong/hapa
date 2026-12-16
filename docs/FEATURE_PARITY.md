@@ -40,3 +40,7 @@ Partial. The CLI gap from the audit is healed with a minimal scriptable CLI back
 - Harden the optional loopback HTTP server with a persistent launch profile, service manifest, and smoke tests for `/health`, `/capabilities`, and `/v1/provider-costs`.
 - Add a first-class Docs/README panel to `site/node-space.html` / `site/node-space.js` with provenance, raw/open/copy affordances, and safe Markdown rendering.
 - Add automated static DOM smoke tests for the static Markdown reader and Node Space Docs panel once implemented.
+
+## Data-state parity
+
+Feature presence is not data parity. Verify [shared reading semantics and release receipts](DATA_STATE_PARITY.md) separately. The existing matrix does not certify them.
