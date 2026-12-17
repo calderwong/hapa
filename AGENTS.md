@@ -4,6 +4,8 @@
 
 Astra, Sol, and other Hapa coding lanes use the existing node’s canonical GitHub repository. Use one named task branch based on that repo’s current main; never create a second repo, detached demo, or invisible local line to get around a remote issue. At start, resume, and handoff, follow [Git and Remote First](docs/GIT_REMOTE_FIRST.md). The Git lane check and its board receipt are required before calling work synced or done. Promptly surface material divergence to the owner, with exact status and next action. This is not authority to publish private material.
 
+For a genuinely new standalone Hapa project, provision exactly one **private GitHub mirror** and verify the first safe commit before implementation. For a new feature, prototype, or demo inside an existing node, use that node’s repo. If GitHub is unavailable, record the unmirrored state and next retry on the task, then reconcile when access returns.
+
 ## Repo role
 
 `$HAPA_DESKTOP_ROOT/hapa` is the Hapa front-door and Node Space desktop host. It is an active local node app, but it is mostly an orientation/documentation shell plus an Electron desktop surface that reads other Hapa roots. It is not the owning source repo for every Hapa node.
