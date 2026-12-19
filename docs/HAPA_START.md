@@ -38,3 +38,5 @@ Resolve the canonical node ID and its existing Quest Keeper board before startin
 ## Match human and agent data state
 
 Read [Hapa data-state parity](DATA_STATE_PARITY.md) for tasks that display or publish evidence, metrics or state across surfaces. Record exact readings and stale/offline/archive behavior, and distinguish a remote commit from deployed, rendered and agent-readable results.
+
+For durable records and references, follow [Record Identity: Assign Once and Lock](RECORD_IDENTITY.md). Preserve issued IDs through imports, corrections, rebuilds, and restores.

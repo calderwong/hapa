@@ -31,6 +31,10 @@ Hapa protocol standards make a capability behave consistently across UI, API, CL
 - Sequential pass triad: use For The Throat for fast acceptable output, Every Which Way for alternatives and appendable lanes, and With Flair for production value and teaching.
 - Protocol Cards: promote reusable protocols into card records with source context, mechanics, record rules, and Second Brain retrieval hooks.
 
+## Mandatory record identity
+
+Use the [Record Identity protocol](RECORD_IDENTITY.md): assign canonical identifiers once and lock them. Never calculate them from data or regenerate issued identities during import, rebuild, repair, or migration.
+
 ## Incremental Adoption Cases
 
 1. Node app minimum: README, AGENTS.md, docs viewer, `/health`, `/capabilities`, CLI health/capabilities, and feature parity matrix.
