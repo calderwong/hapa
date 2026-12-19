@@ -6,6 +6,10 @@ Astra, Sol, and other Hapa coding lanes use the existing node’s canonical GitH
 
 For a genuinely new standalone Hapa project, provision exactly one **private GitHub mirror** and verify the first safe commit before implementation. For a new feature, prototype, or demo inside an existing node, use that node’s repo. If GitHub is unavailable, record the unmirrored state and next retry on the task, then reconcile when access returns.
 
+## Hapa record identity
+
+All durable IDs are assigned once and locked. Never derive or recalculate a canonical ID from record data. Follow the [Record Identity protocol](docs/RECORD_IDENTITY.md) before changing ingestion, schema, lineage, indexing, or migration.
+
 ## Repo role
 
 `$HAPA_DESKTOP_ROOT/hapa` is the Hapa front-door and Node Space desktop host. It is an active local node app, but it is mostly an orientation/documentation shell plus an Electron desktop surface that reads other Hapa roots. It is not the owning source repo for every Hapa node.
