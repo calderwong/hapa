@@ -31,6 +31,47 @@ Hapa protocol standards make a capability behave consistently across UI, API, CL
 - Sequential pass triad: use For The Throat for fast acceptable output, Every Which Way for alternatives and appendable lanes, and With Flair for production value and teaching.
 - Protocol Cards: promote reusable protocols into card records with source context, mechanics, record rules, and Second Brain retrieval hooks.
 
+## Desktop window and local browser access
+
+Every Hapa application must let people do the same work in its own desktop
+window and in a regular browser tab. People should be able to choose either
+client, switch between them and continue with the same saved work.
+
+- **Desktop.** The application owns a window that embeds the working interface
+  using Electron or an equivalent desktop framework. A launcher, shortcut,
+  browser popup or browser app mode alone fails this requirement.
+- **Browser.** Document how to start or reuse the local service and open its
+  loopback address in a regular browser while the desktop app is closed. The
+  browser must remain usable when the desktop app quits.
+- **Shared service.** Both clients use one authoritative service, capability
+  contract and record history. Keep identity, keys and durable data under the
+  service owner's control, independent of either client's cache or lifetime.
+  Starting the second client must reuse the running service. Document how to
+  check, stop and restart it independently.
+- **Access and recovery.** Give each client its own bounded authenticated
+  session. Enforce the same permissions and validation for the same operator,
+  including API and CLI access. Validate the loopback host and origin, protect
+  writes against cross-site requests and keep credentials out of URLs, page
+  scripts and logs. Show progress, failures and recovery steps in both clients.
+  Reconcile uncertain writes before retrying.
+
+### Acceptance checks
+
+1. Launch the desktop app without opening an external browser. Complete a real
+   task inside its window. Quit the app, open the local address in an ordinary
+   browser and complete the same task there.
+2. With both clients open, save in one and reopen in the other. Reverse the
+   direction. Check the record ID, revision and content after each save.
+   For read-only capabilities compare the same query, source revision and result.
+3. Close the window, quit the app and close the browser separately. Verify that
+   the remaining client keeps working and that reopening reuses one service.
+   Exercise an expired session and an explicit service stop and restart.
+   Confirm visible recovery, preserved records and no duplicate writes.
+4. Record the platform, source revision, build, observed results and gaps for
+   each client. Report source runs and installed packages separately. Verify
+   the actual distributed artifact before claiming packaged support. Keep
+   technical verification and human acceptance separate.
+
 ## Mandatory record identity
 
 Use the [Record Identity protocol](RECORD_IDENTITY.md): assign canonical identifiers once and lock them. Never calculate them from data or regenerate issued identities during import, rebuild, repair, or migration.
