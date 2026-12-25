@@ -28,6 +28,8 @@ A file does not become data because it stands on this Mac, names Calder, was wri
    "a commit does not authorize a push" are not reasons. If you find such a line, take it out and link this page.
 6. **An old history that holds private data** is not pushed and not rewritten: its present content goes out as a new commit on
    top of what GitHub has, and the old line stays here under `archive/`.
+7. **Not ours to give away is data.** Bought asset packs, and work of other people without a licence that allows it, stay out of
+   Git like a database. Name them, say where they come from, and let the next person get their own.
 
 Still a decision of Calder's, because each of them is a new act and no update: making a repository public or private, creating
 a public repository, a release or a deployment that is not automatic, rewriting or deleting history, spending, and writing to
@@ -62,6 +64,7 @@ Each node that keeps data says once, in `.hapa/sync.json`, what may happen to ea
   propose the obvious one, say it in one line, and Calder changes it if it is wrong.
 - Data does not have to be complete or current in public, and may be abbreviated. Code and documentation must be both.
 - Keys are always `stays`, in every node, whatever its file says.
+- An example in use: [the Second Brain](https://github.com/calderwong/hapa-second-brain-node/blob/main/.hapa/sync.json).
 - "Stays" is about sending. It never makes a number smaller: see “Nothing is left out of a count without Calder's word” in
   [Hapa Protocol Standards](HAPA_PROTOCOL_STANDARDS.md).
 
@@ -69,8 +72,10 @@ Each node that keeps data says once, in `.hapa/sync.json`, what may happen to ea
 
 `overwatch sync` in the Hapa Overwatch Dashboard shows, for every repository on this Mac, what is on GitHub, what is not, and why.
 The dashboard goes round by itself about every half hour while it runs: it fetches, looks for keys and for data, and pushes whatever
-is a plain step forward. It never forces, merges, commits, creates a repository or changes who can see one. What it cannot do alone,
-two lines that both went on, is listed for whoever works on that node, and not for Calder.
+is a plain step forward. A branch with a key or with data in it waits, with the reason beside it, until whoever committed it takes that one
+file out, the same day. A line that shares no history with a public repository is never pushed by itself. It never forces, merges, commits, creates a repository or changes who can see one. What it cannot do alone,
+two lines that both went on, is listed for whoever works on that node, and not for Calder. `overwatch sync join FOLDER` puts them
+together without touching anybody's open files.
 
 It is the net below you, not your way of pushing: push when you commit.
 
