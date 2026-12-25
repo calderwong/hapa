@@ -383,6 +383,29 @@ a node had no article because nobody had asked for one: “I shouldn't have to a
 one--make that protocol, tell overwatch, then audit all other nodes that don't have wiki
 articles and plug those gaps”.
 
+## A card named to Calder is a link — 2026-12-25
+
+Calder has more than 270 boards. A bare “HU-122” has to be searched for by hand.
+
+1. **Whenever you name a card to Calder, its id is the link that opens it**: in a chat, a report, a handover, a question,
+   an answer in Talk. In a list or a table too, and every time a card is what the sentence is about.
+
+   `[HU-122](http://127.0.0.1:5188/#/review/hapa-umbra/HU-122)`, that is `#/review/BOARD/CARD` on the Overwatch Dashboard.
+   It opens the card in whichever column it lies.
+2. **Look the board up, never guess it.** `overwatch link HU-122 WAY-15` looks through every board and prints the finished
+   links; in full `node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs link HU-122`. Without the command, `GET http://127.0.0.1:5188/v1/cards/BOARD/CARD` says whether the link is right. The board's id
+   counts, not its name: `hapa-app-hapa-wilds`, not `hapa-wilds`. Several boards may use the same id; take the one you mean.
+3. **Say in words what the card is.** The link replaces the search, not the sentence.
+4. **A range links its first and its last card.** If there is no such card, say so and do not make up a link.
+5. **Where a link leads nowhere, the plain id stays:** commit messages, code, and pages on GitHub that others read. These
+   links open on this Mac while the dashboard runs.
+
+Calder named cards. Quests have an address as well (`overwatch link OW-Q36`), and so do conversations
+(`http://127.0.0.1:5188/#/talk/TOPIC`): do the same with them.
+
+Calder, to Emberwatch in Claude Code, December 25, 2026: “Ok when you communicate something "HU-122" make it a hyperlink to
+pull it up on the relevant board for me (and tell overwatch to add that as a protocol update for agents as well”.
+
 ## An ask for approval brings its answer — 2026-12-24
 
 Calder on December 24, 2026: “if things are asking for human approval, make sure

@@ -164,6 +164,14 @@ Whoever makes a node, or takes one over, writes its Wiki article in the same wor
 Brain, without asking Calder. Writing is not publishing. The rule: [Hapa Protocol Standards](HAPA_PROTOCOL_STANDARDS.md),
 same heading. What is missing: `bin/hapa-wiki-gaps`.
 
+## A card named to Calder is a link — 2026-12-25
+
+Whenever you name a card to Calder, make its id the link that opens it:
+`[HU-122](http://127.0.0.1:5188/#/review/hapa-umbra/HU-122)`. The command
+`node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs link HU-122` finds the
+board and prints it; never guess a board id. Quests and conversations the same way.
+The rule: Hapa Protocol Standards, **A card named to Calder is a link**.
+
 ## An ask for approval brings its answer — 2026-12-24
 
 Before asking Calder, name the reason: taste, permission, hands, or two readers who disagree. Without one of them do not
