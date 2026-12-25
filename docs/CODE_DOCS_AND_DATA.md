@@ -28,8 +28,9 @@ A file does not become data because it stands on this Mac, names Calder, was wri
    "a commit does not authorize a push" are not reasons. If you find such a line, take it out and link this page.
 6. **An old history that holds private data** is not pushed and not rewritten: its present content goes out as a new commit on
    top of what GitHub has, and the old line stays here under `archive/`.
-7. **Not ours to give away is data.** Bought asset packs, and work of other people without a licence that allows it, stay out of
-   Git like a database. Name them, say where they come from, and let the next person get their own.
+7. **Not ours to give away stays out of every public repository.** Bought asset packs, and work of other people without a licence
+   that allows it: name them, say where they come from, and let the next person get their own. A private home may hold them, named
+   the same way.
 
 Still a decision of Calder's, because each of them is a new act and no update: making a repository public or private, creating
 a public repository, a release or a deployment that is not automatic, rewriting or deleting history, spending, and writing to
@@ -73,7 +74,9 @@ Each node that keeps data says once, in `.hapa/sync.json`, what may happen to ea
 `overwatch sync` in the Hapa Overwatch Dashboard shows, for every repository on this Mac, what is on GitHub, what is not, and why.
 The dashboard goes round by itself about every half hour while it runs: it fetches, looks for keys and for data, and pushes whatever
 is a plain step forward. A branch with a key or with data in it waits, with the reason beside it, until whoever committed it takes that one
-file out, the same day. A line that shares no history with a public repository is never pushed by itself. It never forces, merges, commits, creates a repository or changes who can see one. What it cannot do alone,
+file out, the same day. It never forces, never commits in
+anybody's folder, never creates a repository or changes who can see one. A line that shares no history with a public repository is
+never pushed as it is: once its present content is out (point 6), what comes after goes out by itself, as one commit on top of GitHub's. What it cannot do alone,
 two lines that both went on, is listed for whoever works on that node, and not for Calder. `overwatch sync join FOLDER` puts them
 together without touching anybody's open files.
 
