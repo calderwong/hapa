@@ -5,7 +5,7 @@ description: Start or resume Hapa tasks only. Ground the current context, identi
 
 Read the owner front door’s docs/HAPA_SHARED_GROUNDING.md and docs/AGENT_START.md first. Follow docs/PROTOCOL_AWARENESS.md for this agent, instance, context epoch and exact revisions. Reset the epoch after uncertain retention. If absent, resolve Second Brain articles hapa-shared-grounding-v1, hapa-agent-start-v1 and hapa-protocol-awareness-v1. Report unresolved sources.
 
-Name intent, role, current authority and evidence needed. Check actual owner README, AGENTS and task docs, registered node, assignment and board. Follow Git and Remote First for coding. Preserve pauses and private data.
+Name intent, role, current authority and evidence needed. Check actual owner README, AGENTS and task docs, registered node, assignment and board. Run [Git and Remote First](../../docs/GIT_REMOTE_FIRST.md) before implementation: existing node = existing repo; genuinely new standalone work = one private GitHub repo with a verified first source commit. Recheck at resume, checkpoint and handoff. Preserve pauses and private data.
 
 Use the [managed entry](../../docs/HAPA_START.md) for implementation pickup. Resolve this skill’s real path inside the installed front door. Review all named sources before acknowledgment. Continue only the verified lane. Put specific gaps and next actions on its board. Keep other lanes moving.
 
