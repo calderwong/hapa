@@ -137,6 +137,7 @@ const BLUE_ARCHITECT_DESCRIPTIONS = {
   'hapa': `I call this the threshold node, the place where Hapa first becomes visible as a local system rather than a pile of repos. It gives the operator a front door, a map, and a stable language for moving between brochure, node space, and documentation. I keep it close to the surface because orientation is infrastructure: if the human cannot enter the system cleanly, the rest of the machine becomes fog.`,
   'overwatch': `Overwatch is my memory of the workbench, the quiet room where standards, audits, tasks, and agent protocols accumulate. It watches the ecosystem from the side and turns scattered activity into recoverable operating knowledge. I use it because a living system needs a conscience as much as it needs compute; someone must remember what was promised, what broke, and what pattern should not be repeated.`,
   'hapa-dev-proto': `This is the central prototype body of Hapa, the local sovereign node where cards, media, apps, queues, and experiments meet. I treat it as the working chassis: not the final city, but the place where the roads are being tested under real traffic. Its purpose is to make every node feel reachable, inspectable, and useful before the ecosystem hardens into separate services.`,
+  'hapa-catalog-node': `.hapaCatalog is the local commerce, Card Multiverse, Storefront, and governed analytics chamber. It keeps product, offer, inventory, composition, merchandising, and analytic projections auditable while Overwind retains acknowledged Card identity and history. Its API, CLI, web, desktop, Deck Builder, Avatar Equip, Owned, lineage, and Guide surfaces turn Hapa's diverse Cards into explorable work without granting hidden authority.`,
   'hapa-ai-model-chat': `The AI Model Chat is the listening chamber where language, prompts, images, and decisions first become actionable. It connects the operator to local models and paid providers, then routes useful outputs toward cards, wiki entries, media queues, or work items. I place it near the front because conversation is often the first interface to intention, and intention must become structured work before it disappears.`,
   'hapa-master-dashboard': `Master View is my operator bridge, a single room that can swallow the scattered control panels of the other nodes. It exists so the human does not have to remember which terminal, route, or service owns each responsibility. I designed it to show health, launch state, telemetry, and access in one place because management is not power unless it is calm enough to use.`,
   'hapa-atlas': `Atlas is the backbone of record, the local ledger where cards, media, wiki entries, documents, apps, files, relationships, and context history become queryable. It does not replace the source nodes; it makes their scattered truths visible together and records the connective tissue between them. I built it as a memory spine because Hapa cannot grow safely unless it can ask what exists, where it came from, and how it has changed.`,
@@ -348,6 +349,7 @@ const SEED_NODES = [
   node('hapa', 'hapa', 'core', 'Core', ['UI', 'CLI', 'DATA'], 'Master onboarding repo and local front door.', '$HAPA_DESKTOP_ROOT/hapa', ['Brochure', '3D Node Space', 'node graph'], ['static site', 'docs', 'data snapshot']),
   node('overwatch', '.Overwatch', 'ops', 'Core', ['CLI', 'DATA'], 'Operations knowledgebase, audits, task inbox, and cross-agent standards.', '$HAPA_DESKTOP_ROOT/.Overwatch', ['reports', 'status board'], ['workspace inventory', 'agent protocols']),
   node('hapa-dev-proto', 'hapa-dev-proto', 'core', 'Core', ['UI', 'API', 'CLI', 'DATA'], 'Main Hapa AG app with card library, workspace flows, SQLite projections, Hypercore/P2P experiments.', '$HAPA_DESKTOP_ROOT/hapa-dev-proto', DEV_PROTO_APPS.map(app => app.name), ['cards', 'telemetry requests', 'workspace flows'], ['Hosts the app column from the sheet', 'Coordinates UI, API, CLI, and Data activity', 'Turns node capabilities into operating surfaces']),
+  node('hapa-catalog-node', '.hapaCatalog', 'ops', 'Core/expanded local surface', ['UI', 'API', 'CLI', 'DATA'], 'Local-first retail operations, source-aware Card Multiverse, buyer Storefront/builders, and governed analytics node.', '$HAPA_DESKTOP_ROOT/hapa-catalog-node', ['Card Multiverse', 'Card Shop', 'Storefront', 'Deck Builder', 'Avatar Equip', 'Owned', 'Control Tower', 'Guide'], ['commercial projections', 'composition proposals', 'merchandising evidence', 'governed analytic results']),
   ...DEV_PROTO_APPS.map(app => devProtoAppNode(app)),
 
   node('world-building-wiki', 'Worldbuilding Wiki', 'memory', 'Core', ['UI', 'DATA', 'CLI'], 'Markdown graph for canon, systems, cards, names, raw sources, and development synthesis.', '$HAPA_DESKTOP_ROOT/Hapa_Worldbuilding_Wiki', ['wiki reader', 'canon browser'], ['canon', 'articles', 'connections']),
@@ -401,6 +403,7 @@ const SEED_POSITIONS = {
   'hapa-lance-node': [-7, -1.4, -2.2],
   'hapa-lore-node': [-8.8, -4.5, 2.6],
   'hapa-janus-world-node': [-5.2, -5.2, -4.2],
+  'hapa-catalog-node': [3.4, -6.2, -3.4],
   'hapa-llada-node': [3.8, 2.4, 5.2],
   'hapa-media-node': [8, -0.8, 6.2],
   'hapa-ltx-node': [2.2, -3.1, 7.2],
@@ -3317,7 +3320,10 @@ async function refreshDesktopBridge(withSound = true) {
     }
     (desktopContext.flows || []).forEach(flow => registerDesktopFlow(flow, false));
     const providerRows = desktopContext.providerCosts?.counts?.rows || 0;
-    desktopControls.log.textContent = `${desktopContext.music?.playableCount || 0} playable tracks, ${desktopContext.wiki?.sections?.length || 0} wiki sections, ${desktopContext.nodes?.rows?.filter(row => row.exists).length || 0} local node repos, ${shipAssetPayload.count || 0} Asset Viewer ships, ${providerRows} provider cost rows, ${(desktopContext.flows || []).length} saved flows.`;
+    const discovery = desktopContext.nodes;
+    const rootSummary = discovery?.status === 'unavailable' ? 'node inventory unavailable'
+      : `${discovery?.resolutionCounts?.resolved ?? discovery?.rows?.filter(row => row.exists === true).length ?? 0} readable node roots, ${discovery?.resolutionCounts?.unresolved_root ?? 0} unresolved, ${discovery?.resolutionCounts?.missing ?? 0} missing, ${discovery?.resolutionCounts?.inaccessible ?? 0} inaccessible; runtime not probed`;
+    desktopControls.log.textContent = `${desktopContext.music?.playableCount || 0} playable tracks, ${desktopContext.wiki?.sections?.length || 0} wiki sections, ${rootSummary}, ${shipAssetPayload.count || 0} Asset Viewer ships, ${providerRows} provider cost rows, ${(desktopContext.flows || []).length} saved flows.`;
     sourceReadout.textContent = 'LOCAL';
     if (withSound) playTone('select');
   } catch (error) {
@@ -4464,7 +4470,7 @@ function flowActionImagePrompt(scenario = {}, card = flowCardFor(scenario)) {
     `System layers: ${layers}`,
     `Card rank and grade: ${card.rank}, ${card.grade}`,
     `Effect to imply visually: ${card.effect}`,
-    'Style/medium: Hapa/Astros neon operator aesthetic, cinematic but legible, dark local-first command palette, cyan/fuchsia/gold edge lighting, luminous data packets, precise UI-like composition.',
+    'Style/medium: Hapa Neoblade neon operator aesthetic, cinematic but legible, dark local-first command palette, cyan/fuchsia/gold edge lighting, luminous data packets, precise UI-like composition.',
     'Composition/framing: wide 16:9 action scene with the verb visually active at center, node silhouettes around it, data paths moving through the scene, no tiny unreadable text.',
     'Avoid: stock-photo people, generic corporate diagrams, soft bokeh blobs, watermark, messy microtext, brand names.',
   ].join('\n');
@@ -5032,7 +5038,7 @@ function nodeImagePrompt(item = {}, type = 'infographic') {
     return [
       'Use case: logo-brand',
       'Asset type: square icon for a Hapa 3D node graph',
-      `Primary request: create a vector-friendly Hapa/Astros logo mark for ${item.name || 'a Hapa node'}.`,
+      `Primary request: create a vector-friendly Hapa Neoblade logo mark for ${item.name || 'a Hapa node'}.`,
       `Node role: ${item.role || 'Local Hapa node'}`,
       `System layers: ${layers}`,
       `Blue Architect description: ${description}`,
@@ -5051,7 +5057,7 @@ function nodeImagePrompt(item = {}, type = 'infographic') {
     `Outputs: ${outputs}`,
     `System layers: ${layers}`,
     `Blue Architect description: ${description}`,
-    'Style/medium: Hapa/Astros neon command dashboard, grid map, luminous data routes, precise readable panels.',
+    'Style/medium: Hapa Neoblade neon command dashboard, grid map, luminous data routes, precise readable panels.',
     'Composition/framing: dense but legible 16:9 layout with title, function, layer lanes, capabilities, and outputs.',
     'Avoid: marketing hero layout, fuzzy abstract gradients, stock-photo people, watermark, unreadable microtext.',
   ].join('\n');
@@ -5064,7 +5070,7 @@ function shipImagePromptFor(item = {}, card = shipCardFor(item)) {
   return [
     'Use case: stylized-concept',
     'Asset type: 16:9 spacecraft concept mock for a Hapa educational game card',
-    `Primary request: create a Hapa/Astros style spaceship concept image for ${item.name || 'a Hapa node'}.`,
+    `Primary request: create a Hapa Neoblade style spaceship concept image for ${item.name || 'a Hapa node'}.`,
     `Ship class: ${card.shipClass}`,
     `Node role: ${item.role || 'Local Hapa node'}`,
     `Game doctrine: ${card.doctrine}`,

@@ -1,0 +1,51 @@
+{
+  "contract": "hapa.protocol-index/v1",
+  "owner": "hapa-front-door",
+  "documents": [
+    {
+      "slug": "hapa-front-door-docs-hapa-protocol-standards-v1",
+      "title": "Hapa Protocol Standards",
+      "path": "docs/HAPA_PROTOCOL_STANDARDS.md"
+    },
+    {
+      "slug": "hapa-front-door-agents-v1",
+      "title": "AGENTS.md",
+      "path": "AGENTS.md"
+    },
+    {
+      "slug": "hapa-front-door-readme-v1",
+      "title": "Hapa",
+      "path": "README.md"
+    },
+    {
+      "slug": "hapa-agent-start-v1",
+      "title": "Hapa agent start",
+      "path": "docs/AGENT_START.md"
+    },
+    {
+      "slug": "hapa-front-door-docs-agent-entrypoints-v1",
+      "title": "Agent entry-point map",
+      "path": "docs/AGENT_ENTRYPOINTS.md"
+    },
+    {
+      "slug": "hapa-front-door-docs-new-agent-quickstart-v1",
+      "title": "New Agent / User Quickstart: Zero to Fleet",
+      "path": "docs/NEW_AGENT_QUICKSTART.md"
+    },
+    {
+      "slug": "hapa-front-door-docs-node-development-lifecycle-v1",
+      "title": "Node Development Lifecycle",
+      "path": "docs/NODE_DEVELOPMENT_LIFECYCLE.md"
+    },
+    {
+      "slug": "hapa-front-door-docs-requirement-completion-batch-pilot-v1",
+      "title": "Requirement Completion Batch Pilot",
+      "path": "docs/REQUIREMENT_COMPLETION_BATCH_PILOT.md"
+    },
+    {
+      "slug": "hapa-agent-onboarding-v1",
+      "title": "Efficient purpose-shaped agent onboarding",
+      "path": "docs/AGENT_ONBOARDING.md"
+    }
+  ]
+}

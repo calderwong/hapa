@@ -1,0 +1,58 @@
+{
+  "contract": "hapa.protocol-index/v1",
+  "owner": "hapa-front-door",
+  "documents": [
+    {
+      "slug": "hapa-shared-grounding-v1",
+      "title": "Hapa Shared Grounding: intentions, purposes and participation",
+      "path": "docs/HAPA_SHARED_GROUNDING.md",
+      "required": true
+    },
+    {
+      "slug": "hapa-agent-start-v1",
+      "title": "Hapa agent start",
+      "path": "docs/AGENT_START.md",
+      "required": true
+    },
+    {
+      "slug": "hapa-agent-onboarding-v1",
+      "title": "Efficient purpose-shaped agent onboarding",
+      "path": "docs/AGENT_ONBOARDING.md"
+    },
+    {
+      "slug": "hapa-dependency-start-v1",
+      "title": "Required local service recovery",
+      "path": "docs/DEPENDENCY_START_POLICY.md"
+    },
+    {
+      "slug": "hapa-prototype-lifecycle-v1",
+      "title": "Discoverable prototypes and Bruce Lee sharpening",
+      "path": "docs/PROTOTYPE_LIFECYCLE.md"
+    },
+    {
+      "slug": "hapa-second-brain-continuity-v1",
+      "title": "Second Brain continuity and scoped freshness",
+      "path": "docs/SECOND_BRAIN_CONTINUITY.md"
+    },
+    {
+      "slug": "hapa-protocol-awareness-v1",
+      "title": "Hapa protocol exposure and context awareness",
+      "path": "docs/PROTOCOL_AWARENESS.md"
+    },
+    {
+      "slug": "hapa-durable-work-gate-v1",
+      "title": "Durable and resumable Hapa work: design and incident gate",
+      "path": "docs/DURABLE_WORK.md"
+    },
+    {
+      "slug": "hapa-process-boundary-safety-v1",
+      "title": "Hapa process boundary safety and durable work",
+      "path": "docs/PROCESS_BOUNDARY_SAFETY.md"
+    },
+    {
+      "slug": "hapa-storage-placement-v1",
+      "title": "Storage placement: external media and bounded local working sets",
+      "path": "docs/STORAGE_PLACEMENT.md"
+    }
+  ]
+}

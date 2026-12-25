@@ -1,5 +1,9 @@
 # Hapa Node Space API
 
+Agent entry source: `docs/HAPA_SHARED_GROUNDING.md` then `docs/AGENT_START.md`.
+The `onboard` v2 local CLI is not a new HTTP route. Second Brain owns the
+CLI-only exposure ledger; see `docs/PROTOCOL_AWARENESS.md` and its owner docs.
+
 ## Current API status
 
 Status: partial.
@@ -28,10 +32,11 @@ Exports:
 | `roots` | Resolved Hapa root paths. | none |
 | `assertAllowedPath(targetPath)` | Guard file paths to known Hapa roots. | throws on disallowed path |
 | `getContext()` | Summarize wiki, nodes, music, flows, and ships. | read-only |
+| `getNodes()` | Bounded source-only inventory, revision and resolution states. `exists`/`online` can be null; unprobed does not mean offline. | read-only; no child process or network |
 | `getMusicLibrary()` | Read song registry or local song library fallback. | read-only |
 | `getProviderCostSurvey(options)` | Read the Second Brain provider/local compute cost survey, parse Markdown tables, and return filterable rows. | read-only |
 | `getShipAssets()` | Read ship assets from handoff registry or viewer manifest. | read-only |
-| `checkLocalServices()` | Probe known loopback Hapa service URLs. | loopback GET requests |
+| `checkLocalServices({ids: [id]} = {})` | Probe known loopback Hapa service URLs; optional unique registered IDs restrict probes, invalid selections refuse before fetch. Default keeps the existing full list. | loopback GET requests; no launch |
 | `createFlowExplainer(payload)` | Create a protocol flow explainer. | writes wiki/generated/registry files |
 
 ## Electron IPC handlers
@@ -64,6 +69,11 @@ Endpoints:
 - `GET /capabilities` -> parity/status object, equivalent to `npm run cli -- capabilities`.
 - `GET /v1/context`
 - `GET /v1/nodes`
+
+`/v1/nodes` uses `getNodes()`, not the broad context loader. See
+[honest discovery](HONEST_DISCOVERY.md). The new `onboard` protocol compiler and
+private prototype census are **CLI/local-module only**; no new HTTP exposure
+or renderer integration is claimed.
 - `GET /v1/music`
 - `GET /v1/ships`
 - `GET /v1/services`

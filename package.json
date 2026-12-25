@@ -14,9 +14,10 @@
     "api": "node bin/hapa-node-space.js serve-api",
     "cli": "node bin/hapa-node-space.js",
     "sync:node-icons": "node bin/sync-node-icon-consumers.js",
-    "check": "node --check electron/main.js && node --check electron/preload.js && node --check electron/hapa-local.js && node --check bin/hapa-node-space.js && node --check bin/sync-node-icon-consumers.js && node --check site/app.js && node --check --input-type=module < site/node-space.js",
+    "check": "node --check electron/main.js && node --check electron/preload.js && node --check electron/hapa-local.js && node --check bin/hapa-node-space.js && node --check bin/sync-node-icon-consumers.js && node --check scripts/validate-krea-front-door.js && node --check site/app.js && node --check --input-type=module < site/node-space.js",
     "smoke:desktop": "node electron/hapa-local.js --smoke",
-    "smoke:cli": "node bin/hapa-node-space.js health && node bin/hapa-node-space.js capabilities"
+    "smoke:cli": "node bin/hapa-node-space.js health && node bin/hapa-node-space.js capabilities && node scripts/validate-krea-front-door.js",
+    "flow:overcard:check": "node scripts/validate-universal-overcard-flow.js"
   },
   "devDependencies": {
     "electron": "^42.2.0"

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Which Hapa nodes have no Wiki article? Read-only: it writes nothing and starts nothing.
+
+Rule: "Every node has a Wiki article, without being asked" in docs/HAPA_PROTOCOL_STANDARDS.md.
+
+It takes every name it can find of a node (manifests, boards, Quest Keeper, repositories,
+Overwatch's projects, the star map, the Node Map) and looks for an article in the Wiki. A
+name that is only a second name of a node, or no node of its own, is explained in the Wiki's
+"Operations/Node Wiki Coverage.md". What is not explained there and has no article is a gap.
+Nothing is left out: every name lands in exactly one group, and what could not be read is named.
+"""
+import argparse, collections, glob, json, os, re, sqlite3, subprocess, sys, urllib.request
+
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+p.add_argument("--all", action="store_true", help="list every name, not only the gaps")
+p.add_argument("--json", action="store_true", help="for machines")
+p.add_argument("--overwatch", default=os.environ.get("HAPA_OVERWATCH_ROOT", "~/Desktop/hapa-overwatch-dashboard"),
+               help="Overwatch's checkout. Its registry says where everything else lies")
+a = p.parse_args()
+
+home = os.path.expanduser("~")
+front = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+over = os.path.expanduser(a.overwatch)
+unread, sources = [], collections.OrderedDict()
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
+
+
+def read(what, path):
+    try:
+        with open(os.path.expanduser(path), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        unread.append(f"{what}: {type(e).__name__}")
+
+
+def ask(what, url):
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            return json.load(r)
+    except (OSError, ValueError) as e:
+        unread.append(f"{what} did not answer: {type(e).__name__}")
+
+
+roots = read("Overwatch's list of places", f"{over}/registry/roots.json") or {}
+roots = {**roots.get("roots", roots), **((read("this Mac's own list of places", f"{over}/data/roots.json") or {})
+         if os.path.exists(f"{over}/data/roots.json") else {})}
+wiki = os.path.expanduser(os.environ.get("HAPA_WIKI_ROOT") or roots.get("wiki") or "~/Desktop/Hapa_Worldbuilding_Wiki")
+
+# The articles: page name, node_id and title all lead to the page.
+pages, known = {}, {}
+for f in sorted(glob.glob(f"{wiki}/Nodes/**/*.md", recursive=True)):
+    with open(f, encoding="utf-8", errors="replace") as h:
+        text = h.read()
+    top = dict(re.findall(r"^(node_id|title):\s*(.+?)\s*$", text.split("\n---", 1)[0], re.M)) if text.startswith("---") else {}
+    page = os.path.relpath(f, f"{wiki}/Nodes")[:-3]
+    if page in ("Index", "Desktop-Repository-Demo-Coverage"):
+        continue
+    pages[page] = top.get("node_id", "").strip("\"'")
+    for n in (os.path.basename(page), top.get("node_id", ""), top.get("title", "")):
+        if norm(n):
+            known.setdefault(norm(n), page)
+if not pages:
+    sys.exit(f"No articles found under {wiki}/Nodes. Set HAPA_WIKI_ROOT.")
+
+# Second names, and names that are no node of their own, with the reason.
+second, other = {}, {}
+note = f"{wiki}/Operations/Node Wiki Coverage.md"
+try:
+    with open(note, encoding="utf-8") as h:
+        for line in h:
+            c = [x.strip().strip("`") for x in line.strip().strip("|").split("|")]
+            if line.startswith("| `") and len(c) >= 3:
+                (second if c[1].startswith("[[") else other)[norm(c[0])] = (c[1].strip("[]"), c[2])
+except OSError:
+    unread.append("the Wiki's Operations/Node Wiki Coverage.md: every second name shows as a gap")
+
+found = collections.OrderedDict()   # first name -> {keys, sources}
+
+
+def add(source, names, avatar=False):
+    names = [str(n) for n in names if n and norm(n)]
+    if not names:
+        return
+    sources[source] = sources.get(source, 0) + 1
+    e = found.setdefault(names[0], {"keys": [], "sources": [], "avatar": False})
+    e["keys"] += [n for n in names if n not in e["keys"]]
+    e["sources"] += [source] if source not in e["sources"] else []
+    e["avatar"] = e["avatar"] or avatar
+
+
+# 1. Manifests on this Mac.
+repos = (read("Overwatch's list of repositories", f"{over}/data/repos.json") or {}).get("repos", [])
+manifests = {os.path.join(os.path.expanduser(d), "hapa-node.json") for r in repos for d in r.get("here", [])}
+try:
+    manifests |= set(subprocess.run(["mdfind", 'kMDItemFSName == "hapa-node.json"'], capture_output=True, text=True, timeout=30).stdout.split("\n"))
+except (OSError, subprocess.SubprocessError):
+    unread.append("Spotlight: only manifests at the top of a known repository were found")
+ids, noid = collections.defaultdict(list), []
+for f in sorted(manifests):
+    if not f or not os.path.isfile(f):
+        continue
+    try:
+        with open(f, encoding="utf-8") as h:
+            m = json.load(h)
+        i = m.get("id") or m.get("node_id") or m.get("canonical_id") or m.get("nodeId")
+    except (OSError, ValueError, AttributeError):
+        i = None
+    ids[i].append(f) if i else noid.append(f)
+for i in sorted(ids):
+    add("manifests", [i])
+
+# 2. Boards. 3. Quest Keeper.
+boards = {}
+for b in (ask("the board service", "http://127.0.0.1:5181/v1/projects") or {}).get("projects", []):
+    own = f"{os.path.expanduser(roots.get('kanban') or '')}/config/projects/{b['id']}.json"
+    own = (read(f"the board {b['id']}", own) or {}) if os.path.exists(own) else b
+    keeper = ((own.get("protocol") or {}).get("questKeeper") or {}).get("nodeId")
+    boards[b["id"]] = [keeper or re.sub("^hapa-app-", "", b["id"]), re.sub("^hapa-app-", "", b["id"]), b["id"]]
+    add("boards", boards[b["id"]], b["id"].startswith("avatar-"))
+for x in (ask("Quest Keeper", "http://127.0.0.1:8768/v1/apps") or {}).get("apps", []):
+    add("Quest Keeper", [x["id"]])
+
+# 4. Repositories: Calder's own, shared, forked, and those only on this Mac. Copies of
+#    somebody else's work are counted beside it.
+foreign = 0
+for r in repos:
+    if r.get("kind") == "others":
+        foreign += 1
+        continue
+    own = [i for d in r.get("here", []) for i in ids if os.path.join(os.path.expanduser(d), "hapa-node.json") in ids[i]]
+    name = r["name"]
+    if name in ("source", "src", "repo", "app", "work") and r.get("here"):   # says nothing by itself
+        name = "/".join(r["here"][0].split("/")[-2:])
+    add("repositories", [name, *own])
+
+# 5. Overwatch's projects. 6. The star map. 7. The Node Map.
+q = read("Overwatch's projects", f"{over}/registry/projects.json") or {}
+for x in q.get("projects", []):
+    place = os.path.expanduser(roots.get(x.get("root") or "") or "")
+    own = [i for i in ids if place and os.path.join(place, "hapa-node.json") in ids[i]]
+    add("Overwatch's projects", ["project " + x["id"], x["name"], *x.get("also", []), *own, os.path.basename(place)])
+sky = os.environ.get("HAPA_STAR_MAP") or (read("Overwatch's star map entry", f"{over}/registry/sky.json") or {}).get("ecosystem")
+sky = sky or next(iter(sorted(glob.glob(f"{home}/Documents/Codex/*/*/outputs/Hapa-Constellations/ecosystem.json"))), "")
+s = (read("the star map", sky) if sky else unread.append("the star map: not found")) or {}
+for n in s.get("nodes", []) + s.get("inventory", []):
+    short = re.sub(r"( · Work Board| App Kanban)$", "", n["name"])
+    add("star map", ["star " + short, "hapa-" + n["id"], n["id"], short, "hapa " + short, n.get("atlasKey"),
+                     (n.get("repo") or "").split("/")[-1], *re.split(r" · |:", n.get("lookup") or ""),
+                     *boards.get(str(n.get("stable")).replace("board:", ""), [])], "Work Board" in n["name"])
+try:
+    with open(f"{front}/docs/NODE_MAP.md", encoding="utf-8") as h:
+        for line in h:
+            c = [re.sub(r"[`*]", "", x).strip() for x in line.split("|")[1:-1]]
+            if len(c) >= 4 and c[0] and "---" not in c[0] and c[0] not in ("Node", "Name"):
+                add("Node Map", [re.sub(r"\(.*?\)", "", c[0]).strip(), *re.findall(r"\(([^)]+)\)", c[0]), os.path.basename(c[1].split(" ")[0])])
+except OSError:
+    unread.append("the front door's docs/NODE_MAP.md")
+
+groups = collections.OrderedDict((g, []) for g in ("article", "second", "avatar", "other", "gap"))
+for first, e in found.items():
+    k = [norm(x) for x in e["keys"]]
+    hit = next((known[x] for x in k if x in known), None)
+    two = next((second[x] for x in k if x in second), None)
+    no = next((other[x] for x in k if x in other), None)
+    if hit:
+        groups["article"].append((first, hit, ""))
+    elif two and norm(two[0].split("/")[-1]) in known:
+        groups["second"].append((first, two[0].split("/")[-1], two[1]))
+    elif e["avatar"]:
+        groups["avatar"].append((first, "an Avatar's own board", ""))
+    elif no:
+        groups["other"].append((first, no[0], no[1]))
+    else:
+        groups["gap"].append((first, ", ".join(e["sources"]), two and "its article is missing" or ""))
+
+# The Second Brain's list of nodes.
+registered, db = None, os.path.join(os.path.expanduser(roots.get("second-brain") or ""), "hapa_second_brain.db")
+try:
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=5)
+    registered = {r[0] for r in con.execute("SELECT DISTINCT declared_node_id FROM node_registration_revisions")}
+except sqlite3.Error:
+    unread.append("the Second Brain's list of nodes")
+unlisted = sorted(i for i in ids if registered is not None and i not in registered)
+if noid:
+    unread.append(f"{len(noid)} manifests without an id")
+
+if a.json:
+    print(json.dumps({"pages": len(pages), "sources": sources, "names": len(found), "groups": groups, "not_registered": unlisted,
+                      "foreign_repositories": foreign, "could_not_read": unread}, ensure_ascii=False, indent=1))
+    sys.exit(1 if groups["gap"] else 0)
+
+print(f"\n{len(pages):>6}  articles in the Wiki's Nodes folder")
+print(f"{len(found):>6}  names of possible nodes, from " + ", ".join(f"{k} {v}" for k, v in sources.items()))
+for g, say in (("article", "lead straight to an article"), ("second", "are a second name of a node that has one"),
+               ("avatar", "are boards of Avatars, who are not nodes"), ("other", "are no node of their own, with the reason written down"),
+               ("gap", "HAVE NO ARTICLE")):
+    print(f"        {len(groups[g]):>5}  {say}")
+    if groups[g] and (a.all or g == "gap"):
+        for n, t, why in groups[g]:
+            print(f"                 {n}  ·  {t}" + (f"  ·  {why}" if why else ""))
+    elif g == "other":
+        for t, c in collections.Counter(x[1] for x in groups[g]).most_common():
+            print(f"                 {c:>4}  {t}")
+if registered is not None:
+    print(f"\n{len(registered):>6}  nodes in the Second Brain's list. With a manifest and not in it: {len(unlisted)}"
+          + (": " + ", ".join(unlisted) if unlisted else ""))
+print(f"\nBeside it: {foreign} copies of somebody else's repositories. They are not Hapa's nodes.")
+print("Could not read: " + ("; ".join(unread) if unread else "nothing") + ".")
+print("Found by name. Before two names are called one node, look at their source.\n")
+sys.exit(1 if groups["gap"] else 0)

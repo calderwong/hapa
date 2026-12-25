@@ -57,6 +57,11 @@ This page routes a reader from broad Hapa questions to the wiki pages that expan
 
 Start with:
 
+- `Operations/Universal Hapa Card Plane.md` — released replication, append-only history, subscriber truth, and serving contract.
+- `Operations/Flow Explainers/Universal Hapa Card Plane Replication.md` — origin-to-Overwind-to-subscriber route and proof.
+- `Nodes/Existing/hapa-catalog-node.md` — `.hapaCatalog` as commerce/governance Card origin and subscriber.
+- `Operations/Hapa Catalog API CLI UI Protocol Surface Matrix.md` — `.hapaCatalog` Card Multiverse, Storefront/Deck/Equip/Owned, analytics, Guide, interface families, and authority boundaries.
+- `Nodes/Existing/hapa-overwind-node.md` — released subscriber-truth and serving node.
 - `Cards/ChatGPT Export Cards/Index.md`
 - `Cards/ChatGPT Export Cards/card-as-memory-packet.md`
 - `Cards/ChatGPT Export Cards/love-truth-conviction-triad.md`
@@ -112,8 +117,11 @@ Use these to avoid losing provenance. Do not promote a claim into canon without 
 
 ### Card/media pipeline onboarding
 
-1. `Systems/media-ingestion-to-card-wiki-loop.md`
-2. `Cards/ChatGPT Export Cards/Index.md`
-3. `hapa-anvil-node/README.md`
-4. `hapa-mlx-station/README.md`
-5. `hapa-wiki-growth-agent/README.md`
+1. `Operations/Universal Hapa Card Plane.md`
+2. `Operations/Flow Explainers/Universal Hapa Card Plane Replication.md`
+3. `Operations/Hapa Catalog API CLI UI Protocol Surface Matrix.md` when commerce, Storefront, composition, or analytics applies
+4. `Systems/media-ingestion-to-card-wiki-loop.md`
+5. `Cards/ChatGPT Export Cards/Index.md`
+6. `.hapaCatalog`, `hapa-anvil-node`, or the relevant origin README
+7. `hapa-overwind-node/docs/UNIVERSAL_HAPA_CARD_PLANE_V1_RELEASE.md`
+8. `hapa-mlx-station/README.md` and `hapa-wiki-growth-agent/README.md` when media/wiki promotion applies

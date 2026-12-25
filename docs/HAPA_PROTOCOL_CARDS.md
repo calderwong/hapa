@@ -43,3 +43,7 @@ The current operating cards include the three sequential pass cards:
 - `with-flair` - production-value pass for teaching, retention, and ecosystem wisdom.
 
 They also include the primary Hapa protocol cards for parity, sovereign memory, sharpening, Love/Truth/Conviction, inter-node flow, Hermes delegation, avatar lineage, and Second Brain enrichment.
+
+## Universal Card Plane Boundary
+
+The Protocol Card library is a publishing/authoring surface, not a competing subscriber database. When a Protocol Card is emitted into the fleet, its owning node keeps native authoring custody and publishes immutable monotonic events through a durable outbox. Overwind Postgres becomes subscriber truth after acknowledgement; Redis serves hot heads/streams and Elasticsearch serves search/sort/facets. See `docs/UNIVERSAL_HAPA_CARD_PLANE.md` and `hapa-overwind-node/docs/UNIVERSAL_HAPA_CARD_PLANE_V1_RELEASE.md`.

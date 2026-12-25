@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 const http = require('node:http');
 const local = require('../electron/hapa-local');
+const onboarding = require('../electron/agent-onboarding');
+const onboardingDelivery = require('../electron/onboarding-delivery');
 
 const command = process.argv[2] || 'help';
 const args = process.argv.slice(3);
@@ -34,6 +36,11 @@ function capabilities() {
     docs: {
       readme: 'README.md',
       aiAgentContext: 'AGENTS.md',
+      sharedGrounding: 'docs/HAPA_SHARED_GROUNDING.md',
+      protocolAwareness: 'docs/PROTOCOL_AWARENESS.md',
+      agentEntryPoints: 'docs/AGENT_ENTRYPOINTS.md',
+      onboardingDelivery: 'docs/ONBOARDING_DELIVERY.md',
+      onboardingEvidence: 'docs/ONBOARDING_EVIDENCE.md',
       parity: 'docs/FEATURE_PARITY.md',
       cli: 'docs/CLI.md',
       api: 'docs/API.md',
@@ -58,7 +65,7 @@ function capabilities() {
         markdownViewer: 'site/app.js renders wiki/repo Markdown snapshots with escaped HTML; Node Space desktop docs surface remains a documented gap.',
       },
     },
-    commands: ['health', 'capabilities', 'context', 'nodes', 'music', 'ships', 'services', 'provider-costs', 'flow-explainer', 'serve-api', 'help'],
+    commands: ['health', 'capabilities', 'onboard', 'context', 'nodes', 'music', 'ships', 'services', 'provider-costs', 'flow-explainer', 'serve-api', 'help'],
   };
 }
 
@@ -91,6 +98,7 @@ Commands:
   health          Local roots and feature-spine counts
   capabilities    API/CLI/UI parity and standards status
   context         Full local context summary from electron/hapa-local.js
+  onboard         Bounded source-only protocol orientation (no private memories or starts)
   nodes           Node map summary
   music           Music library summary
   ships           Ship asset summary
@@ -99,6 +107,12 @@ Commands:
   flow-explainer  Create a flow explainer record
   serve-api       Start read-only loopback HTTP API
   help            Show this help
+
+onboard flags:
+  --purpose <research|implementation|review|handoff> --query <text> --max-bytes <4096..64000>
+  --delivery [--max-frame-bytes <2048..12000>]                 Manifest only
+  --part <zero-based-index> --expected-packet <sha256:...>    One pinned frame
+  --received <JSON-array-file> --expected-packet <sha256:...> Verify captured frames
 
 provider-costs flags:
   --provider <text> --model <text> --task <text> --query <text> --local --hosted --limit <n> --markdown
@@ -156,7 +170,7 @@ async function apiPayload(pathname, searchParams) {
   if (pathname === '/health') return health();
   if (pathname === '/capabilities') return capabilities();
   if (pathname === '/v1/context') return local.getContext();
-  if (pathname === '/v1/nodes') return local.getContext().nodes;
+  if (pathname === '/v1/nodes') return local.getNodes();
   if (pathname === '/v1/music') return local.getMusicLibrary();
   if (pathname === '/v1/ships') return local.getShipAssets();
   if (pathname === '/v1/services') return local.checkLocalServices();
@@ -206,10 +220,28 @@ async function main() {
   if (command === 'capabilities') return asJson(capabilities());
 
   if (command === 'context') return asJson(local.getContext());
-  if (command === 'nodes') return asJson(local.getContext().nodes);
+  // Compact serialization is the exact byte-budgeted envelope; pretty-printing would exceed it.
+  if (command === 'onboard') {
+    if (hasFlag('--received')) {
+      const fs=require('node:fs'), file=flagValue('--received'), stat=fs.lstatSync(file);
+      if (!stat.isFile() || stat.isSymbolicLink() || stat.size>1600000) throw new Error('Invalid bounded received file');
+      return console.log(JSON.stringify(onboardingDelivery.verify(JSON.parse(fs.readFileSync(file,'utf8')),flagValue('--expected-packet'))));
+    }
+    const options={purpose:flagValue('--purpose','implementation'),query:flagValue('--query',''),
+      maxBytes:flagValue('--max-bytes','24000'),maxFrameBytes:flagValue('--max-frame-bytes','6000')};
+    if (hasFlag('--delivery') || hasFlag('--part')) {
+      const prepared=onboardingDelivery.delivery(options);
+      const part=flagValue('--part');
+      if (hasFlag('--part') && !/^\d+$/.test(part)) throw new Error('invalid_part');
+      const result=hasFlag('--part') ? onboardingDelivery.selectFrame(prepared,Number(part),flagValue('--expected-packet')) : prepared.manifest;
+      return console.log(JSON.stringify(result));
+    }
+    return console.log(JSON.stringify(onboarding.packet(options)));
+  }
+  if (command === 'nodes') return asJson(local.getNodes());
   if (command === 'music') return asJson(local.getMusicLibrary());
   if (command === 'ships') return asJson(local.getShipAssets());
-  if (command === 'services') return asJson(await local.checkLocalServices());
+  if (command === 'services') { if (args.filter(value => value === '--id').length > 1) throw new Error('invalid_service_selection'); return asJson(await local.checkLocalServices(hasFlag('--id') ? { ids: [flagValue('--id')] } : undefined)); }
   if (command === 'provider-costs') return asJson(local.getProviderCostSurvey(providerCostOptionsFromArgs()));
   if (command === 'serve-api') return serveApi();
 
@@ -233,7 +265,8 @@ async function main() {
   process.exit(2);
 }
 
-main().catch(error => {
+module.exports = { apiPayload };
+if (require.main === module) main().catch(error => {
   console.error(error.stack || error.message || String(error));
   process.exit(1);
 });

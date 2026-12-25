@@ -1,7 +1,7 @@
 <!-- HAPA-CONNECTIVITY-DOC:BEGIN -->
 # Hapa Connectivity
 
-Generated: 2026-06-01T23:45:00.000Z
+Generated: 2026-06-03T23:17:21.540Z
 
 This file is a publication-safe cross-link for humans and AIs. It describes how this repo fits into the Hapa system without embedding private local paths, secrets, heavy assets, DB payloads, or generated media.
 
@@ -11,7 +11,7 @@ This file is a publication-safe cross-link for humans and AIs. It describes how 
 - Repo name: `hapa`
 - Hapa system group: `apps/front-door` (Apps / Front Door)
 - Target assembly path: `hapa-system/apps/front-door/hapa`
-- Link mode: `publish_source_with_vault_pointers`
+- Link mode: `vault_route_then_clean_import_or_private_reference`
 
 ## Role
 
@@ -50,8 +50,8 @@ This repo is the Hapa front door: it orients humans and AIs to the ecosystem and
 ## Publication Boundary
 
 - Publication strategy: `publish_source_with_vault_pointers`
-- Publication wave: `checkpoint_under_review`
-- Current assembly gate: `operator_remote_intent`
+- Publication wave: `blocked`
+- Current assembly gate: `local_pointer_after_review`
 
 Source code, docs, schemas, and tiny fixtures are Git candidates after preflight. Runtime DBs, WAL/SHM files, local tokens, generated media, model weights, logs, app bundles, and vault exports stay out of public Git and should be represented by pointer manifests or rebuild instructions.
 
@@ -62,16 +62,16 @@ Vault pointer policy:
 
 ## Open Gates
 
+- Resolve any sourced public-release hold before making source or a demo public. An already authorized owner-private source sync is a separate operation.
 - Execute or approve vault/private route before public source publication.
-- Apply hapa.vault.pointer.v1 only after vault copy and hash verification.
+- Apply hapa.vault.pointer.v1 only ready after review.
+- Review 34 dirty working-tree entries before pinning.
 - Choose GitHub owner, repo name, and private/public visibility before remote creation.
 
 ## Safe Next Commands
 
 - `git status --short`
-- `npm run check`
-- `npm run smoke:cli`
-- `npm run smoke:desktop`
+- `Review the publication hold decision matrix before public release.`
 - `Apply vault pointer manifests only after vault copy and hash verification.`
 - `Commit only intentional docs/source changes after reviewing the dirty worktree.`
 - `Choose GitHub owner, repo name, and private/public visibility before remote creation.`

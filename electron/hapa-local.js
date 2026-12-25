@@ -3,6 +3,7 @@ const fsp = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const nodeDiscovery = require('./node-discovery');
 
 const repoRoot = path.resolve(__dirname, '..');
 const inferredDesktopRoot = path.basename(path.dirname(repoRoot)) === 'Desktop'
@@ -14,6 +15,7 @@ const documentsRoot = process.env.HAPA_DOCUMENTS_ROOT || path.join(path.dirname(
 const roots = {
   repo: repoRoot,
   wiki: process.env.HAPA_WIKI_ROOT || path.join(desktopRoot, 'Hapa_Worldbuilding_Wiki'),
+  musicNode: process.env.HAPA_MUSIC_NODE_ROOT || path.join(desktopRoot, 'hapa-music-node'),
   songRegistry: process.env.HAPA_SONG_REGISTRY_ROOT || path.join(desktopRoot, 'hapa-song-registry'),
   songLibrary: process.env.HAPA_SONG_LIBRARY_ROOT || path.join(desktopRoot, 'suno-library'),
   devProto: process.env.HAPA_DEV_PROTO_ROOT || path.join(desktopRoot, 'hapa-dev-proto'),
@@ -33,12 +35,14 @@ const pathHintRoots = {
   HAPA_WIKI_ROOT: roots.wiki,
   HAPA_OVERWATCH_ROOT: roots.overwatch,
   HAPA_DEV_PROTO_ROOT: roots.devProto,
+  HAPA_MUSIC_NODE_ROOT: roots.musicNode,
   HAPA_SONG_REGISTRY_ROOT: roots.songRegistry,
   HAPA_SONG_LIBRARY_ROOT: roots.songLibrary,
   HAPA_ASSET_VIEWER_APP: roots.assetViewerApp,
   HAPA_ASSET_VIEWER_WORKSPACE: roots.assetViewerWorkspace,
   HAPA_ASSET_VIEWER_HANDOFF_ROOT: roots.assetViewerHandoff,
   HAPA_MLX_STATION_ROOT: process.env.HAPA_MLX_STATION_ROOT || path.join(os.homedir(), 'hapa-mlx-station'),
+  HAPA_KREA2_IDENTITY_ROOT: process.env.HAPA_KREA2_IDENTITY_ROOT || path.join(desktopRoot, 'hapa-krea2-identity-node'),
   HAPA_CODEX_ROOT: process.env.HAPA_CODEX_ROOT || path.join(documentsRoot, 'Codex'),
   HAPA_VAULT_ROOT: process.env.HAPA_VAULT_ROOT || path.join(documentsRoot, 'Hapa', 'hapa-vault'),
   CODEX_HOME: process.env.CODEX_HOME || path.join(os.homedir(), '.codex'),
@@ -71,14 +75,118 @@ const nodeAliases = new Map([
   ["thor's hamma", 'hapa-thors-hamma'],
   ['thors hamma', 'hapa-thors-hamma'],
   ['atlas', 'hapa-atlas'],
+  ['hapa yue2 music', 'hapa-music-node'],
+  ['yue2', 'hapa-music-node'],
 ]);
 
 const localEndpoints = [
+  {
+    id: 'hapa-raw-library-intelligence', name: 'Hapa Raw Library Intelligence',
+    url: 'http://127.0.0.1:8816/health', root: '$HAPA_RAW_LIBRARY_INTELLIGENCE_ROOT',
+    nodeStatus: 'working_local_prototype_quality_admission_pending', operatingMode: 'local-private', port: 8816,
+    health: { path: '/health', auth: 'public' },
+    protectedApi: { paths: ['/capabilities', '/v1/*'], auth: 'bearer_or_same_origin_session' },
+    launch: { cwd: '$HAPA_RAW_LIBRARY_INTELLIGENCE_ROOT', command: '.venv/bin/python -m rawlib.cli serve --port 8816', automatic: false },
+    board: 'hapa-raw-library-intelligence',
+    boundaries: { originalSources: 'registered_read_only', evidence: 'observed_proposed_creator_confirmed_separate', quality: 'capability_specific_admission_pending', baseline: 'not_started_gated', automaticWork: false },
+  },
   { id: 'hapa-brochure', name: 'Hapa brochure', url: 'http://127.0.0.1:9890/' },
   { id: 'hapa-dev-proto', name: 'hapa-dev-proto Vite', url: 'http://127.0.0.1:5173/' },
+  { id: 'hapa-catalog-node', name: '.hapaCatalog', url: 'http://127.0.0.1:8770/health' },
   { id: 'hapa-media-node', name: 'Hapa media node', url: 'http://127.0.0.1:8773/' },
-  { id: 'hapa-ltx-node', name: 'Hapa LTX node', url: 'http://127.0.0.1:8788/' },
+  {
+    id: 'hapa-music-node',
+    name: 'Hapa YuE2 Music',
+    url: 'http://127.0.0.1:8745/health',
+    root: '$HAPA_MUSIC_NODE_ROOT',
+    nodeStatus: 'prototype_local_qualified',
+    operatingMode: 'local-first',
+    port: 8745,
+    health: { path: '/health', auth: 'public' },
+    protectedApi: { paths: ['/v1/*'], auth: 'loopback_bearer' },
+    launch: {
+      cwd: '$HAPA_MUSIC_NODE_ROOT',
+      command: './launch_hapa_music_desktop.command start',
+      automatic: false,
+      desktopApp: '$HAPA_DESKTOP_ROOT/Hapa YuE2 Music.app',
+    },
+    boundaries: {
+      purpose: 'local_yue2_song_generation',
+      runtime: 'apple_mlx_serial_worker',
+      baseModel: 'm-a-p/YuE2-3B',
+      profiles: ['bf16_default_approximately_7GB', '8bit_alternate_approximately_4_2GB'],
+      parameterTruth: 'both_profiles_are_3B_no_7B_model',
+      weightsCustody: 'outside_git_under_user_models',
+      artifactCustody: 'node_local',
+      publication: 'none_automatic',
+      browserAuthority: 'known_gap_bearer_injected_into_same_origin_html_not_http_only_session',
+      upstream: 'm_a_p_yue2_and_ahmadw_mlx_adapter_remain_upstream',
+      documentation: 'wiki_and_second_brain_are_derived_not_runtime_dependencies',
+    },
+  },
+  {
+    id: 'hapa-krea2-identity-node',
+    name: 'Hapa Krea 2 Identity Editor',
+    url: 'http://127.0.0.1:8774/health',
+    root: '$HAPA_KREA2_IDENTITY_ROOT',
+    nodeStatus: 'prototype_measured_synthetic_retain_provisional',
+    operatingMode: 'local-first',
+    port: 8774,
+    health: { path: '/health', auth: 'public' },
+    protectedApi: { paths: ['/capabilities', '/v1/*'], auth: 'bearer_or_same_origin_session' },
+    launch: {
+      cwd: '$HAPA_KREA2_IDENTITY_ROOT',
+      command: 'uv run hapa-krea2-node --preload',
+      automatic: false,
+    },
+    board: 'hapa-app-hapa-krea2-identity-node',
+    boundaries: {
+      purpose: 'consent_aware_identity_preserving_image_edit',
+      runtime: 'apple_mlx_no_comfyui_serial_gpu_worker',
+      contract: 'hapa.krea2_identity_edit.request.v2',
+      identityQuality: 'synthetic_review_retain_provisional',
+      identityTruth: false,
+      acceptingJobsRequires: ['local_license_attestation', 'request_identity_use_assertion'],
+      browserAuthority: 'http_only_same_origin_session_no_bearer_in_browser',
+      upstream: 'krea2_model_and_conradlocke_identity_adapter_remain_upstream',
+    },
+  },
+  { id: 'hapa-overwind-node', name: 'Hapa Overwind', url: 'http://127.0.0.1:8788/health' },
   { id: 'hapa-song-registry', name: 'Song registry helper', url: 'http://127.0.0.1:8797/' },
+  { id: 'hapa-wisdom-studio', name: 'Hapa Wisdom Studio', url: 'http://127.0.0.1:8800/health' },
+  {
+    id: 'hapa-language-node',
+    name: 'Hapa Language · Meaning Cards',
+    url: 'http://127.0.0.1:8893/health',
+    root: '$HAPA_DESKTOP_ROOT/hapa-language',
+    nodeStatus: 'prototype_0_1_verified',
+    operatingMode: 'local-first',
+    port: 8893,
+    health: { path: '/health', auth: 'public' },
+    protectedApi: { paths: ['/capabilities', '/v1/*'], auth: 'bearer_or_same_origin_session' },
+    launch: {
+      cwd: '$HAPA_DESKTOP_ROOT/hapa-language',
+      command: 'hapa-language launch',
+      sourceCommand: 'python3 -m hapa_language launch',
+      automatic: false,
+    },
+    board: 'hapa-app-hapa-language',
+    boundaries: {
+      content: 'candidate_not_accepted_for_teaching',
+      peerRuntime: 'optional_verified_bounded',
+      cardPlane: {
+        originCustody: 'hapa-language-node',
+        mode: 'offline_package_and_external_receipt_import',
+        liveDelivery: false,
+        truthStates: ['local_unacknowledged', 'local_stale', 'acknowledged'],
+        envelopeAcknowledgedAt: 'normalization_not_delivery_evidence',
+        receiptAuthenticity: 'operator_attested_not_cryptographically_verified',
+      },
+      overwind: 'offline_operator_handoff_no_live_transport',
+      anvil: 'offline_validation_only_no_custody',
+      wikiSecondBrain: 'derived_not_runtime_dependency',
+    },
+  },
 ];
 
 function exists(targetPath) {
@@ -469,33 +577,15 @@ function getMusicLibrary() {
 
 function summarizeNodes() {
   const nodeMap = path.join(repoRoot, 'docs', 'NODE_MAP.md');
-  const content = exists(nodeMap) ? fs.readFileSync(nodeMap, 'utf8') : '';
+  const discovery = nodeDiscovery.discover(nodeMap, expandPathHint);
   const iconManifest = getNodeIconManifest();
-  const rows = content.split(/\r?\n/)
-    .filter(line => /^\|\s*[^|]+\s*\|/.test(line) && !/^\|\s*-/.test(line))
-    .slice(1)
-    .map(line => line.split('|').slice(1, -1).map(cell => cell.trim()))
-    .filter(cells => cells.length >= 4)
-    .map(cells => {
-      const rawPath = cells[1].replace(/`/g, '');
-      const resolvedPath = expandPathHint(rawPath);
-      return {
-        name: cells[0],
-        path: rawPath,
-        resolvedPath,
-        group: cells[2],
-        role: cells[3],
-        exists: exists(resolvedPath),
-      };
-    })
+  const rows = discovery.rows
     .map(row => {
       const iconSet = iconSetForNode(row);
       return iconSet ? { ...row, iconSet, thumbnail: iconSet.badge } : row;
     });
   return {
-    source: nodeMap,
-    count: rows.length,
-    online: 0,
+    ...discovery,
     iconManifest: { path: iconManifest.manifestPath, count: iconManifest.records.length },
     iconized: rows.filter(row => row.thumbnail).length,
     rows,
@@ -727,13 +817,20 @@ function getProviderCostSurvey(options = {}) {
   return payload;
 }
 
-async function checkLocalServices() {
-  const checks = await Promise.all(localEndpoints.map(async endpoint => {
+async function checkLocalServices(options = {}) {
+  if (!options || typeof options !== 'object' || Array.isArray(options) || Object.keys(options).some(key => key !== 'ids')) throw new Error('invalid_service_selection');
+  let selected = localEndpoints;
+  if (options.ids !== undefined) {
+    if (!Array.isArray(options.ids) || !options.ids.length || options.ids.length > localEndpoints.length || options.ids.some(id => typeof id !== 'string') || new Set(options.ids).size !== options.ids.length || options.ids.some(id => !localEndpoints.some(endpoint => endpoint.id === id))) throw new Error('invalid_service_selection');
+    selected = localEndpoints.filter(endpoint => options.ids.includes(endpoint.id));
+    if (selected.some(endpoint => { const url = new URL(endpoint.url); return url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || url.username || url.password; })) throw new Error('invalid_service_url');
+  }
+  const checks = await Promise.all(selected.map(async endpoint => {
     const startedAt = Date.now();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 900);
     try {
-      const response = await fetch(endpoint.url, { method: 'GET', signal: controller.signal });
+      const response = await fetch(endpoint.url, { method: 'GET', signal: controller.signal, ...(options.ids !== undefined ? { redirect: 'error' } : {}) });
       return { ...endpoint, online: true, status: response.status, ms: Date.now() - startedAt };
     } catch (error) {
       return { ...endpoint, online: false, status: 0, ms: Date.now() - startedAt, error: error.name === 'AbortError' ? 'timeout' : error.message };
@@ -900,6 +997,7 @@ module.exports = {
   checkLocalServices,
   createFlowExplainer,
   getContext,
+  getNodes: summarizeNodes,
   getMusicLibrary,
   getProviderCostSurvey,
   getShipAssets,

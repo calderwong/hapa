@@ -1,5 +1,67 @@
 {
   "id": "hapa-node-space",
   "name": "Hapa Node Space",
-  "intention": "Orient people and agents in Hapa through Node Space, local discovery, service checks and protocol guidance."
+  "intention": "Local-first Hapa front door and Electron Node Space host for ecosystem orientation, read-only local discovery, service checks, and protocol-flow authoring.",
+  "node_type": "hapa-node-space",
+  "display_name": "Hapa Node Space",
+  "description": "Local-first Hapa front door and Electron Node Space host for ecosystem orientation, read-only local discovery, service checks, and protocol-flow authoring.",
+  "default_port": 8876,
+  "auth_type": "loopback_read_only",
+  "launch_config": {
+    "command": "npm run desktop",
+    "cwd": ".",
+    "api_command": "npm run api -- --port 8876"
+  },
+  "capabilities": [
+    "node-space",
+    "purpose-grounded-onboarding-cli-v2",
+    "ecosystem-discovery",
+    "local-health",
+    "capabilities-disclosure",
+    "node-inventory",
+    "service-checks",
+    "provider-cost-survey",
+    "flow-explainer-authoring",
+    "universal-card-plane-discovery"
+  ],
+  "endpoints": {
+    "health": "/health",
+    "capabilities": "/capabilities",
+    "context": "/v1/context",
+    "nodes": "/v1/nodes",
+    "music": "/v1/music",
+    "ships": "/v1/ships",
+    "services": "/v1/services",
+    "provider_costs": "/v1/provider-costs"
+  },
+  "cli": {
+    "command": "hapa-node-space",
+    "entry": "bin/hapa-node-space.js",
+    "health": "npm run cli -- health",
+    "capabilities": "npm run cli -- capabilities"
+  },
+  "ui": {
+    "desktop": "npm run desktop",
+    "static_front_door": "site/index.html",
+    "node_space": "site/node-space.html"
+  },
+  "parity": {
+    "api": true,
+    "cli": true,
+    "ui": true,
+    "desktop": true,
+    "scope": "Read-only local discovery and flow-authoring contract. The Node Space Docs panel remains a product hardening item, not a missing UI surface."
+  },
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "shared_grounding": "docs/HAPA_SHARED_GROUNDING.md",
+    "protocol_awareness": "docs/PROTOCOL_AWARENESS.md",
+    "agent_entrypoints": "docs/AGENT_ENTRYPOINTS.md",
+    "api": "docs/API.md",
+    "cli": "docs/CLI.md",
+    "ui": "docs/NODE_SPACE_DESKTOP.md",
+    "feature_parity": "docs/FEATURE_PARITY.md",
+    "universal_card_plane": "docs/UNIVERSAL_HAPA_CARD_PLANE.md"
+  }
 }

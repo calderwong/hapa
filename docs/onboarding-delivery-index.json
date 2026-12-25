@@ -1,0 +1,7 @@
+{
+  "contract": "hapa.protocol-index/v1",
+  "owner": "hapa-front-door",
+  "documents": [
+    {"slug":"hapa-onboarding-delivery-v1","title":"Bounded onboarding delivery and honest byte receipts","path":"docs/ONBOARDING_DELIVERY.md"}
+  ]
+}

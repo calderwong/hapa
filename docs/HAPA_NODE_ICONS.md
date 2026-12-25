@@ -1,6 +1,6 @@
 # Hapa Node Icon Sets
 
-Generated Hapa/Astros SVG icon sets for 106 Hapa nodes.
+Generated Hapa Neoblade SVG icon sets for 106 Hapa nodes.
 
 Assets live in `site/generated/node-icons/<node-slug>/` with three variants:
 
@@ -14,7 +14,7 @@ Wiki mirror: `$HAPA_DESKTOP_ROOT/Hapa_Worldbuilding_Wiki/Cards/Node Icon Cards/`
 
 Contact sheet: `site/generated/node-icons/hapa-node-icons-contact-sheet.svg`
 
-The visual language follows the Hapa/Astros operator system: deep neutral base, luminous cyan/gold accents, type-colored orbit rings, telemetry grid, and function-specific node symbols.
+The visual language follows the Hapa Neoblade / NeonBlade Operator system: deep neutral base, luminous cyan/gold accents, type-colored orbit rings, telemetry grid, and function-specific node symbols.
 
 ## Consumer Sync
 

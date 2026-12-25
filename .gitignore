@@ -40,3 +40,9 @@ site/wiki-vault
 # Generated media and protocol/card render artifacts. Route through vault/Hypercore
 # flows or regenerate locally instead of publishing source history.
 site/generated/
+
+# Generated ecosystem graph indexes.
+graphify-out/
+
+# Private immutable discovery/verification receipts (not a public registry).
+runtime/

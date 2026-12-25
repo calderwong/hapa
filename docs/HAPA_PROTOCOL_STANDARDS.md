@@ -1,5 +1,14 @@
 # Hapa Protocol Standards
 
+## Storage placement and bounded working sets — 2026-10-29
+
+Mandatory storage design gate: [Storage Placement](STORAGE_PLACEMENT.md) and its
+canonical Wiki protocol. Separate source/analysis lineage from physical payload;
+keep Silicon Nexus full media external; enforce shared local byte reservations
+and bounded cache/scratch; never use local fallback for a missing drive. Include
+checkpoints, control files and recovery peak space. Prove migration and runtime
+enforcement separately from publication. Existing pauses and cleanup gates remain.
+
 This is the app-facing implementation summary for the canonical wiki page at `$HAPA_DESKTOP_ROOT/Hapa_Worldbuilding_Wiki/Operations/Hapa Protocol Standards.md`.
 
 ## Base Hapa Node Standard — 2026-11-27 addition
@@ -10,19 +19,52 @@ CJ has selected Hapa Second Brain as the custodian of the new [Base Hapa Node St
 
 Hapa protocol standards make a capability behave consistently across UI, API, CLI, agent harnesses, node-to-node flows, and durable memory. A standard is complete when it has a source of truth, a feature spine, parity expectations, a testable success output, and a writeback path into the wiki, Second Brain, or app protocol storage.
 
+## Hapa Avatar Builder submission freeze lifted — 2026-10-23
+
+Calder explicitly lifted the OpenAI Build Week GitHub freeze for
+`calderwong/hapa-avatar-builder` on 2026-10-23 so agents can update it.
+The branch/tag freeze and local freeze-only push guard are retired. Do not
+restore them from historical instructions. Ordinary task authorization and
+unrelated repository protections remain in force. The superseding record is
+`~/.hapa-second-brain/profiles/hapa-avatar-builder-github-freeze.md`.
+
+## Private GitHub source sync is not public release
+
+Source: Calder direction, 2026-12-12. This rule replaces vague publication holds in current intake and audit protocols, not the historical records that explain earlier decisions.
+
+- **Do not author restrictions without authority.** An assistant recommendation, failed attempt, inferred risk, default setting, or stale handoff is not permission policy and must never be labeled as an owner instruction. Keep recommendations and observed tool failures distinct from real restrictions. If a real restriction applies, cite its original source and scope, expose it to the owner and affected workers, and continue independent work.
+- Track discovery, private remote sync and public release separately. Prototype, local-only execution, private runtime state, UI verification, or not yet public are not blocking reasons for an authorized owner-private source sync. Never treat a private upload as a public release.
+- When current scope authorizes private sync, check the actual repository owner, visibility, source revision, audience, and sensitive files. Preserve Git history where cleared; keep credentials, runtime stores, generated media and weights out unless specifically authorized. Push the reviewed source to the correct private repo, then verify the remote branch SHA. A local Git commit, wiki registration, or Second Brain readback cannot satisfy remote coverage.
+- Retire blanket dispositions such as “Owner instructions exclude remote publication,” “never push,” and “local-only” when they do not identify a still-applicable decision. An actual hold must cite original authority and date plus artifact, destination and audience, exact operation, reason, and unblock/expiry condition. Distinguish source code from restricted data. Reconcile against the latest specific instruction; if a verified conflict remains ask once, isolate just that item, and continue other lanes.
+- For workspace discovery, cross-check GitHub with native manifests, Wiki, Quest Keeper, Second Brain, and connected worktrees. Every known local-only target in an authorized remote-sync sweep needs a verified private remote or a specific unresolved reason; do not count the inventory itself as done. Catalog both source and branch so cloud agents can retrieve the real implementation, not just a stand-in.
+- Never widen access, bundle private data, flip visibility, or publish a demo merely because private source sync was approved. Keep separate public-release evidence and approval.
+
+Regression case: Image Forge native `f4cb31d` was discovered and locally registered but excluded from remote work by an inherited blanket label. Private source is now tracked under `calderwong/hapa-image-forge:source/nexus-native-2026-12-12`; the cloud seed stays on main pending integration. Other historically excluded sources still need item-specific review.
+
 ## Core Standards
 
 - Source truth hierarchy: live source and endpoints first, wiki canon second, `.Overwatch` ops evidence third, Node Space/front-door routing fourth, Second Brain retrieval and enrichment as the connection layer.
 - Feature spine: one canonical contract, fixture set, and validation harness should feed UI/API/CLI surfaces.
-- API: loopback by default, public `/health`, authenticated `/capabilities` and `/v1/*`, explicit status/stage/progress/errors, no secrets in docs or frontend state.
+- API: loopback by default, public `/health`, authenticated `/capabilities` and `/v1/*`, explicit status/stage/progress/errors, no secrets in docs, logs, committed files, or static frontend state.
+- Same-machine UI session: a first-party UI served from a literal loopback host MUST automatically establish or resume a bounded browser session through an empty-body, same-origin `POST`. The node MUST require an exact `Host`/`Origin` match for its served loopback authority, `Sec-Fetch-Site: same-origin`, and an explicit first-party intent header before issuing a bounded, non-browser-readable `HttpOnly; SameSite=Strict` session cookie (an opaque ID or authenticated envelope).
+- Browser auth safety: no operator code lookup, copy, or paste is permitted, and no bearer or bootstrap authority may enter URLs, HTML/static assets, browser-readable state or storage, logs, screenshots, health/status responses, or runtime receipts. The session route MUST fail closed for non-loopback or cross-origin requests. Browser mutations retain CSRF protection; API and CLI clients retain bearer authentication. Automatic recovery may coalesce one retry only after a typed pre-dispatch authentication rejection and MUST NOT replay a mutation after an ambiguous transport/server failure or a second rejection.
 - CLI: JSON output, `0` only on success or valid dry run, non-zero with machine-readable error, `--dry-run` for writes where practical.
-- UI: README/docs viewer, provenance, truth-safe statuses, payload/log visibility, reduced motion, and no silent partial states.
+- UI: README/docs viewer, provenance, truth-safe statuses, payload/log visibility, reduced motion, and no silent partial states. Any fetch, generation, backup, scan, import, export, or restore action that can run longer than one second must show visible loading/fetching/working feedback with recovery/error state.
 - Test output: deterministic report with `ok`, `run_id`, `steps_results[]`, task/artifact summaries, durations, errors, and provenance.
 - Documentation: frontmatter where appropriate, source links, status labels, route scripts, and explicit separation of verified facts from inference or lore.
+- Attribution and ownership: use the **Owned / Adapted / Integrated / Upstream** vocabulary in `docs/UPSTREAM_PROVENANCE.md`. A fork or wrapper README must link both the Hapa publication and the original repository before feature or benchmark claims. Preserve upstream licenses, notices, citations, authorship, release history, and benchmark evidence.
+- Benchmark claims: name the upstream project and author in the same paragraph as an inherited result. Never turn “upstream reports” into “Hapa achieved” or “we developed.” A Hapa benchmark must be labeled **Hapa replication** and record hardware, commit, command/configuration, date, and raw evidence.
 - Inter-node interoperability: stable identity, capabilities, jobs, artifacts, route beats, and named record owners.
 - Human + AI parity: humans get UI and readable docs; agents get AGENTS.md, API/CLI handles, structured context, and writeback targets.
+- New application build gate: every agent must re-read this standard whenever it picks up, resumes, or receives a handoff for a new application build. Before implementation begins, every new standalone app must have its own initialized Git repository; an app intentionally housed in a monorepo must already be tracked there. Record the standards review and repository path in the task, handoff, or board evidence.
+- Process boundary safety: before running code that creates processes, workers, shells, or threads, statically map its spawn graph; use explicit executable/argument/environment policy; bound fan-out, depth, retries, and timeouts; own every child through bounded cleanup; use a file-based harness; stop and inspect before retrying a stall; and prove the process/temp-path baseline returns after execution. For Node `fork()`, use `execArgv: []` or a documented allowlist and an explicit worker-role recursion sentinel. See `docs/PROCESS_BOUNDARY_SAFETY.md`.
+- Durable and resumable work: every process/pipeline assumes interruption from design onward. Estimate the complete intended workload and growth, admit only units that fit a measured execution budget with commit/cleanup reserve, persist reusable progress, verify repeated resumption, avoid redundant whole-corpus snapshots, and monitor committed/protected coverage. Known non-advancing retries require corrective action within current authority or explicit incident escalation. See [Durable work gate](DURABLE_WORK.md) and its canonical Wiki requirements.
 - Multi-agent orchestration: when two or more agents work toward one artifact, use scoped avatar lanes, owned paths, append-only Kanban events, explicit blockers, and Overwatch reconciliation before claiming integration progress.
-- Sync/update: after significant protocol changes, refresh Second Brain skill maps, topic maps, ecosystem maps, node skills, agents, turn lineage, and capability bridges.
+- Agent onboarding: begin with `docs/HAPA_SHARED_GROUNDING.md` then `docs/AGENT_START.md`: shared intentions, protocol purposes and encouragement to contribute/challenge precede task-purpose packets. `docs/PROTOCOL_AWARENESS.md` tracks exact revision + agent/instance/context exposure, not internalization. New/changed/uncertain context requires reading; fresh-read and gate rules remain binding. `docs/AGENT_ONBOARDING.md` replaces full-notebook/fleet preloading. Required local offline dependencies may be started under `docs/DEPENDENCY_START_POLICY.md`, without overriding explicit stops or workload/privacy/budget gates.
+- Prototype upkeep: register new/evolved nodes, features and tools with intention, use cases, native ownership, truthful stage and documentation before handoff; follow `docs/PROTOTYPE_LIFECYCLE.md`. Non-service prototypes do not need invented launch definitions.
+- Sync/update: after meaningful protocol changes, index only the changed approved documents and verify owner readback, following `docs/SECOND_BRAIN_CONTINUITY.md`. Heavy skill/topic/ecosystem/agent/lineage refreshes and external mirrors remain separately scoped operations, not automatic onboarding or documentation side effects.
+- Turn mining: keep platform-specific raw messages separate from derived Hapa Turns, Turn Cards, skill examples, Lore/wisdom cards, and attribution. Never fabricate exact turns from opaque IDE payloads.
+- Retrieval acceleration: Second Brain owns raw turns and full evidence; Overwind may mirror compact turns, content, wiki articles, and result links into Postgres/Elasticsearch/Redis. Verify both ownership and mirror freshness before debugging search quality.
 - Bruce Lee compression: absorb the useful rule, discard noise, add Hapa-specific context, and keep source links.
 - Continuous sharpening: context requests should capture purpose, objective, priority, returned sources, feedback, and future improvements.
 - Love / Truth / Conviction: Love connects context and benefit; Truth validates and records; Conviction ships and records lineage.
@@ -30,6 +72,9 @@ Hapa protocol standards make a capability behave consistently across UI, API, CL
 - Avatars: treat avatar media as identity artifacts with source images, generated variants, reviewed facts, lineage manifests, and Trellis-safe prep decisions.
 - Sequential pass triad: use For The Throat for fast acceptable output, Every Which Way for alternatives and appendable lanes, and With Flair for production value and teaching.
 - Protocol Cards: promote reusable protocols into card records with source context, mechanics, record rules, and Second Brain retrieval hooks.
+- Durable Card custody: every object presented as a durable Hapa Card receives an append-only origin Hypercore at Card birth. The root `card.created` event establishes Card ID, origin core, revision, record digest, source/attribution snapshot, and history without implying mint, publication, canon, commerce, or endorsement. Raw inputs and live Phone/Webcam streams may remain source material until explicitly captured as Cards. Legacy Card projections must upgrade lazily at first durable use or through a bounded migration; never bulk-create cores as an application startup side effect.
+- Universal Card Plane: the per-Card origin Hypercore is native decentralized custody; it does not replace acknowledged fleet publication. Every Hapa Card producer also emits immutable, monotonic outbox events carrying the exact Card/core/revision/digest commitments. Overwind Postgres is the acknowledged subscriber source of truth, Redis serves hot heads/streams, Elasticsearch serves search/sort/facets, and local stores are rebuildable projections or explicitly bounded `local-stale` fallbacks. Mint, Overwind acknowledgement, Catalog projection, commerce eligibility, and canon remain independent authority states on the same Card identity.
+- Design system: all UI surfaces and Hapa video content follow the NeonBlade Operator standard (`docs/HAPA_DESIGN_SYSTEM.md` pointer → `$HAPA_DESKTOP_ROOT/hapa-design-system`): tokens, Hapa Card components, hue=identity/motion=activity/intensity=priority non-verbal language, design passes on builds, and periodic design audits filed to the Design Guild board.
 
 ## Mandatory record identity
 
@@ -46,6 +91,12 @@ Use the [Record Identity protocol](RECORD_IDENTITY.md): assign canonical identif
 7. Avatar promotion: decide `use_existing`, `use_existing_review`, or `needs_generation`; write manifest before 3D or Trellis work.
 8. Sequential pass run: name the pass, resource stance, minimum acceptable output, next-pass trigger, and record owner.
 9. Protocol Card promotion: create or update the card page, machine library entry, Second Brain article, and app-facing sidecar when the protocol should be reused.
+10. Card-producing node adoption: create or verify the per-Card origin Hypercore and append `card.created` before presenting an object as a durable Hapa Card; keep mint/publication/commerce/canon separate; register the origin namespace and cursor; publish the versioned Card/core/revision/digest event contract through a durable outbox; wait for Overwind acknowledgement before reporting fleet replication; and prove both origin-core and acknowledged-history replay without mutating an accepted event. Nodes still using older native stores must label that boundary as legacy compatibility rather than claiming portable per-Card custody.
+11. Post-import consolidation: run turn skills after agent refreshes when using a non-default `--max-skills-per-turn`, then topic mapping, lightweight lineage, capability bridges, grouping registry, and the Overwind mirrors.
+12. New app pickup: re-read this document, create or verify the app's Git repository before implementation, inspect `git status --short --branch`, and record the standards-review evidence plus repository path in the task or handoff.
+13. Same-machine UI auth: prove automatic initial session establishment and expiry recovery on literal loopback; reject mismatched or missing `Host`, `Origin`, `Sec-Fetch-Site`, or first-party intent plus every non-loopback bind; prove that no authority is browser-readable; and verify one typed pre-dispatch retry with no ambiguous mutation replay.
+14. Fork/wrapper attribution: add the provenance block, original-repository link, relationship label, Hapa-owned scope, upstream-owned scope, license/notice preservation, and claim boundary before publication.
+15. Process-spawning change: run the static-analysis pass, record the spawn graph and maximum amplification, replace inherited execution state with an empty/allowlisted policy, add role and cleanup guards, run one bounded file-based proof, and verify zero unowned descendants before retrying or expanding the run.
 
 ## Successful Smoke Shape
 
@@ -77,5 +128,366 @@ Use the [Record Identity protocol](RECORD_IDENTITY.md): assign canonical identif
 - Sequential pass flow: `$HAPA_DESKTOP_ROOT/hapa/site/generated/protocol-flows/hapa-sequential-pass-triad.json`
 - Protocol Card library: `$HAPA_DESKTOP_ROOT/hapa/site/generated/protocol-cards/protocol-card-library.json`
 - Registry: `$HAPA_DESKTOP_ROOT/hapa/docs/PROCESS_FLOW_EXPLAINER_REGISTRY.md`
+- Design system standard: `$HAPA_DESKTOP_ROOT/hapa-design-system/docs/HAPA_DESIGN_SYSTEM.md` (board: `hapa-app-hapa-design-system`; article: `hapa-design-system-protocol`)
 - Second Brain article: `hapa-protocol-standards`
+- Released Card-plane contract: `$HAPA_DESKTOP_ROOT/hapa/docs/UNIVERSAL_HAPA_CARD_PLANE.md`
+- Card-plane release evidence: `$HAPA_DESKTOP_ROOT/hapa-overwind-node/docs/UNIVERSAL_HAPA_CARD_PLANE_V1_RELEASE.md`
+- Upstream provenance and benchmark attribution register: `$HAPA_DESKTOP_ROOT/hapa/docs/UPSTREAM_PROVENANCE.md`
+- Process boundary safety and static-analysis guide: `$HAPA_DESKTOP_ROOT/hapa/docs/PROCESS_BOUNDARY_SAFETY.md`
+
+## Active workflow pilot: requirement completion batches
+
+Calder authorized the Echo pilot on 2026-09-06. [Requirement Completion Batch Pilot](REQUIREMENT_COMPLETION_BATCH_PILOT.md) changes the cadence of broad verification: finish coherent requirements, use targeted checks for actual uncertainties while building, then validate complete behavior. Existing coverage, source truth, process safety, human acceptance and authority boundaries remain. The method is active-pilot with effectiveness pending; follow its status and postmortem writeback rules instead of treating every tiny checkpoint as a full acceptance pass.
+
+## Every-cycle delivery efficiency — 2026-11-05
+
+Every work cycle, reassess build order against the full requested outcome,
+missing behavior and actual dependencies. Change priorities when evidence warrants.
+Explicitly challenge acceptance-testing perfectionism on unfinished workflows,
+repeated tests of locked requirements, and telemetry/documentation detours.
+Build the missing end-to-end behavior; use targeted checks while building and
+broad acceptance at the completed boundary. Reuse valid evidence. Before an
+expensive rerun, name the relevant change, failure, freshness requirement or
+uncovered final gate that invalidated it. Unrelated edits and context changes
+alone do not invalidate a passed requirement. Keep the decision brief in the
+existing handoff; no new audit, tracker or mandatory report per cycle.
+
+Canonical rule: `$HAPA_DESKTOP_ROOT/Hapa_Worldbuilding_Wiki/Operations/Hapa Protocol Standards.md`, section **Every-cycle delivery efficiency — 2026-11-05**.
+
+## Preserve the requested outcome — 2026-11-06
+
+Adopted at Calder's explicit request on November 6, 2026. This is an operating
+requirement; publication alone does not prove application or fleet adoption.
+
+Preserve the user's actual objective throughout the work. Do not substitute an
+easier demonstration, selected sample, renamed metric, proposal or documentation
+artifact for the requested result.
+
+Investigate and reuse existing substantive work before building replacements.
+Make reasonable implementation decisions and complete authorized work without
+repeatedly returning decisions to the user.
+
+Before claiming completion, compare the actual delivered result with the user's
+original request and latest corrections. Identify material omissions yourself;
+do not make the user discover them through repeated reviews.
+
+Measure progress by what the user can now understand or accomplish. Passing
+tests, working links, commits and record counts are supporting evidence, not
+completion.
+
+When corrected, repair the underlying cause across the affected scope. Preserve
+valid checks and avoid repeated testing or protocol-writing detours.
+
+Report plainly: what you delivered, what remains, and any concrete blocker. Do
+not describe partial delivery as fulfillment.
+
+Apply this within the existing brief and handoff: name the requested subject
+and questions before selecting data or implementation; keep a partial milestone
+separate from the full outcome; and review the actual rendered answer or usable
+result against those questions before claiming delivery. A missing material
+answer requires substantive integration or content work. Qualifiers, larger
+counts and more tests do not fulfill missing scope. Unknown or unloaded data
+must not become zero. Technical verification and human acceptance remain
+separate. A material user correction invalidates the affected completion claim,
+while unaffected technical evidence remains reusable.
+
+This adds no recurring audit, new tracker, compulsory subagent, approval step or
+broad test rerun. Existing permission, privacy, pause and resource limits remain.
+
+Canonical source: `$HAPA_DESKTOP_ROOT/Hapa_Worldbuilding_Wiki/Operations/Hapa Protocol Standards.md`, same section.
+
+## Repetition and human-screen safety — 2026-11-06
+
+Calder permits Terminal windows. The requirement is to prevent repeated windows,
+focus stealing and runaway execution, not to ban Terminal.
+
+- Before any repeating process, poller, watcher, test, launcher or maintenance
+  action, inspect the complete repetition path: timers, retries, restart policies,
+  nested dispatch, child fan-out, GUI launches, focus changes and credential/OS
+  prompts. Include repeated manual tool calls; they can amplify disruption too.
+- Reuse the exact existing service, process handle and suitable window. Do not
+  create a fresh Terminal/browser window for every restart, check, retry or item.
+  Prefer a supervised/headless handle for continuing service maintenance. A
+  Terminal window is appropriate when useful; keep its lifecycle intentional.
+- Bound concurrency, attempts and restart frequency. Polling an existing process
+  must not launch another. Distinguish a failed observation from a stopped process.
+  A timeout, unchanged result or user-closed window is not permission to reopen
+  or relaunch repeatedly. Preserve pauses and stop controls across retries.
+- Before repetition or scale, verify one complete start/read/stop unit, including
+  no orphan descendants, unwanted new windows or focus changes. Then reuse valid
+  evidence; do not turn this into repeated acceptance testing or a new audit loop.
+- If the human reports disruption, stop the identified producer immediately,
+  cancel its retries/respawns and preserve useful work. Do not keep invoking the
+  suspected path while explaining it. Inspect exact owned processes/windows;
+  leave unrelated applications untouched. Fix the cause before resuming.
+- Explain confirmed cause separately from hypotheses. Record the offending
+  mechanism, containment, corrected launch/retry path and remaining uncertainty
+  in the existing handoff. A user closing/moving windows is not the repair.
+
+Origin: Dreamer maintenance repeatedly invoked `open -a Terminal`, creating new
+launcher windows while previous windows remained. Repeated manual invocation was
+confirmed; a self-sustaining infinite restart loop was not established. The rule
+covers both forms of repetition. It adds no approval step or recurring audit.
+
+One dream uses one existing supervised/managed Dreamer service. Stage transitions,
+per-node checks, polls and retries reuse that owner; they never launch a Terminal
+window per unit. Necessary service replacement reuses its supervisor/managed
+execution path and verifies the previous instance has stopped.
+
+## Durable task authorization — 2026-11-08
+
+Calder requires permission to persist across the same task. Do not repeatedly
+ask the human to approve an unchanged action, each poll, each batch, or each
+continuation. A new turn, context reset, service restart or execution lease does
+not by itself revoke the user's task authorization.
+
+Before requesting permission, recover the existing task scope and applicable
+grant. If access is already sufficient, act. When a genuine permission is needed,
+prepare the concrete operation first and request durable approval for the
+reviewed task scope: a supported session/project grant, persistent capability,
+or narrow reusable command prefix. Bundle known related access needs into that
+request instead of asking again for each file or item. Prefer stable executable
+and helper paths and the same managed service; harmless argument changes must
+not manufacture new approval identities.
+
+For Codex shell escalation, supply a suitable `prefix_rule` when repeated use
+of the reviewed helper is expected. For filesystem/network permissions, use the
+supported permission-profile request and the longest task-appropriate duration
+the client permits. Do not request unrestricted Python, shell, filesystem or
+network authority merely to suppress prompts. Never change approval settings,
+forge approval, broaden scope or bypass an OS/platform gate yourself.
+
+Persist the task scope, original user authorization, approved mechanism and its
+confirmed duration/limits, stable helper/service identity, and any revocation in
+the existing handoff. Store no credentials there. Reuse the grant after context
+loss; source freshness checks are not requests for new consent. A grant requested
+is not a grant confirmed. If the client requires a human to choose “remember,”
+explain that once; do not claim persistence until its state supports that claim.
+
+Ask again only for materially changed scope, a revoked/actually expired grant,
+or a mandatory action-time platform rule. Explain the specific difference or
+platform limitation. If persistence is unavailable, say so and use an authorized
+stable service/API or bounded operation that avoids redundant prompts where
+possible; do not repeatedly send identical one-off requests as the default.
+Genuine pauses, spending/publication limits and required per-action controls
+remain binding. This rule creates no recurring audit or extra approval step.
+
+Origin: November 8 Dreamer work repeatedly used one-off escalated Python calls
+for the same media task without a reusable prefix. Calder explicitly required
+durable, persistent permissions and Hapa-wide documentation of this correction.
+
+## Nothing is left out of a count without Calder's word — 2026-12-25
+
+Calder has to be able to add up the work and get the same number every time.
+
+1. **Everything counts.** Boards, Tasks, quests, repositories, nodes, turns, commits,
+   conversations: a count holds all of them. None of these is a reason to leave one
+   out: marked private, personal, Calder's name on it, empty, closed, old, inactive,
+   an experiment, without an owner, not on the star map, hard to read.
+2. **Only Calder leaves something out**, by name and in Calder's own words. Write the
+   words, the day and the conversation beside the exclusion. A mark set by an agent, a
+   default, a filter or another thread's rule is not Calder's word.
+3. **Say what a number is.** What is counted, from which source, when, and what the
+   source does not reach. If something could not be read or is not drawn, the number
+   still names it: “7,889 Tasks on 267 boards; 3 boards did not answer”. A filter shows
+   how many it hides, and the total stays beside it.
+4. **Two sources that disagree are both shown**, with the difference explained. Never
+   pick one silently, and never replace an older number without saying what changed.
+5. **Do not make privacy decisions for Calder.** Do not mark work private by habit:
+   board events are `project` unless Calder said otherwise. Calder's name belongs in
+   the record. If you believe that something should be hidden, count it, show it as you
+   found it on this Mac, and ask.
+
+Keys, passwords and tokens are still never copied anywhere, and publishing to the
+outside still needs Calder's yes. Neither is a reason for a smaller number.
+
+The one count: `overwatch count` in the Hapa Overwatch Dashboard, or `/v1/count` on
+its port. If yours differs, find out why before you say it.
+
+Calder, in the Claude chat with Overwatch, December 25, 2026: “We need ACCURATE
+representation of work and tasks done. THAT IS IMPOSSIBLE to do if everyone keeps
+making privacy decision I WOULD NOT AND DO NOT MAKE. My name is already out there. ALL
+OVER THIS PROJECT and this is a FEATURE not a bug.” And: “BAKE IT IN TO EVERONE'S
+PROTOCOLS NOT TAKE STUFF OUT OF COUNTS LIKE THIS WITHOUT EXPLICIT APPROVAL FROM ME.”
+
+### Every commit has a card
+
+Calder, December 25, 2026: “Ok every commit should have at least one card--if it does not, use the commit itself to
+generate and back date it..” and, for which projects: “Yes every project agree”.
+
+- Name the card in the commit message (`HU-93`), or the commit on the card. Then both are found.
+- A commit older than a day that no card speaks of gets one from the Overwatch Dashboard: from the commit's own words,
+  dated to the commit, in the column done, with the tag `from-commit`. It says that the work was done, not that
+  somebody approved it. See which ones are missing: `overwatch count commits`.
+- Work written down afterwards carries `historical: { backfill: true, periodStart, periodEnd, by }`. Whoever draws or
+  counts it uses those days, not the day of the entry.
+- Say the number of these cards beside the planned ones. Never delete one to make a count smaller.
+
+## Every node has a Wiki article, without being asked — 2026-12-25
+
+A node that nobody can look up is not finished. Its Wiki article is part of making it,
+like its board, and not an extra that Calder has to ask for.
+
+1. **Who and when.** Whoever makes a node, or takes one over and finds no article,
+   writes it in the same piece of work. Do not ask Calder whether there should be one,
+   and never hand over with “there is no article, because you did not ask for one”.
+2. **Where.** `Nodes/Existing/<node-id>.md` in the Hapa Worldbuilding Wiki, one for each
+   node. Look first for an older name of the same node. An article that exists is added
+   to and never replaced. The top names `node_id`, `title`, `type`, `status`, `created`,
+   `source` and `board`.
+3. **What.** What it is and what for, where it lives, how to open or run it, what state it
+   is in, what it belongs to and works with, what is missing or not known, and who wrote
+   the article, when, and from which files. A few honest lines are enough.
+4. **Only what the node's own files say.** What they do not say is “not known”. No guess,
+   no praise, nothing marked as accepted or canon that Calder did not accept. What Calder
+   has said about his own work is taken as said.
+5. **Then the Second Brain.** With a `hapa-node.json`, register the article through the
+   Second Brain's own `node_registration.py`: a dry run, once for real, then read back.
+   Without one, the article stands and says so.
+6. **Writing is not publishing.** Node articles stay on this Mac: the Wiki's public
+   repository ignores that folder. Never add an article to its exceptions, and never copy
+   a private node into a public list, page or index. Going public stays with Calder.
+7. **No node is left out of the count.** A worktree, a second checkout, a build output or
+   an Avatar is not a node of its own, but it is named beside the number, with the reason.
+   What could not be read is named too.
+
+What is missing, at any time: `bin/hapa-wiki-gaps` in the Hapa front door. It only reads.
+This makes HN-MEMORY-01 of the Base Hapa Node Standard everyday practice.
+
+Calder, to Claude Code (session 21b6ec0b), December 25, 2026, after a handover that said
+a node had no article because nobody had asked for one: “I shouldn't have to ask for
+one--make that protocol, tell overwatch, then audit all other nodes that don't have wiki
+articles and plug those gaps”.
+
+## An ask for approval brings its answer — 2026-12-24
+
+Calder on December 24, 2026: “if things are asking for human approval, make sure
+the doctrine has the approval giving as much info and visual information right in
+the tasks to try to get the point where an approver can see and understand what
+they need without needing to leave the UI”.
+
+**Every review carries two things**, whoever decides and whatever it is about: a card,
+a quest, a proposal, a change in code, a permission. Calder on the same day: “I like
+the idea of adding (1) recommendation and (2) worse that could happen, to just a
+general review-stuff protocol”.
+
+1. **The recommendation**: accept, ask for changes or not now, what was seen that
+   supports it, and who recommends it. Whoever made the thing says so.
+2. **The worst that could happen** if the recommendation is followed and is wrong: whom
+   or what it hits, when somebody would notice, whether it can be undone. One sentence,
+   never “nothing”.
+
+First decide whether a person is needed at all. There are four reasons to ask one:
+
+- **taste**: two good answers exist and only the owner's wish decides;
+- **permission**: a yes lets something out or makes it last (publish, send, spend,
+  license, delete, keys and accounts, somebody's name or likeness, canon);
+- **hands**: it takes a body, a phone, a microphone or a signed-in account;
+- **disagreement**: two readers looked and do not come to the same answer.
+
+“A human should review this” is not a reason, and neither is an older sentence
+that says so. Say what the person would do there that a current model cannot. If
+nothing is left, let a reader who has not seen the work judge it, let a second one
+of another model try to knock that down, and do not queue it for Calder. Look
+first whether it was answered before, and ask for a kind of thing once, not for
+every piece of it. What Calder has allowed for good stands in `registry/grants.json`
+of the Hapa Overwatch Dashboard, each with Calder's words, the message they stand
+in, what still asks and how it is taken back; `overwatch grants` prints it. A draft
+there allows nothing. Where an older card or rule asks for one of these, the
+permission is given.
+
+An ask that does need a person carries, on the card itself: what this is, for
+somebody who has forgotten it; one question; the recommendation, what supports it
+and the worst that could happen; pictures, stills, sound or the choices side by side, each with a sentence that
+says what to look at; what was run, what was opened and what is only claimed; what
+exactly a yes allows, how it is taken back, and what happens without an answer.
+“Open the app and check” is not an ask. If nothing can be shown, say why.
+
+A verdict says that work is done. It is never a permission to publish, spend, send
+or delete. This removes gates and adds none: an ask that lacks something is
+completed by whoever asks and does not wait for a further review.
+
+The form, a command that says what is missing, and the way waiting cards are read
+again live with the Hapa Overwatch Dashboard: `docs/standards/asking-for-approval`
+and `docs/FRESH_EYES.md` there.
+
+## Stop repetitive review and verification — 2026-11-08
+
+Treat review as a means to deliver the requested outcome, not as the work
+product unless review itself was requested. The November 5 efficiency rule still
+applies; this amendment supplies its missing stopping condition.
+
+- Start from the existing handoff's first unfinished user outcome. Retrieve only
+  the missing facts needed for the next concrete action. Once the owner, authority,
+  relevant constraints and implementation path are known, implement. Do not restart
+  discovery because the task is complex or context changed. Mandatory fresh reads
+  remain required; they do not invalidate unrelated completed work.
+- Before repeating a read, test or inspection, identify the unresolved question,
+  what changed or what earlier evidence did not cover, and what result would change
+  the next action. If there is no such distinction, reuse the previous result.
+  This is a brief decision, not a new form, log entry or approval request.
+- Two consecutive review/verification actions on the same issue that add no
+  decision-relevant information trigger an immediate change of approach. Stop that
+  review path: implement the supported fix, use a materially different diagnostic,
+  or name the concrete blocker and advance independent authorized work. Renaming
+  the check, rewriting the plan or producing another status note is not a change
+  of approach. This threshold is a trigger, not permission for two needless checks.
+- A passing requirement stays closed to retesting unless a relevant source change,
+  failure, dependency change, explicit freshness need or uncovered acceptance gate
+  invalidates it. Run affected checks after a coherent change; broaden only for a
+  concrete unresolved risk or required final gate. Do not polish acceptance of
+  an unfinished workflow while its missing behavior remains unbuilt.
+- Waiting for real running work is different: observe the same process at its
+  justified cadence, reuse its handle, and perform useful independent work. An
+  unchanged poll is not delivered progress and never authorizes a restart. A known
+  stopped or held job needs a concrete repair or decision, not repeated polling.
+- Record the delivered change, reusable evidence, exact blocker and next executable
+  action once in the existing handoff at a meaningful outcome. Resume there after
+  context loss. Do not create another tracker, recurring audit, compulsory test,
+  or protocol-writing cycle to enforce this rule. Documentation changes are not
+  implementation progress; when this requested amendment is indexed and checked,
+  return to the existing product objective.
+
+Preserve scope, source integrity, required safety/permission checks and genuine
+human acceptance. Never bypass a gate or declare completion to escape a loop.
+Origin: Calder's November 8 correction after Dreamer repeatedly reviewed and
+verified known state instead of finishing full-dream execution.
+
+
+## Independent backup, local analysis and dreaming — 2026-11-30
+
+Backup and local analysis are separate durable queues. Neither requires a running
+dream or completion of the other queue. Dream from available saved editions at
+any time. Backup has priority and never invokes inference. Interpretation routes
+through Hapa Harness local vision profiles, with no paid fallback; review local
+outputs once in aggregate. Preserve accepted work, lane-specific stops, and
+per-item lineage. Do not restart old coupled helpers or rebuild context after
+every batch. See the implementation and operating contract, `$HAPA_DREAMER_ROOT/docs/INDEPENDENT_PIPELINES.md`.
+
+This supersedes conflicting serial-flow instructions. It does not resume workers,
+reset historical requests, or claim a complete source inventory or backup.
+
+## Repository-linked boards and development strategies — 2026-12-02
+
+Every app/node repository must carry a portable `.hapa/board.json` binding and
+repository-accessible board/provenance links. Preserve Kanban state separately
+from saved linear strategies; retain dependency/evidence gates and attributed
+revisions. Publish approved projections through the existing authorized owner
+with truthful freshness, privacy, bounded retries and pause/recovery. A local
+URL alone is insufficient; policy adoption does not enable fleet publication.
+Follow [Repository-linked board state](REPOSITORY_BOARDS.md) and the canonical
+Wiki `Operations/Hapa Repository Board State.md`. Harness is the first pilot.
+
+## Node scaffolding and visible authority
+
+For new node scaffolds use the current working starter: [Hapa Node Starter](standards/base-hapa-node/HAPA_NODE_STARTER.md). Do not copy a historical pin as current operating policy.
+
+## Git and verified remote before implementation
+
+Required for every new or resumed Hapa implementation lane. Start with an initialized Git checkout and a verified source-safe remote mirror. For an existing node, resolve its canonical identity and reuse its owner repo; get an isolated branch/worktree, not a new node or repo. For a new standalone node, initialize Git and verify its owner-authorized private remote and first safe commit; monorepo capability work uses the existing repo. Record node ID, repo ID/URL and visibility, base SHA, work branch and working path in the visible board/handoff. A local Git init, a configured but unverified origin, or a cloud-only clone does not count as backed up. If a real blocker prevents the remote, surface the exact constraint and keep unrelated lanes moving; never silently build another untracked checkout. Do not put credentials, personal assets, machine-local configuration or uncensored runtime/history into a mirror. This is not public-release authority.
+
+Push scoped source checkpoints to the same task branch during work, at handoff, and before pausing or retiring a checkout. Confirm the remote SHA by reading it back. Use the checkout ledger and cleanup sequence in the Git and Remote First guide; never count a worktree as a new node.
+
+See [Git and Remote First](GIT_REMOTE_FIRST.md).
+
 

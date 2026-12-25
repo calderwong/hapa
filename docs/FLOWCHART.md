@@ -23,6 +23,16 @@ flowchart TB
   app --> agents[hapa-agent-registry-node]
   app --> crypto[hapa-crypto-node]
   app --> world[hapa-janus-world-node]
+  app --> catalog[.hapaCatalog]
+  app --> overwind[hapa-overwind-node\nUniversal Card Plane v1]
+  catalog --> overwind
+  overwind --> pg[(Postgres\nacknowledged append-only Card truth)]
+  pg --> redis[(Redis\nhot heads + streams)]
+  pg --> es[(Elasticsearch\nsearch + sort + facets)]
+  overwind --> search
+  agents --> catalog
+  catalog --> telemetry
+  catalog --> tasks
 
   media --> avatar[hapa-avatar-node]
   media --> songs[hapa-song-registry]
@@ -59,12 +69,19 @@ flowchart TB
   source[Raw source / conversation / song / image / idea] --> provenance[Raw + Artifact provenance pages]
   provenance --> synthesis[Wiki synthesis / draft article]
   synthesis --> card[Hapa Card draft]
+  card --> origin[Owning node durable outbox]
+  origin --> overwind[hapa-overwind-node acknowledges event]
+  overwind --> ledger[(Postgres immutable history + lineage)]
+  ledger --> hot[(Redis heads + subscriber streams)]
+  ledger --> index[(Elasticsearch search + sort + facets)]
   card --> anvil[hapa-anvil-node evaluates/forges]
   card --> media[hapa-mlx-station generates media]
   media --> assets[Image/video/audio assets + sidecars]
   anvil --> registry[Registry/projection entry]
   assets --> registry
   registry --> app[hapa-dev-proto card library]
+  hot --> app
+  index --> app
   app --> feedback[Human/agent review]
   feedback --> wiki[Wiki updates + open questions]
   wiki --> synthesis

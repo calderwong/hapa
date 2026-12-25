@@ -1,6 +1,6 @@
 # Hapa Node Space Desktop
 
-Hapa Node Space Desktop is the local Electron version of `site/node-space.html`. It keeps the 3D operating graph, music visualizer, flow-card animation surface, and Hapa/Astros styling, then adds a preload bridge for local filesystem and local-network work.
+Hapa Node Space Desktop is the local Electron version of `site/node-space.html`. It keeps the 3D operating graph, music visualizer, flow-card animation surface, and Hapa Neoblade styling, then adds a preload bridge for local filesystem and local-network work.
 
 ## Local Sources
 
@@ -50,11 +50,18 @@ The renderer only receives these capabilities through `electron/preload.js`; Nod
 
 ## Run
 
+Read the Markdown docs and static site directly from the checkout. The
+Electron desktop shell requires Node.js 22.12 or newer for the locked
+installation dependencies. From the Hapa checkout:
+
 ```bash
-cd $HAPA_DESKTOP_ROOT/hapa
-npm install
+npm ci
 npm run desktop
 ```
+
+Inspect the source roots above before using desktop actions. A missing
+optional local source limits the associated feature. It does not require
+copying private data or starting unrelated services.
 
 Desktop launcher:
 

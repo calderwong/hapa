@@ -15,7 +15,7 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
 }, { threshold: 0.12 });
 function observeNew(root = document) {
-  $$('section, .node-card, .hapa-card, .living-card, .brief-card, .mode-panel, .wiki-row, .repo-row', root).forEach(el => {
+  $$('section, .node-card, .front-card, .living-card, .brief-card, .mode-panel, .wiki-row, .repo-row', root).forEach(el => {
     if (!el.classList.contains('fade-in')) el.classList.add('fade-in');
     observer.observe(el);
   });
@@ -160,7 +160,7 @@ let commands = [
   { type: 'Start', title: 'Human introduction', desc: 'Canon-facing Hapa intro for people.', href: '#wiki:Canon%2FIntroduction%20for%20Humans.md' },
   { type: 'Start', title: 'AI-agent introduction', desc: 'Operating and context intro for agents.', href: '#wiki:Canon%2FIntroduction%20for%20AIs.md' },
   { type: 'Wiki', title: 'World Bible', desc: 'Broad canon anchor for the Hapa universe.', href: '#wiki:Canon%2FWorld%20Bible.md' },
-  { type: 'Wiki', title: 'Astro & Gravity Design System', desc: 'Hapa UI layer cake and Mode Gravity canon.', href: '#wiki:Systems%2FAstro%20%26%20Gravity%20Design%20System.md' },
+  { type: 'Wiki', title: 'Hapa Neoblade Design System', desc: 'Hapa UI layer cake and Mode Gravity canon.', href: '#wiki:Systems%2FAstro%20%26%20Gravity%20Design%20System.md' },
   { type: 'Repo', title: 'hapa-dev-proto', desc: 'Main Hapa AG app.', href: 'local-desktop/hapa-dev-proto/README.md' },
   { type: 'Dev', title: 'Repository State Matrix', desc: 'Current repo state and priority overlay.', href: 'local-desktop/Hapa_Worldbuilding_Wiki/Development/Repository%20State%20Matrix.md' }
 ];
@@ -315,9 +315,15 @@ function richSummary(card) {
 function goalList(goals = []) {
   return goals.length ? `<ol class="goal-list">${goals.slice(0, 4).map(goal => `<li>${escapeHtml(goal)}</li>`).join('')}</ol>` : '<p class="muted">No explicit goals found in the Markdown snapshot.</p>';
 }
+/* Hapa card state vocabulary: idle/active/selected (dg27-adopt-frontdoor-states) */
+function markSelectedCard(el) {
+  $$('[data-card-index][data-state="selected"]').forEach(other => { other.dataset.state = 'idle'; });
+  if (el) el.dataset.state = 'selected';
+}
 function closeCardInspector() {
   const inspector = $('#cardInspector');
   if (!inspector) return;
+  markSelectedCard(null);
   inspector.classList.remove('is-open');
   inspector.setAttribute('aria-hidden', 'true');
   inspector.removeAttribute('aria-modal');
@@ -395,7 +401,7 @@ function cardMarkup(card, index) {
       ? `<img src="${escapeHtml(poster.url)}" alt="${escapeHtml(card.title)}" loading="lazy">`
       : `<div class="mini-sigil">${escapeHtml((card.title || 'H').slice(0, 1))}</div>`;
   const skillNames = (card.skills || []).slice(0, 2).map(s => `<li>${escapeHtml(s.name || s)}</li>`).join('');
-  return `<article class="hapa-card ${escapeHtml(card.rarity || 'rare')}" data-card-index="${index}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(card.title)}">
+  return `<article class="front-card ${escapeHtml(card.rarity || 'rare')}" data-card-index="${index}" data-state="idle" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(card.title)}">
     <div class="mini-media">${mediaVisual}</div>
     <div class="card-face"><small>${escapeHtml((card.rarity || 'rare').toUpperCase())} / ${escapeHtml(card.card_type || card.theme || 'wiki')}</small><h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(clamp(richSummary(card), 178))}</p><div class="content-badges">${badges}</div><ul>${skillNames || (card.affixes || []).slice(0, 2).map(a => `<li>${escapeHtml(a)}</li>`).join('')}<li>${escapeHtml(card.status || 'local-wiki')}</li></ul></div>
     <a href="${escapeHtml(card.href)}" data-open-card>open source</a>
@@ -513,10 +519,10 @@ function renderCards() {
   $$('[data-card-index]', gallery).forEach(el => {
     const card = cards[Number(el.dataset.cardIndex)];
     const video = $('video', el);
-    el.addEventListener('mouseenter', () => { if (video && !reduceMotion.matches) video.play().catch(() => {}); });
-    el.addEventListener('mouseleave', () => { if (video) video.pause(); });
-    el.addEventListener('click', event => { if (!event.target.closest('[data-open-card]')) inspectCard(card); });
-    el.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); inspectCard(card); } });
+    el.addEventListener('mouseenter', () => { if (el.dataset.state === 'idle') el.dataset.state = 'active'; if (video && !reduceMotion.matches) video.play().catch(() => {}); });
+    el.addEventListener('mouseleave', () => { if (el.dataset.state === 'active') el.dataset.state = 'idle'; if (video) video.pause(); });
+    el.addEventListener('click', event => { if (!event.target.closest('[data-open-card]')) { markSelectedCard(el); inspectCard(card); } });
+    el.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); markSelectedCard(el); inspectCard(card); } });
   });
   if (cards[0] && !$('#cardInspector')?.dataset.userSelected) renderCardInspector(cards[0], false);
   observeNew(gallery);
@@ -646,7 +652,7 @@ setInterval(() => {
   loopSteps[loopIndex]?.classList.add('active');
 }, 1700);
 
-const toneTargets = 'a, button, select, input[type="search"], .wiki-row, .repo-row, .hapa-card, .living-card, .palette-item';
+const toneTargets = 'a, button, select, input[type="search"], .wiki-row, .repo-row, .front-card, .living-card, .palette-item';
 document.addEventListener('pointerover', event => {
   const target = event.target.closest?.(toneTargets);
   if (!target || target.dataset.hoverToneActive === '1') return;

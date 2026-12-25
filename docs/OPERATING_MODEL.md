@@ -9,6 +9,8 @@ This document defines how this master repo should be used by humans and agents.
 3. Operational status, inventories, reports, and cross-agent handoffs live in `.Overwatch`.
 4. This master repo is the front door and routing layer.
 
+For Hapa Cards, the released Universal Card Plane refines this hierarchy: the originating node owns native authoring state and its durable outbox; after acknowledgement, Overwind Postgres is the subscriber source of truth for Card identity, revisions, comments, relationships, history, and lineage. Redis is the hot serving/stream layer and Elasticsearch is the search/sort/facet layer. Node-local subscriber copies are rebuildable projections or must identify themselves as bounded `local-stale` fallbacks.
+
 When facts conflict, inspect the current repo/wiki files before assuming the newest-looking summary is correct.
 
 ## What belongs here
@@ -76,7 +78,7 @@ This master repo depends on those node-level contracts staying fresh.
 
 ### Media/card feature
 
-`hapa` -> wiki card/system page -> `hapa-anvil-node` -> `hapa-mlx-station` -> asset/provenance sidecars -> `hapa-dev-proto`/registry projection.
+`hapa` -> wiki card/system page -> owning Card node/outbox -> Overwind acknowledgement/Postgres -> Redis/Elasticsearch serving -> `hapa-dev-proto`/Atlas/Lance/Catalog/Avatar subscriber projection. Media assets continue through `hapa-anvil-node`/`hapa-mlx-station` with provenance sidecars.
 
 ### Multi-node flow/protocol feature
 

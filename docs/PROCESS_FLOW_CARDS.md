@@ -31,6 +31,27 @@ For agent work, use the installed Codex skill at `$CODEX_HOME/skills/hapa-flow-e
 
 ## Protocol And Parity Flows
 
+### Hapa Aholo Viewer Splat Display
+
+Objective: Register and embed local Gaussian splat assets through `hapa-aholo-viewer` so other Hapa apps can display `.splat` or `.ply` files without rebuilding viewer logic.
+
+Teaches: Viewer nodes should expose reusable runtime contracts and pointer manifests. The asset owner keeps durable authority, the viewer owns inspection/session state, and the caller app owns visible placement.
+
+Nodes: `asset owner`, `hapa-aholo-viewer`, `local registry`, `caller app`, `user surface`, `Hapa memory layer`.
+
+Script:
+
+1. `asset owner -> hapa-aholo-viewer [DATA|CLI]`: the source node or agent points to a splat asset and asks the viewer to inspect it.
+2. `hapa-aholo-viewer -> local registry [DATA]`: the node writes a `hapa-splat-asset-v1` manifest.
+3. `caller app -> hapa-aholo-viewer [API]`: another Hapa app asks for capabilities, manifest data, or a viewer session.
+4. `hapa-aholo-viewer -> caller app [RUNTIME]`: the node returns an embed contract for `<hapa-aholo-viewer>`.
+5. `caller app -> user surface [UI]`: the app embeds the viewer on a dashboard, wiki page, Node Space surface, or desktop shell.
+6. `caller app -> Hapa memory layer [DATA]`: the caller records what the displayed splat means in wiki, Second Brain, Lance, Atlas, or a board.
+
+Card hooks: Display creates a shared viewer session; Provenance Lock keeps file paths from becoming silent canon; Runtime Bridge lets another Hapa app show a 3D/splat artifact without copying renderer code.
+
+Record rule: `hapa-aholo-viewer` owns inspection, registry, and session state; the source asset node owns lifecycle; the wiki and Second Brain own capability awareness.
+
 ### Hapa Sequential Pass Triad
 
 Objective: Route Hapa work through For The Throat, Every Which Way, and With Flair so speed, optionality, and production value all leave durable memory.
@@ -54,11 +75,11 @@ Record rule: The wiki owns canonical pass language; Node Space owns the generate
 
 ### Hapa Protocol Standards Consolidation
 
-Objective: Consolidate scattered Hapa standards from hapa-dev-proto, the wiki, Second Brain, Hermes, avatars, and Node Space into one source-linked operating contract.
+Objective: Consolidate scattered Hapa standards from hapa-dev-proto, the wiki, Second Brain, Hermes, avatars, `.hapaCatalog`, Overwind, and Node Space into one source-linked operating contract.
 
 Teaches: A Hapa capability becomes trustworthy when Love gathers context, Truth validates it, and Conviction ships it through UI/API/CLI surfaces with tests, provenance, and durable memory.
 
-Nodes: `hapa-dev-proto`, `Hapa Wiki`, `Hapa Second Brain`, `Hermes`, `Hapa Avatars`, `Node Space`.
+Nodes: `hapa-dev-proto`, `Hapa Wiki`, `Hapa Second Brain`, `Hermes`, `Hapa Avatars`, `.hapaCatalog`, `hapa-overwind-node`, `Node Space`.
 
 Script:
 
@@ -67,8 +88,9 @@ Script:
 3. `Hapa Second Brain -> Hapa Protocol Standards [API|CLI|DATA]`: Context, sharpening, sync, lineage, agents, node skills, and bridges define enrichment expectations.
 4. `Hermes -> Hapa Protocol Standards [API|CLI|UI]`: Profiles, skills, memory, schedules, gateways, and harness identity define long-running agent parity.
 5. `Hapa Avatars -> Hapa Protocol Standards [DATA|API]`: Avatar indexes, lineage manifests, generated interpretations, and Trellis prep decisions define identity media standards.
-6. `Hapa Protocol Standards -> Node Space [DATA]`: The standard becomes a generated protocol-flow JSON and registry entry.
-7. `Hapa Protocol Standards -> Hapa Second Brain [DATA]`: The standard becomes searchable context for future node work and deployment opportunities.
+6. `.hapaCatalog + Overwind -> Hapa Protocol Standards [EVENT|API|DATA]`: Commerce/governance authoring and released Universal Card subscriber truth define append-only replication, ownership, consistency, and Postgres/Redis/Elasticsearch serving rules.
+7. `Hapa Protocol Standards -> Node Space [DATA]`: The standard becomes a generated protocol-flow JSON and registry entry.
+8. `Hapa Protocol Standards -> Hapa Second Brain [DATA]`: The standard becomes searchable context for future node work and deployment opportunities.
 
 Card hooks: Protocol Spine unifies surfaces; Parity Gate blocks silent gaps; Roll The Tapes preserves evidence; Sharpening Pass improves retrieval; Avatar Lineage Lock protects identity media; Hermes Delegation Seal controls autonomous work.
 
@@ -404,3 +426,87 @@ Script:
 Card hooks: Proof Harness validates a rule; Playtest Pressure reveals exploit risk; Standards Return improves future protocol work.
 
 Record rule: Consul records proof output; Janus stores candidate world events; Open Tasks and Overwatch record repairs and standards.
+
+## FORGE — Hapa Music Viz Native Everything Pipeline
+
+- **Type:** Native Truth Pipeline
+- **Rank / Grade:** Epic / A
+- **Description:** Convert Hapa Music Viz operator intent into Native show graph, precomputed Track A/B/C buffers, Native Metal display, and provenance records.
+- **Effect:** Prevents renderer confusion and forces each visible playback-affecting control to be Native-ready, Native-pending, telemetry-only, legacy-dev, or retired.
+- **Risk:** Overclaiming Native parity before audio, stems, overlays, webcam, photos, export, and advanced mixer modes are complete.
+- **Stats:** impact 9, reliability 7, complexity 9, cost 6, speed 5, teaching 10.
+- **Flow sidecar:** `site/generated/protocol-flows/hapa-music-viz-native-everything-pipeline.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/Hapa Music Viz Native Everything Pipeline.md`
+
+## FORGE — Skill Card Forge
+
+- **Type:** Knowledge-To-Mechanic Projection
+- **Rank / Grade:** Epic / A
+- **Objective:** Turn mined AI turn-skill clusters into technical-rooted, teachable Hapa Skill Cards with portable mechanics, future-game scaffolds, and four visual prompt roles.
+- **Teaches:** A magical Hapa name can improve recall without replacing technical truth; a transferable Skill needs trigger, cost, state, counterplay, failure, proof, implementation teaching, and lineage.
+- **Nodes:** `hapa-second-brain`, `hapa-dev-proto`, `Card Library`, `Hapa Worldbuilding Wiki`, `Hapa front door`, `future game frameworks`.
+- **Effect:** For each reviewed cluster, create one `hapa.skill-card.v2` projection, four learning/game runs, and Relic, Practitioner, Arena, and Dao visual prompts.
+- **Mechanics:** Technical Root Lock preserves the exact cluster; Dao Transfer maps the invariant into unknown frameworks; Human Conviction Gate blocks automatic publication; Constellation Raid combines connected Skills with visible handoffs.
+- **Risk:** Treating recurrence as quality, copying genre costume instead of invariant, publishing unreviewed drafts, or using one generic media prompt for four distinct visual roles.
+- **Record rule:** Second Brain owns source truth; dev-proto owns drafts/review/publish; Card Library owns published discovery; wiki owns canonical explanation; front door owns the sidecar/registry; future frameworks own their lineage-backed bindings.
+- **Flow sidecar:** `site/generated/protocol-flows/skill-card-forge.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/Skill Card Forge.md`
+
+## ATTACH — Universal Overcard Cross-Node Control
+
+- **Type:** Context And Responsibility Routing
+- **Rank / Grade:** Epic / A
+- **Description:** Carry one Hand across Hapa nodes, place Cards and Avatars into typed hosts, and turn a reviewed Formation into bounded process context without confusing visual proximity for authority.
+- **Effect:** Shared revisions keep Builder, Dev Proto, and future nodes legible in both directions; explicit bindings let an Avatar's references shape a process only after human and runtime gates.
+- **Risk:** Copied reducers, stale state, full-store leakage, untrusted peers/iframes, or a staged card being mistaken for an active operator.
+- **Stats:** impact 10, reliability 9, complexity 9, cost 4, speed 7, teaching 10.
+- **Record rule:** Source nodes own entity data; `hapa-overcard` owns shared state/events; process nodes own runs; Telemetry owns health/cost summaries; Overwatch owns coordination; wiki owns the protocol explanation; Lance may index approved docs only.
+- **Flow sidecar:** `site/generated/protocol-flows/universal-overcard-cross-node-control.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/Universal Overcard Cross-Node Control.md`
+
+## REPLICATE — Universal Hapa Card Plane Replication
+
+- **Type:** Universal Card Subscriber Truth
+- **Rank / Grade:** Legendary / A
+- **Description:** Replicate Cards from every conforming origin into Overwind's append-only acknowledged subscriber truth, then serve efficient search, hydration, history, comments, and lineage.
+- **Effect:** Dev Proto/Atlas, Avatar Builder, `.hapaCatalog`, Lance, Anvil, Lore, Second Brain, and agent-originated Cards converge through durable receipts and ordered subscriptions.
+- **Risk:** An origin queue, offline projection, Redis key, or Elasticsearch document is mislabeled as durable fleet truth.
+- **Record rule:** Origins own native authoring; Overwind Postgres owns acknowledged Card history/checkpoints; Redis and Elasticsearch are rebuildable serving projections; Wiki owns canonical language; Node Space owns the sidecar; Second Brain owns retrieval.
+- **Flow sidecar:** `site/generated/protocol-flows/universal-hapa-card-plane-replication.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/Universal Hapa Card Plane Replication.md`
+
+## DEFEND — Hapa Red Team Continuous Defense Loop
+
+- **Type:** Continuous Defense Protocol
+- **Rank / Grade:** Rare / A
+- **Description:** Watch registered Hapa targets continuously, validate only under exact authority, and make repair, memory, and reward truth visible.
+- **Effect:** Convert a scoped observation into an independently verified repair loop; award the largest experience bonus only when the regression retest passes.
+- **Risk:** Stale scope, poisoned evidence, duplicate rewards, or false replication claims can turn defense into a new attack surface.
+- **Stats:** impact 9, reliability 8, complexity 8, cost 5, speed 7, teaching 10.
+- **Record rule:** Hapa Red Team owns run and evidence truth; Overwind owns acknowledged Card history; Avatar, Lore, and Second Brain own promoted memory; Open Tasks and Overwatch own coordination; Hapa Bank alone owns settlement.
+- **Flow sidecar:** `site/generated/protocol-flows/hapa-red-team-continuous-defense-loop.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/hapa-red-team-continuous-defense-loop.md`
+
+## LEARN — Hapa Language Meaning Card Learning Loop
+
+- **Type:** Plural Meaning Card Loop
+- **Rank / Grade:** Rare / A
+- **Description:** Turn a candidate source-scoped meaning distinction into a private scene-first lesson, accountable evidence, and an optional governed contribution.
+- **Effect:** Preserve origin custody, learner privacy, dissent, and subscriber acknowledgement truth across the complete learning and offline handoff loop.
+- **Risk:** A fixture, private attempt, local stage, validation result, or generated scene is mislabeled as canon, community validation, or subscriber delivery.
+- **Stats:** impact 9, reliability 9, complexity 8, cost 4, speed 8, teaching 10, privacy 10.
+- **Record rule:** Hapa Language owns native Cards, origin events, learner state, and its local outbox; reviewers own scoped decisions; Overwind Postgres owns acknowledged subscriber truth; Anvil validates without custody; the Wiki, front door, Overwatch, and Second Brain own their separate explanation, discovery, coordination, and sanitized-retrieval records.
+- **Flow sidecar:** `site/generated/protocol-flows/hapa-language-meaning-card-learning-loop.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/Hapa Language Meaning Card Learning Loop.md`
+
+## MEMORIALIZE — Build Week Visual Task Completion Memorial
+
+- **Type:** Attributed Execution Memory
+- **Rank / Grade:** Epic / A
+- **Description:** Convert a verified Build Week task close into a visual, replayable Hapa Card memory with a GPT Image outcome, paired local Krea 2 Open Quest, and bounded attribution.
+- **Effect:** Makes board execution teachable, inspectable, and reusable while preserving implementation evidence, exact provider boundaries, and honest failure states.
+- **Risk:** Image spectacle can outrun truth, leak private context, imply endorsement, confuse sprint-declared and observed models, or turn prototype contribution points into a financial claim.
+- **Stats:** impact 9, reliability 8, complexity 8, cost 6, speed 6, teaching 10.
+- **Record rule:** Owning repos/tests own implementation truth; Overwatch owns task/memorial events and runtime image custody; Quest Keeper owns audit projection; the Build Week app owns 3D/text playback; human review owns local acceptance and prototype credit; Second Brain owns reviewed learning projections.
+- **Flow sidecar:** `site/generated/protocol-flows/build-week-visual-task-completion-memorial.json`
+- **Wiki explainer:** `Hapa_Worldbuilding_Wiki/Operations/Flow Explainers/Build Week Visual Task Completion Memorial.md`
