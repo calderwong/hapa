@@ -19,3 +19,12 @@ Quest Keeper is the operational view of the Overwatch append-only board ledger. 
 Startup may read the canonical node-to-board binding and current trusted Quest Keeper audit/project views. Cloud agents can read the pinned owner-private GitHub projection if authorized. Do **not** run `npm run audit:boards` or `npm run refresh:boards` during discovery: despite its name, the legacy audit seeds or repairs boards, and refresh also enriches them. Mutating repair is an explicit, scoped action for verified missing or partial boards. A normal startup using an alias must find the existing board without creating a board or appending events before an explicit claim.
 
 The latest GitHub commit records the last change, not the last successful scan. Use the existing publisher's successful check receipt for freshness; unchanged polls must not write heartbeat commits.
+
+## Startup check
+
+Given an authorized and verified coverage JSON export, run
+`node bin/hapa-quest-board.mjs <verified-coverage.json> <stable-node-id>` to resolve the
+existing board. Use the stable ID even when the node display name or board slug differs.
+On the owner host, add `--live` to check the overall project list using GET only.
+Without `--live`, this proves only that the pinned projection names a board. An
+unlinked, stale, missing, or ambiguous result is a follow-up, not permission to create a board.

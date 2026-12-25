@@ -100,6 +100,10 @@ Regression case: Image Forge native `f4cb31d` was discovered and locally registe
 
 Use the [Record Identity protocol](RECORD_IDENTITY.md): assign canonical identifiers once and lock them. Never calculate them from data or regenerate issued identities during import, rebuild, repair, or migration.
 
+## Mandatory record identity
+
+Use the [Record Identity protocol](RECORD_IDENTITY.md): assign canonical identifiers once and lock them. Never calculate them from data or regenerate issued identities during import, rebuild, repair, or migration.
+
 ## Incremental Adoption Cases
 
 1. Node app minimum: README, AGENTS.md, docs viewer, `/health`, `/capabilities`, CLI health/capabilities, and feature parity matrix.
