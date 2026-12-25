@@ -51,7 +51,8 @@ is staged, not fleet-wide. See [the contract](docs/UNIVERSAL_HAPA_CARD_PLANE.md)
 Read [AGENTS.md](AGENTS.md) completely before editing. Current user, privacy,
 budget, pause, permission and publication controls govern execution. Starting
 a required service does not authorize imports, sync/export, inference or other
-held workloads. No remote mutation is authorized by an onboarding document.
+held workloads. Code and documentation always sync to GitHub without a question;
+data follows its node's rule: [Code, documentation and data](docs/CODE_DOCS_AND_DATA.md).
 
 ## Use the existing local checkout
 
@@ -120,7 +121,7 @@ npm run smoke:desktop
 Desktop smoke exercises the feature spine, not the Electron window. Inspect
 actual UI for visual changes. Preserve unrelated edits; commit only verified
 source-safe task changes locally. Keep private runtime data out of Git and
-do not infer push/deployment authority. Full developer rules remain in AGENTS.
+code and documentation always sync ([the rule](docs/CODE_DOCS_AND_DATA.md)); a deployment is a decision of its own. Full developer rules remain in AGENTS.
 
 ## Every-cycle delivery efficiency — 2026-11-05
 

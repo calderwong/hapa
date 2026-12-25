@@ -12,16 +12,18 @@ This is a template. It creates no identity, registration, scheduler or certifica
 
 **Inventing a restriction, attributing it to an owner, or hiding it in a template, README, board, or agent handoff is unacceptable.** A template grants no permission and creates no hold. A prototype label, local runtime, failed attempt, old pause, or pending public release is not by itself a stop on authorized private source sync.
 
-- Record source discovery, actual private GitHub sync, and public release separately. For each, record the artifact, owner/audience, current state, and evidence. Private sync is verified by remote URL, visibility, branch and SHA; it is not public approval.
+- **Code and documentation always sync, at once, to the GitHub home, public or private, without a question.** See [Code, documentation and data](../../CODE_DOCS_AND_DATA.md). Verify by remote URL, branch and SHA. Making a repository public is a separate decision of Calder's.
+- **Write the data rule** in `.hapa/sync.json`: for each kind of data this node keeps, `open`, `cleaned`, `snapshot` or `stays`.
 - If recommending a limit, label it a **recommendation**, not an instruction. If a tool denies an action, record a **tool denial**, not a standing owner prohibition. An inferred risk is a review item, not a hidden hold.
 - For any real hold, record the **exact authority/source and date, affected artifact, operation, destination/audience, reason, and unblock or review condition**. Put it on the visible work record with the next action, and keep all unaffected lanes moving. Resolve against the latest specific instruction. Preserve historical notes only as provenance.
-- Protect genuinely restricted data. Do not publish publicly, widen access, or upload credentials/runtime stores based on private source approval. If requirements conflict, show that exact conflict rather than inventing a blanket rule.
+- Protect genuinely restricted data. Never upload credentials, or data that the rule keeps here, and never change who can see a repository. If requirements conflict, show that exact conflict rather than inventing a blanket rule.
 
 | Artifact | Operation and audience | Authority/source | State | Verification or exact next action |
 | --- | --- | --- | --- | --- |
 | Source repo | Discovery | — | Unverified | Locate native checkout and stable identity |
-| Source repo | Owner-private GitHub sync | — | Unassessed | Record explicit scope and verify remote reachability and SHA |
-| Source/demo | Public release | — | Unassessed | Track separately; do not infer from private sync |
+| Code and documentation | Sync to the GitHub home | Calder, 2026-12-25 | Always | Push at every commit; `overwatch sync` shows what is missing |
+| Instance data | By `.hapa/sync.json` | The node's rule | Stays until a rule says otherwise | Write the rule |
+| Repository | Make it public | Calder decides | — | Only this needs a yes; updates never do |
 
 ## Purpose and boundaries
 
@@ -73,6 +75,6 @@ Record scheduler owner and actual configured/active state, last attempts/success
 
 ## Git and verified remote before implementation
 
-Required for every new or resumed Hapa implementation lane. Start with an initialized Git checkout and a verified source-safe remote mirror. For an existing node, resolve its canonical identity and reuse its owner repo; get an isolated branch/worktree, not a new node or repo. For a new standalone node, initialize Git and verify its owner-authorized private remote and first safe commit; monorepo capability work uses the existing repo. Record node ID, repo ID/URL and visibility, base SHA, work branch and working path in the visible board/handoff. A local Git init, a configured but unverified origin, or a cloud-only clone does not count as backed up. If a real blocker prevents the remote, surface the exact constraint and keep unrelated lanes moving; never silently build another untracked checkout. Do not put credentials, personal assets, machine-local configuration or uncensored runtime/history into a mirror. This is not public-release authority.
+Required for every new or resumed Hapa implementation lane. Start with an initialized Git checkout and a verified source-safe remote mirror. For an existing node, resolve its canonical identity and reuse its owner repo; get an isolated branch/worktree, not a new node or repo. For a new standalone node, initialize Git and verify its owner-authorized private remote and first safe commit; monorepo capability work uses the existing repo. Record node ID, repo ID/URL and visibility, base SHA, work branch and working path in the visible board/handoff. A local Git init, a configured but unverified origin, or a cloud-only clone does not count as backed up. If a real blocker prevents the remote, surface the exact constraint and keep unrelated lanes moving; never silently build another untracked checkout. Do not put credentials, personal assets, machine-local configuration or uncensored runtime/history into a mirror. Code and documentation then sync without a question, on a public repository too: [the rule](../../CODE_DOCS_AND_DATA.md).
 
 Push scoped source checkpoints to the same task branch during work, at handoff, and before pausing or retiring a checkout. Confirm the remote SHA by reading it back. Use the checkout ledger and cleanup sequence in the Git and Remote First guide; never count a worktree as a new node.

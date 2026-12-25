@@ -183,7 +183,7 @@ Canonical records:
 - Before committing, inspect `git status` and the staged diff, then stage only the files owned by the task.
 - Never commit credentials, runtime databases, logs, generated media, build outputs, private payloads, or workstation-specific absolute paths.
 - Use a focused commit message. Preserve the repository's configured identity and never rewrite local or global Git identity settings as part of task completion.
-- A commit does not authorize a push, merge, release, or deployment beyond the authority explicitly granted for the task.
+- **Push what you commit, at once.** Application code and documentation always sync to GitHub, public or private, without asking Calder. Instance data follows the rule in the node's `.hapa/sync.json`; without one it stays. See [Code, documentation and data](docs/CODE_DOCS_AND_DATA.md). Making something newly public, a release, rewriting history and deleting still need Calder's word.
 - If a required verification gate fails, the task is not complete; preserve the evidence and report the blocker instead of committing a false success claim.
 
 

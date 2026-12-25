@@ -65,7 +65,7 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:<port>/capabilities
 - Add a browser UI stub (even a static `web/index.html` served at `/` is valuable).
 - Implement a **self-test** or smoke harness that produces the canonical JSON shape (`ok`, `run_id`, `steps_results[]`, optional `tasks`/`downloads`, timings, errors). The media hub `SELF_TEST_PROTOCOL.md` is the current gold standard.
 - Add a FEATURE_PARITY.md or at least a table in the README that honestly marks surfaces as `verified` / `partial` / `scaffold`.
-- Add HAPA_CONNECTIVITY.md and PUBLICATION_BOUNDARY.md (copy patterns from hapa-space or hapa-mlx-station and adapt).
+- Add HAPA_CONNECTIVITY.md, and `.hapa/sync.json` for the data this node keeps ([the rule](CODE_DOCS_AND_DATA.md)).
 - Create a small test fixture or dry-run mode so people can exercise it without real side effects or credentials.
 - For a first-party browser UI, test automatic initial session establishment and expiry recovery. Allow at most one coalesced retry after a typed pre-dispatch authentication rejection; never replay a mutation after an ambiguous transport/server failure or a second rejection. Include negative tests for non-loopback, cross-origin, missing/mismatched fetch metadata or intent, and browser-readable authority leaks.
 - Write a CAMPFIRE.md (short "what this node is for right now" note aimed at agents doing docs sweeps).
@@ -148,7 +148,7 @@ Before you consider a node "integrated":
 - [ ] Has a wiki page under `Nodes/Existing/` and is referenced from the matrices/graphs
 - [ ] Has an Overwatch runbook
 - [ ] Icon + any required generated artifacts (protocol flows, ship data, etc.) are present or the generators are updated
-- [ ] Publication boundary and connectivity docs exist for the node
+- [ ] `.hapa/sync.json` and connectivity docs exist for the node
 - [ ] At least one other human or agent who did not author it has successfully launched + verified it
 - [ ] Any cross-node flows the node participates in have a flow explainer + generated sidecar
 - [ ] Card producers/subscribers satisfy the Universal Hapa Card Plane origin, acknowledgement, subscriber-truth, stale-fallback, and replay contract

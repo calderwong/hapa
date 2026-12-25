@@ -28,18 +28,38 @@ restore them from historical instructions. Ordinary task authorization and
 unrelated repository protections remain in force. The superseding record is
 `~/.hapa-second-brain/profiles/hapa-avatar-builder-github-freeze.md`.
 
+## Code and documentation always sync; data follows its node's rule — 2026-12-25
+
+In full: [Code, documentation and data](CODE_DOCS_AND_DATA.md). In short:
+
+1. **Application code and application documentation always sync to GitHub, public or private, at once, and nobody is
+   asked.** Protocols, AGENTS files, skills and manifests are documentation. A commit is the permission to push it.
+2. **An update to a public repository is an update**, not a new decision to publish. No release evidence, no privacy review
+   and no word from Calder is needed for it.
+3. **Instance data** (databases, chats, Turns, captures, private media, exports, logs) follows the rule its node wrote down once
+   in `.hapa/sync.json`: `open`, `cleaned`, `snapshot` or `stays`. Without a rule it stays, and Calder is not asked.
+4. **Only a key, or data that the rule keeps here, stops a file.** That one file stays, everything else goes, one line says so.
+5. **GitHub went on without you?** Join the lines the same day and push. Never force, never leave a second line for later.
+6. Still Calder's: making something public or private, a new public repository, a release, history, deleting, spending, and
+   writing to people outside.
+
+What is where, and why: `overwatch sync` in the Hapa Overwatch Dashboard. It also pushes by itself what somebody forgot.
+
+Calder, in the Claude chat with Overwatch, December 25, 2026: “Application Code and Application Documentation updates SHOULD
+ALWAYS SYNC WITHOUT NEEDING TO ASK ME EVERY TIME TO DO THAT.”
+
 ## Private GitHub source sync is not public release
 
-Source: Calder direction, 2026-12-12. This rule replaces vague publication holds in current intake and audit protocols, not the historical records that explain earlier decisions.
+Source: Calder direction, 2026-12-12, narrowed on 2026-12-25 by the rule above, which wins wherever they differ. What is left of it:
 
 - **Do not author restrictions without authority.** An assistant recommendation, failed attempt, inferred risk, default setting, or stale handoff is not permission policy and must never be labeled as an owner instruction. Keep recommendations and observed tool failures distinct from real restrictions. If a real restriction applies, cite its original source and scope, expose it to the owner and affected workers, and continue independent work.
-- Track discovery, private remote sync and public release separately. Prototype, local-only execution, private runtime state, UI verification, or not yet public are not blocking reasons for an authorized owner-private source sync. Never treat a private upload as a public release.
-- When current scope authorizes private sync, check the actual repository owner, visibility, source revision, audience, and sensitive files. Preserve Git history where cleared; keep credentials, runtime stores, generated media and weights out unless specifically authorized. Push the reviewed source to the correct private repo, then verify the remote branch SHA. A local Git commit, wiki registration, or Second Brain readback cannot satisfy remote coverage.
-- Retire blanket dispositions such as “Owner instructions exclude remote publication,” “never push,” and “local-only” when they do not identify a still-applicable decision. An actual hold must cite original authority and date plus artifact, destination and audience, exact operation, reason, and unblock/expiry condition. Distinguish source code from restricted data. Reconcile against the latest specific instruction; if a verified conflict remains ask once, isolate just that item, and continue other lanes.
-- For workspace discovery, cross-check GitHub with native manifests, Wiki, Quest Keeper, Second Brain, and connected worktrees. Every known local-only target in an authorized remote-sync sweep needs a verified private remote or a specific unresolved reason; do not count the inventory itself as done. Catalog both source and branch so cloud agents can retrieve the real implementation, not just a stand-in.
-- Never widen access, bundle private data, flip visibility, or publish a demo merely because private source sync was approved. Keep separate public-release evidence and approval.
+- Prototype, local-only execution, private runtime state, UI verification, an unreviewed state or an old hold are no reason to keep code or documentation from its GitHub home.
+- After a push, verify the remote branch SHA. A local Git commit, wiki registration, or Second Brain readback cannot satisfy remote coverage. Keep credentials, runtime stores, generated media and weights out, as the node's data rule says.
+- Take out blanket dispositions such as “Owner instructions exclude remote publication,” “never push,” “local-only” and “a commit does not authorize a push” wherever you meet them. An actual hold cites Calder's words and date, the artifact, the reason and when it ends.
+- For workspace discovery, cross-check GitHub with native manifests, Wiki, Quest Keeper, Second Brain, and connected worktrees. Every known local-only target needs a verified private home; do not count the inventory itself as done. Catalog both source and branch so cloud agents can retrieve the real implementation, not just a stand-in.
+- Never flip the visibility of a repository, and never bundle data that stays. Those are new acts, not updates.
 
-Regression case: Image Forge native `f4cb31d` was discovered and locally registered but excluded from remote work by an inherited blanket label. Private source is now tracked under `calderwong/hapa-image-forge:source/nexus-native-2026-12-12`; the cloud seed stays on main pending integration. Other historically excluded sources still need item-specific review.
+Regression case: Image Forge native `f4cb31d` was discovered and locally registered but excluded from remote work by an inherited blanket label. Private source is now tracked under `calderwong/hapa-image-forge:source/nexus-native-2026-12-12`; the cloud seed stays on main pending integration. Other sources that were once left out go the same way, without a separate review.
 
 ## Core Standards
 
@@ -269,7 +289,7 @@ or a mandatory action-time platform rule. Explain the specific difference or
 platform limitation. If persistence is unavailable, say so and use an authorized
 stable service/API or bounded operation that avoids redundant prompts where
 possible; do not repeatedly send identical one-off requests as the default.
-Genuine pauses, spending/publication limits and required per-action controls
+Genuine pauses, spending limits and required per-action controls
 remain binding. This rule creates no recurring audit or extra approval step.
 
 Origin: November 8 Dreamer work repeatedly used one-off escalated Python calls
@@ -298,8 +318,8 @@ Calder has to be able to add up the work and get the same number every time.
    the record. If you believe that something should be hidden, count it, show it as you
    found it on this Mac, and ask.
 
-Keys, passwords and tokens are still never copied anywhere, and publishing to the
-outside still needs Calder's yes. Neither is a reason for a smaller number.
+Keys, passwords and tokens are still never copied anywhere, and data that a node's
+rule keeps here stays here. Neither is a reason for a smaller number.
 
 The one count: `overwatch count` in the Hapa Overwatch Dashboard, or `/v1/count` on
 its port. If yours differs, find out why before you say it.
@@ -380,8 +400,9 @@ general review-stuff protocol”.
 First decide whether a person is needed at all. There are four reasons to ask one:
 
 - **taste**: two good answers exist and only the owner's wish decides;
-- **permission**: a yes lets something out or makes it last (publish, send, spend,
-  license, delete, keys and accounts, somebody's name or likeness, canon);
+- **permission**: a yes lets something new out or makes it last (make a repository public,
+  send, spend, license, delete, keys and accounts, somebody's name or likeness, canon).
+  An update of code or documentation is never such an ask, on a public repository either;
 - **hands**: it takes a body, a phone, a microphone or a signed-in account;
 - **disagreement**: two readers looked and do not come to the same answer.
 
@@ -474,7 +495,7 @@ repository-accessible board/provenance links. Preserve Kanban state separately
 from saved linear strategies; retain dependency/evidence gates and attributed
 revisions. Publish approved projections through the existing authorized owner
 with truthful freshness, privacy, bounded retries and pause/recovery. A local
-URL alone is insufficient; policy adoption does not enable fleet publication.
+URL alone is insufficient. Boards kept in the source are documentation and sync with it.
 Follow [Repository-linked board state](REPOSITORY_BOARDS.md) and the canonical
 Wiki `Operations/Hapa Repository Board State.md`. Harness is the first pilot.
 
@@ -484,7 +505,7 @@ For new node scaffolds use the current working starter: [Hapa Node Starter](stan
 
 ## Git and verified remote before implementation
 
-Required for every new or resumed Hapa implementation lane. Start with an initialized Git checkout and a verified source-safe remote mirror. For an existing node, resolve its canonical identity and reuse its owner repo; get an isolated branch/worktree, not a new node or repo. For a new standalone node, initialize Git and verify its owner-authorized private remote and first safe commit; monorepo capability work uses the existing repo. Record node ID, repo ID/URL and visibility, base SHA, work branch and working path in the visible board/handoff. A local Git init, a configured but unverified origin, or a cloud-only clone does not count as backed up. If a real blocker prevents the remote, surface the exact constraint and keep unrelated lanes moving; never silently build another untracked checkout. Do not put credentials, personal assets, machine-local configuration or uncensored runtime/history into a mirror. This is not public-release authority.
+Required for every new or resumed Hapa implementation lane. Start with an initialized Git checkout and a verified source-safe remote mirror. For an existing node, resolve its canonical identity and reuse its owner repo; get an isolated branch/worktree, not a new node or repo. For a new standalone node, initialize Git and verify its owner-authorized private remote and first safe commit; monorepo capability work uses the existing repo. Record node ID, repo ID/URL and visibility, base SHA, work branch and working path in the visible board/handoff. A local Git init, a configured but unverified origin, or a cloud-only clone does not count as backed up. If a real blocker prevents the remote, surface the exact constraint and keep unrelated lanes moving; never silently build another untracked checkout. Do not put credentials, personal assets, machine-local configuration or uncensored runtime/history into a mirror. Code and documentation then sync without a question, on a public repository too: [the rule](CODE_DOCS_AND_DATA.md).
 
 Push scoped source checkpoints to the same task branch during work, at handoff, and before pausing or retiring a checkout. Confirm the remote SHA by reading it back. Use the checkout ledger and cleanup sequence in the Git and Remote First guide; never count a worktree as a new node.
 

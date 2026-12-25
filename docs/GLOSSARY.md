@@ -143,7 +143,7 @@ The machine-readable launch and capability catalog for the local constellation. 
 The one-command (or minimal) readiness + launch helper for the Black Horizon fleet MVP. Lives in `hapa-space/scripts/operator_alpha_launch.py`. Can start companion services and open Unity in the correct scene + Play Mode.
 
 **Publication Boundary**
-Per-repo document that clearly states what belongs in the public/source Git tree versus what must stay in the vault or be represented only by pointers/manifests/rebuild instructions. Almost every repo has one. Pre-publish gates (secret scans, status checks, etc.) are defined alongside it.
+The older name for the line between code and data. Code and documentation always sync; what a running copy made follows the node's `.hapa/sync.json`. See `CODE_DOCS_AND_DATA.md`. An old `PUBLICATION_BOUNDARY.md` describes what belongs in the vault and is no reason to hold a push.
 
 **Review Gate / Authority Grant / Rollback Note**
 The safety discipline for any action that crosses from "local experiment" into "shared canon / persistent state / promoted asset":

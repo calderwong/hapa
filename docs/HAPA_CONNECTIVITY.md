@@ -47,40 +47,20 @@ This repo is the Hapa front door: it orients humans and AIs to the ecosystem and
 - `hapa-quest-keeper`: consolidated board overview and app coverage audit.
 - `$HAPA_VAULT_ROOT`: private companion root for heavy assets, runtime DBs, generated media, and relation exports.
 
-## Publication Boundary
+## What goes to GitHub
 
-- Publication strategy: `publish_source_with_vault_pointers`
-- Publication wave: `blocked`
-- Current assembly gate: `local_pointer_after_review`
-
-Source code, docs, schemas, and tiny fixtures are Git candidates after preflight. Runtime DBs, WAL/SHM files, local tokens, generated media, model weights, logs, app bundles, and vault exports stay out of public Git and should be represented by pointer manifests or rebuild instructions.
-
-Vault pointer policy:
-
-- Future pointer path: `vault/site-data-hapa-index-json.hapa-vault-pointer.json`
-- Apply only after: vault copy and hash verification
-
-## Open Gates
-
-- Resolve any sourced public-release hold before making source or a demo public. An already authorized owner-private source sync is a separate operation.
-- Execute or approve vault/private route before public source publication.
-- Apply hapa.vault.pointer.v1 only ready after review.
-- Review 34 dirty working-tree entries before pinning.
-- Choose GitHub owner, repo name, and private/public visibility before remote creation.
+Code and documentation always sync, at once and without a question. Runtime databases, WAL/SHM files, tokens, generated media,
+model weights, logs, app bundles and vault exports are data: they stay out of Git unless `.hapa/sync.json` says otherwise, and are
+represented by pointers or rebuild instructions. The rule: [Code, documentation and data](CODE_DOCS_AND_DATA.md).
 
 ## Safe Next Commands
 
 - `git status --short`
-- `Review the publication hold decision matrix before public release.`
-- `Apply vault pointer manifests only after vault copy and hash verification.`
-- `Commit only intentional docs/source changes after reviewing the dirty worktree.`
-- `Choose GitHub owner, repo name, and private/public visibility before remote creation.`
-- `Run gitleaks/history scan before public release.`
-- `Do not move repos, create remotes, push, purge, copy heavy assets, or rewrite history without the matching approval gate.`
+- `git push` after every commit
 
 ## Verification
 
-Run the fastest local checks that exist for this repo before publication or assembly:
+Run the fastest local checks that exist for this repo before a commit:
 
 ```bash
 git status --short

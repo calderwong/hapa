@@ -14,8 +14,9 @@ separate. A cloned repository must retain a usable discovery/portability route.
 Expose source time, publication time and pending/paused/failed state honestly.
 Updates publish through the existing authorized owner into a separate board
 projection branch; never stage unrelated source or export private raw histories.
-Access inherits repository visibility. No public hosting, credential grant, fleet
-publisher or automatic task execution is implied.
+Access inherits repository visibility. A board kept in the source is documentation
+and [syncs with it](CODE_DOCS_AND_DATA.md) without a question. No public hosting,
+credential grant or automatic task execution is implied.
 
 Harness is the first implemented pilot. The reusable owner provides saved and
 compared linear strategies, source-safe JSON/Markdown/portable HTML, bounded

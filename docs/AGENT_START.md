@@ -39,7 +39,7 @@ only to avoid redundant reads in the same known context, never fresh gate checks
 5. **Make required dependencies usable.** If a required local service is offline,
    follow DEPENDENCY_START_POLICY. Start a verified existing safe launcher when
    eligible; do not wait unnecessarily or silently replace the service with a
-   shadow store. No fleet boot, worker resumption, installs or sync by implication.
+   shadow store. No fleet boot, worker resumption, installs or data export by implication.
 6. **Act and verify.** Use owner interfaces, small coherent changes, and checks
    proportional to the work. Source-built, deployed, responsive, operational and
    accepted are different states. Protect existing uncommitted work.
@@ -143,6 +143,13 @@ Do not claim persistence that the platform has not confirmed or weaken controls
 to suppress prompts. See Hapa Protocol Standards, **Durable task authorization —
 2026-11-08**. This adds no new approval gate or recurring audit.
 
+## Code and documentation always sync — 2026-12-25
+
+Push what you commit, at once, to GitHub, public or private, without asking Calder. That holds for application code and for
+documentation, protocols and AGENTS files too. If GitHub went on without you, join the lines the same day. Data that a running
+copy made follows the node's own `.hapa/sync.json`; without a rule it stays, and nobody is asked. A key never goes.
+The rule, with Calder's words: [Code, documentation and data](CODE_DOCS_AND_DATA.md). What is not on GitHub: `overwatch sync`.
+
 ## Nothing is left out of a count — 2026-12-25
 
 Never leave Tasks, boards, quests, repositories, nodes or turns out of a count, and never mark work private or hide it,
@@ -159,31 +166,20 @@ same heading. What is missing: `bin/hapa-wiki-gaps`.
 
 ## An ask for approval brings its answer — 2026-12-24
 
-Before asking Calder, name the reason: taste, permission, hands, or two readers who
-disagree. Without one of them do not ask; let a fresh reader judge it. Look first at
-what was allowed for good: `overwatch grants` in the Hapa Overwatch Dashboard. An ask
-carries what it is, one question, your recommendation, the worst that could happen if
-it is wrong, pictures, what was checked,
-how a yes is taken back and what happens without an answer, on the card itself, so
-that nobody has to leave the page to answer. **Every review, by anybody, carries the
-recommendation and the worst that could happen.** See Hapa Protocol Standards, **An ask
-for approval brings its answer — 2026-12-24**.
+Before asking Calder, name the reason: taste, permission, hands, or two readers who disagree. Without one of them do not
+ask. Look first at what was allowed for good: `overwatch grants` in the Hapa Overwatch Dashboard. An ask carries what it is, one
+question, your recommendation, the worst that could happen if it is wrong, pictures, what was checked, how a yes is taken back and
+what happens without an answer, on the card itself. **Every review, by anybody, carries the recommendation and the worst that
+could happen.** See Hapa Protocol Standards, same heading.
 
 ## A Campfire key is mapped, and somebody comes back with it — 2026-12-25
 
-When you make a Campfire, a Save Point or a Cultivation, put that word into the file's
-name and leave it where the work is. Overwatch finds it within about ten minutes and
-keeps in the Second Brain who made it, when, from which conversation, and its digest.
-At once: `overwatch campfire keep FILE --as NAME`. An empty key with the exact time in
-it: `overwatch campfire begin --as NAME`. Never write over one: a new edition names the
-one before. If you begin from one, `overwatch campfire sit ID --as NAME` tells you what
-happened since. If something was missing in it, `campfire back ID --got partly "what"` says
-so for the next edition. Nobody has to prove a key. It is memory and no permission.
-**One of them is the center:** `overwatch campfire center` names the Campfire that everybody
-sits down at first. It says how all the work hangs together, what exists twice, who waits
-for whom, and what your next small step could be. The standard:
+When you make a Campfire, a Save Point or a Cultivation, put that word into the file's name and leave it where the work
+is. Overwatch finds it within about ten minutes and keeps in the Second Brain who made it, when and from which
+conversation. Never write over one: a new edition names the one before. It is memory and no permission, and nobody has
+to prove it. **One of them is the center:** `overwatch campfire center` names the Campfire that everybody sits down at first.
+Commands (`begin`, `keep`, `sit`, `back`) and the standard:
 `$HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/docs/standards/campfire-keys/0.1.0-draft.1/STANDARD.md`.
-Calder: “make sure whenever "Campfire" or "Cultivation" keys are generated that we map them, persist their provenance in second brain.”
 
 ## In doubt about Calder's word: ask Calder, do not audit — 2026-12-24
 
@@ -228,11 +224,11 @@ For new node scaffolds use the current working starter: [Hapa Node Starter](stan
 
 ## Git and verified remote before implementation
 
-Required for every new or resumed Hapa implementation lane. Start with an initialized Git checkout and a verified source-safe remote mirror. For an existing node, resolve its canonical identity and reuse its owner repo; get an isolated branch/worktree, not a new node or repo. For a new standalone node, initialize Git and verify its owner-authorized private remote and first safe commit; monorepo capability work uses the existing repo. Record node ID, repo ID/URL and visibility, base SHA, work branch and working path in the visible board/handoff. A local Git init, a configured but unverified origin, or a cloud-only clone does not count as backed up. If a real blocker prevents the remote, surface the exact constraint and keep unrelated lanes moving; never silently build another untracked checkout. Do not put credentials, personal assets, machine-local configuration or uncensored runtime/history into a mirror. This is not public-release authority.
-
-Push scoped source checkpoints to the same task branch during work, at handoff, and before pausing or retiring a checkout. Confirm the remote SHA by reading it back. Use the checkout ledger and cleanup sequence in the Git and Remote First guide; never count a worktree as a new node.
-
-See [Git and Remote First](GIT_REMOTE_FIRST.md).
+Start with a Git checkout and its GitHub home, before the first line of work. An existing node keeps its one repository: work on a
+branch or worktree of it, never in a second repository or an untracked copy. A new standalone node gets one new private
+repository. Record node, repository, base and branch on the board. Push while you work, read the SHA back, and keep keys, machine
+configuration and runtime data out. Code and documentation sync without a question, on a public repository too. A local Git init
+or an unverified origin does not count as saved. See [Git and Remote First](GIT_REMOTE_FIRST.md).
 
 ## Quest Keeper lifecycle
 
