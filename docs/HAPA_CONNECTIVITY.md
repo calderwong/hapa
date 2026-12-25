@@ -26,7 +26,7 @@ This repo is the Hapa front door: it orients humans and AIs to the ecosystem and
 
 ## Writes To
 
-- Source-safe docs, schemas, manifests, or small fixtures that can pass publication preflight.
+- Source-safe docs, schemas, manifests, or small fixtures without keys or runtime data.
 - User-facing build artifacts only when they are intentionally release assets; generated caches stay ignored.
 
 ## Related Hapa Nodes

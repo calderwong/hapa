@@ -163,7 +163,7 @@ The target standard is a `PUBLICATION_BOUNDARY.md` plus pre-publish gates
 (status review, full-history secret scan, JSON validation, and private-data /
 large-artifact review). Coverage is not yet universal, so a repository's README,
 `AGENTS.md`, manifest, ignore rules, and tracked files must be inspected
-directly before public release.
+directly before a commit. Code and documentation always sync; see [Code, documentation and data](CODE_DOCS_AND_DATA.md).
 
 **Practical rule**: If a file would be embarrassing or useless on a public GitHub repo, or if it contains machine-specific state, it belongs in the vault or is generated on demand.
 
