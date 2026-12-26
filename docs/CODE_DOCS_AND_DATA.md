@@ -65,6 +65,9 @@ Each node that keeps data says once, in `.hapa/sync.json`, what may happen to ea
   propose the obvious one, say it in one line, and Calder changes it if it is wrong.
 - Data does not have to be complete or current in public, and may be abbreviated. Code and documentation must be both.
 - Keys are always `stays`, in every node, whatever its file says.
+- **An older history that has to stay?** Then the folder has no remote, and the node sends a fresh copy after each commit. Say where in the
+  same file, `"home": "https://github.com/OWNER/NAME"`, and end each copy's commit with the words “is at COMMIT”, so that the sync can tell
+  how far it is.
 - An example in use: [the Second Brain](https://github.com/calderwong/hapa-second-brain-node/blob/main/.hapa/sync.json).
 - "Stays" is about sending. It never makes a number smaller: see “Nothing is left out of a count without Calder's word” in
   [Hapa Protocol Standards](HAPA_PROTOCOL_STANDARDS.md).
