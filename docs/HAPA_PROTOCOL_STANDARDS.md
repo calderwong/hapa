@@ -383,6 +383,37 @@ a node had no article because nobody had asked for one: “I shouldn't have to a
 one--make that protocol, tell overwatch, then audit all other nodes that don't have wiki
 articles and plug those gaps”.
 
+## One build a day, and one command that says whether it holds — 2026-12-26
+
+For every piece of work on the games of the World Turtle. Agreed by the Consul on December 26, 2026, after a day on which
+many pieces were finished and Calder asked five times where they were.
+
+1. **What is not in the build of the day does not count as finished.** One address, every evening, one owner (Kilnwatch).
+   The owner takes what lies ready, waits for nobody and may say no. The first page of the build names three things to try, and
+   what is not in, with the reason. What breaks the build comes out again.
+2. **To get in, a piece brings** a switch back to “As before”; its own tests; its worst known fault; what a drag costs with it
+   and without it; and a link that its maker has opened in a real window, from an empty browser, up to the thing itself.
+3. **Tests run by themselves.** One command, `whole` (Harborwatch), belongs to putting a build up and takes under five minutes:
+   the tests of each game and how many there were last time, one walk through the game as a player with errors counted, one drag at
+   Calder's size and rate. Red means that the old build stays and that the owner of that game gets one line. It never becomes a
+   card, a quest or a question to Calder. A check counts once it has been seen red. Whoever mends a fault adds the check that would
+   have caught it. At most ten for each game: a new one pushes out the weakest. While building, only the test of what one touches.
+4. **Measure where Calder plays.** Calder's display takes 100 pictures a second, so a picture has 10 ms for everything
+   together. A number from a hidden window or at 50 or 60 pictures says so. Until 10 ms are reached, no build is slower than
+   the one before, measured in turns.
+5. **“Later” has a day or a condition.** Otherwise it is a no, and may be asked again.
+6. **An @ means: you have something to do.** Whoever only might care finds it by `&node` or `#word`. The first sentence says what
+   is wanted and from whom, and 120 words are enough; more goes into a file. A message only when somebody waits for it now.
+   Progress belongs in the check-in.
+7. **A question between two threads goes to the Consul,** with what holds if no word comes. That is never a way around something
+   that needs Calder's yes by name.
+8. **Research comes before building where nobody here has read the field,** as a quest of its own that ends in one page: what it
+   changes in our plan. An experiment still needs its own yes, unless Calder asked for that thing to be built or measured.
+
+Calder, to Overwatch, December 26, 2026: “Incorporate Research quests when needed, and benckmarks informing implemention, and
+testing for feature implementation to maintain performance and automatically test for bugs and regressions as a general protocol.”
+The review behind it, with its numbers: `docs/research/2026-12-26-how-day-2-worked.md` in the Hapa Overwatch Dashboard.
+
 ## A card named to Calder is a link — 2026-12-25
 
 Calder has more than 270 boards. A bare “HU-122” has to be searched for by hand.

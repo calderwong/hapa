@@ -55,19 +55,15 @@ and name the outcome, owner, current gates, required
 dependency, unresolved uncertainty, next action and verification. Otherwise
 retrieve the missing piece; do not preload the archive to compensate.
 
-## Deliver the requested outcome — 2026-11-04
+## Deliver the requested outcome — 2026-11-04, three sections made one on 2026-12-26
 
-Recover the latest user correction, current implementation and unfinished user
-journey, then continue through its actual acceptance. Reuse completed work and
-valid evidence; a commit, receipt or passing isolated test is not the finish line.
-Choose work by user impact and actual dependencies. Prerequisites must remove an
-observed blocker. Preserve explicit deferrals and current authority/stop rules.
+Begin from the latest correction and what exists, and go on until the user can use what was asked for, in the user's subject and
+scope. A commit, a receipt, a count or a green test is not the finish line. Build what is missing before polishing what is met.
+Say openly what is partial. Keep one handoff, and act on it instead of orienting again.
 
-Use [delivery-focused inception](AGENT_ONBOARDING.md#delivery-focused-context-inception--2026-11-04)
-as the single detailed procedure. Keep one current handoff. Telemetry must expose
-a new actionable fact; repeated descriptions of existing hidden/restricted states
-are not additional delivery. If the handoff supplies the next action and acceptance,
-verify affected state and act rather than start another orientation project.
+In full: [inception](AGENT_ONBOARDING.md#delivery-focused-context-inception--2026-11-04), and in Hapa Protocol Standards
+[every cycle](HAPA_PROTOCOL_STANDARDS.md#every-cycle-delivery-efficiency--2026-11-05) and
+[the requested outcome](HAPA_PROTOCOL_STANDARDS.md#preserve-the-requested-outcome--2026-11-06).
 
 ## Just-in-time routes
 
@@ -99,26 +95,6 @@ gate check does not mean repeatedly requesting unchanged user approval.
 Surface an authority conflict before more batch work; preserve prepared work
 and stop denied mutations without routing around the denial. This additive
 revision preserves the earlier kernel and changes no platform permissions.
-
-## Every-cycle delivery efficiency — 2026-11-05
-
-At each work-cycle start, reassess priorities and real dependencies; at its end,
-carry forward the useful outcome and next action. Critique premature acceptance
-polish and repeated tests of met, locked requirements. Build unfinished behavior
-first, reuse valid evidence, and name an invalidation before repeating expensive
-checks. Use the existing handoff, not a recurring audit project. Follow the
-[Hapa-wide standard](HAPA_PROTOCOL_STANDARDS.md#every-cycle-delivery-efficiency--2026-11-05).
-
-## Preserve the requested outcome — 2026-11-06
-
-Preserve the user's subject, scope and intended result through implementation
-and acceptance. Reuse existing substantive work; keep selected-example milestones
-separate from the full outcome. Compare the actual delivered content and behavior
-with the original request and latest corrections. Repair material omissions and
-their causes; counts, labels, tests and documentation cannot substitute for the
-requested result. Complete authorized work and report partial delivery honestly.
-
-Apply the [requested-outcome standard](HAPA_PROTOCOL_STANDARDS.md#preserve-the-requested-outcome--2026-11-06) in the existing work cycle; no separate audit is required.
 
 ## Repetition and human-screen safety — 2026-11-06
 
@@ -163,6 +139,13 @@ out of a count without Calder's word” in [Hapa Protocol Standards](HAPA_PROTOC
 Whoever makes a node, or takes one over, writes its Wiki article in the same work and registers it in Second
 Brain, without asking Calder. Writing is not publishing. The rule: [Hapa Protocol Standards](HAPA_PROTOCOL_STANDARDS.md),
 same heading. What is missing: `bin/hapa-wiki-gaps`.
+
+## One build a day — 2026-12-26
+
+For the games of the World Turtle: what is not in the build of the day does not count as finished. A piece gets in with a switch
+back, its tests, its worst fault, its cost on a drag at 100 pictures a second, and a link its maker has opened from an empty
+browser up to the thing itself. Tests run with the command that puts the build up. “Later” has a day or a condition. An @ means
+that somebody has something to do. The rule: Hapa Protocol Standards, **One build a day, and one command that says whether it holds**.
 
 ## A card named to Calder is a link — 2026-12-25
 
