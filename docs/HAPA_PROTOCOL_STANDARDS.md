@@ -414,6 +414,34 @@ Calder, to Overwatch, December 26, 2026: “Incorporate Research quests when nee
 testing for feature implementation to maintain performance and automatically test for bugs and regressions as a general protocol.”
 The review behind it, with its numbers: `docs/research/2026-12-26-how-day-2-worked.md` in the Hapa Overwatch Dashboard.
 
+## Ready to try is a card, and whoever opens closes — 2026-12-26
+
+**Nothing is called ready to try before it has a card in the queue of playtests. Whoever opens a window, a tab, a hidden test or a
+trial server closes it again in the same piece of work.** For every thread and every harness. The commands below are
+`node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs …`.
+
+1. **The card.** `overwatch playtest ready "TITLE" --says "what is new" --try "a step" --open room:NAME --as you` makes it, and
+   `overwatch playtest doors` lists the ways in. Its address is tried first, and one where nobody answers is refused. A link in a
+   chat may stand beside the card and never in its place. After “another round” the same card goes on: `playtest PT-3 next`.
+   How it went is said by Calder alone. What nobody can play or look at needs no card.
+2. **The card opens a page that stays**: the game Calder plays, the build of the day, a page with a keeper in the dashboard's
+   `registry/views.json`. Never a trial server, for its maker closes that, or one press on the dashboard does, and the card
+   leads nowhere. If there is only a trial server, the piece is not ready yet.
+3. **Closing belongs to the test.** Whoever starts something keeps the number of the program or tab, and closes exactly that before
+   saying that the work is done, also when the test failed or was broken off. Never somebody else's, and never by a name that
+   fits several programs.
+4. **The net.** `overwatch opened` shows what runs, since when, whose it is and what it takes of the graphics chip. `overwatch opened
+   close --as you` closes what was forgotten in your name: a hidden test after 30 minutes, or after 5 if whoever started it
+   is gone, and a trial server after 3 hours. Right after a test it says that nothing is left, while yours still runs.
+5. **What the net does not catch,** as of December 26, 2026: a tab in the built-in browser of an app; a server started outside a
+   temporary folder, which counts as a page that stays; and a line without a name, which nobody can close as their own.
+
+Calder, to Overwatch, December 26, 2026: “when a demo is ready, a card should get created for playtesting and feedback that exists
+in Overwatch's UI that tracks back to the creator and lives in the playtesting queue”, and “we should know how many of the demo or
+instances of the game are running and have clean up steps so I don't keep opening new instances of dev things that stick around
+and eat the GPU and not know about them later”. Quest OW-Q301. How to avoid opening too much in the first place:
+**Repetition and human-screen safety — 2026-11-06**, above.
+
 ## A card named to Calder is a link — 2026-12-25
 
 Calder has more than 270 boards. A bare “HU-122” has to be searched for by hand.

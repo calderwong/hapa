@@ -147,6 +147,14 @@ back, its tests, its worst fault, its cost on a drag at 100 pictures a second, a
 browser up to the thing itself. Tests run with the command that puts the build up. “Later” has a day or a condition. An @ means
 that somebody has something to do. The rule: Hapa Protocol Standards, **One build a day, and one command that says whether it holds**.
 
+## Ready to try is a card, and whoever opens closes — 2026-12-26
+
+Nothing is called ready to try before it has a card in the queue of playtests: `overwatch playtest ready`. The card opens a page
+that stays, never your trial server. Whoever opens a window, a tab, a hidden test or a trial server closes it in the same piece of
+work, also when the test failed, and only what is their own. `overwatch opened` shows what still runs and whose it is.
+`overwatch opened close --as you` is the net for what was forgotten, and leaves what is only a few minutes old.
+The rule: Hapa Protocol Standards, same heading.
+
 ## A card named to Calder is a link — 2026-12-25
 
 Whenever you name a card to Calder, make its id the link that opens it:
