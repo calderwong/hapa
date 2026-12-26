@@ -414,6 +414,31 @@ Calder, to Overwatch, December 26, 2026: “Incorporate Research quests when nee
 testing for feature implementation to maintain performance and automatically test for bugs and regressions as a general protocol.”
 The review behind it, with its numbers: `docs/research/2026-12-26-how-day-2-worked.md` in the Hapa Overwatch Dashboard.
 
+## A branch flows into Dev-Test, and Dev-Test into the evening build — 2026-12-26
+
+For every thread and every harness that works on a game. The commands are `node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs …`.
+
+1. **Push your feature branch early and name its quest in the commit** (`OW-Q305`, `HU-150`). Nothing else is needed: the branch, what
+   is in it and whether it merges are read from Git, and Calder sees it as a card on the page Flow, `#/flow`.
+2. **`dev-test` belongs to the machine.** In each game repository one branch of this name gathers the main line and every branch that
+   merges, every half hour. Nobody works on it, and nobody merges it back. What holds goes into the main line through its keeper, as before.
+3. **A branch that does not merge** shows what stands against it: `overwatch flow REPO`. Whoever made it puts it together, or says why it
+   stays out: `overwatch flow aside wilds:NAME WHY`. No branch is deleted for that.
+4. **A film comes with each playtest.** `overwatch playtest ready` has one of 4 to 8 seconds cut. If it misses the point, say what the
+   hand should do (`overwatch loop PT-3 --acts FILE.json`) or bring your own (`--film FILE`).
+
+Calder, to Deltawatch, December 26, 2026: “a “Dev-Test” branch that does it’s best to consolidate everything all the time into the
+most current version of the game state”, and “the Dev-Test should ulimately update a nightly production branch that we can count on being stable.”
+
+## Colors are looked up — 2026-12-26
+
+**Before you design anything that has one of the eight colors, look up what it means:** `overwatch color green`, `overwatch color
+blue-orange`, `overwatch color red-blue-green`, or the page `#/colors`. That holds for spells, creatures, cards, lands and screens. What is
+marked there as a proposal is none of your freedom and no canon yet: build on it if you must, say so, and never present it as decided.
+Only Calder says what a color means. Take the inks from there too; `overwatch color check` names every copy that differs.
+
+Calder, to Deltawatch, December 26, 2026: “it should be influencing all game design and we need to keep aligned.”
+
 ## Ready to try is a card, and whoever opens closes — 2026-12-26
 
 **Nothing is called ready to try before it has a card in the queue of playtests. Whoever opens a window, a tab, a hidden test or a

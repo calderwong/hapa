@@ -147,6 +147,13 @@ back, its tests, its worst fault, its cost on a drag at 100 pictures a second, a
 browser up to the thing itself. Tests run with the command that puts the build up. “Later” has a day or a condition. An @ means
 that somebody has something to do. The rule: Hapa Protocol Standards, **One build a day, and one command that says whether it holds**.
 
+## Branches flow, and colors are looked up — 2026-12-26
+
+Working on a game: push your feature branch early and name its quest in the commit. It becomes a card on Overwatch's page Flow by itself and
+goes into `dev-test`, which only the machine writes. `overwatch flow` says whether it merges.
+Designing anything with one of the eight colors: look it up first, `overwatch color green`. What is marked there as a proposal is not decided.
+The rules: Hapa Protocol Standards, **A branch flows into Dev-Test** and **Colors are looked up**.
+
 ## Ready to try is a card, and whoever opens closes — 2026-12-26
 
 Nothing is called ready to try before it has a card in the queue of playtests: `overwatch playtest ready`. The card opens a page
