@@ -455,10 +455,13 @@ trial server closes it again in the same piece of work.** For every thread and e
 3. **Closing belongs to the test.** Whoever starts something keeps the number of the program or tab, and closes exactly that before
    saying that the work is done, also when the test failed or was broken off. Never somebody else's, and never by a name that
    fits several programs.
-4. **The net.** `overwatch opened` shows what runs, since when, whose it is and what it takes of the graphics chip. `overwatch opened
+4. **Calder's game goes first.** Before a hidden window, a measurement or a long build: `overwatch playing wait 20`. It comes back at
+   once if he plays nothing, otherwise when he stops, or after 20 minutes. It never fails, so it can stand before any command. If the piece cannot
+   wait, one window at a time. It sees what he plays inside Overwatch or in the window Overwatch opened, and nothing else.
+5. **The net.** `overwatch opened` shows what runs, since when, whose it is and what it takes of the graphics chip. `overwatch opened
    close --as you` closes what was forgotten in your name: a hidden test after 30 minutes, or after 5 if whoever started it
    is gone, and a trial server after 3 hours. What of yours is younger it only names, with the number of its program: close that yourself.
-5. **What the net does not catch,** as of December 26, 2026: a tab in the built-in browser of an app; a server started outside a
+6. **What the net does not catch,** as of December 26, 2026: a tab in the built-in browser of an app; a server started outside a
    temporary folder, which counts as a page that stays; and a line without a name, which nobody can close as their own.
 
 Calder, to Overwatch, December 26, 2026: “when a demo is ready, a card should get created for playtesting and feedback that exists
