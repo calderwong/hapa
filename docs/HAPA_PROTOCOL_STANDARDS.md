@@ -421,8 +421,8 @@ trial server closes it again in the same piece of work.** For every thread and e
 `node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs …`.
 
 1. **The card.** `overwatch playtest ready "TITLE" --says "what is new" --try "a step" --open room:NAME --as you` makes it, and
-   `overwatch playtest doors` lists the ways in. Its address is tried first, and one where nobody answers is refused. A link in a
-   chat may stand beside the card and never in its place. After “another round” the same card goes on: `playtest PT-3 next`.
+   `overwatch playtest doors` lists the ways in. Its address is tried first: one where nobody answers is refused, and so is a trial server in a temporary folder. A link in a
+   chat may stand beside the card and never in its place. After “another round” the same card goes on: `playtest PT-3 next`. Better words for a card that still waits: `playtest PT-3 fix`.
    How it went is said by Calder alone. What nobody can play or look at needs no card.
 2. **The card opens a page that stays**: the game Calder plays, the build of the day, a page with a keeper in the dashboard's
    `registry/views.json`. Never a trial server, for its maker closes that, or one press on the dashboard does, and the card
@@ -432,7 +432,7 @@ trial server closes it again in the same piece of work.** For every thread and e
    fits several programs.
 4. **The net.** `overwatch opened` shows what runs, since when, whose it is and what it takes of the graphics chip. `overwatch opened
    close --as you` closes what was forgotten in your name: a hidden test after 30 minutes, or after 5 if whoever started it
-   is gone, and a trial server after 3 hours. Right after a test it says that nothing is left, while yours still runs.
+   is gone, and a trial server after 3 hours. What of yours is younger it only names, with the number of its program: close that yourself.
 5. **What the net does not catch,** as of December 26, 2026: a tab in the built-in browser of an app; a server started outside a
    temporary folder, which counts as a page that stays; and a line without a name, which nobody can close as their own.
 
