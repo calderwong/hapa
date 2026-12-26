@@ -32,7 +32,7 @@ node bin/hapa-node-space.js onboard --purpose review --part 0 --expected-packet 
 node bin/hapa-node-space.js onboard --received /absolute/path/received-frames.json --expected-packet 'sha256:VALUE_FROM_MANIFEST'
 ```
 
-`--max-bytes` bounds the entire selected v2 packet (default 24,000).
+`--max-bytes` bounds the entire selected v2 packet (default 32,000 since 2026-12-26).
 `--max-frame-bytes` bounds each compact frame including its final newline
 (default 6,000; allowed 2,048–12,000). The manifest is returned alone; each part
 is a separate read. Splits preserve Unicode code points, byte spans and exact

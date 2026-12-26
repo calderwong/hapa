@@ -5,7 +5,7 @@ The CLI exposes the same local feature spine used by the Electron desktop host: 
 ## Quickstart
 
 Agent orientation starts with `node bin/hapa-node-space.js onboard --purpose
-implementation --query 'current objective' --max-bytes 24000`. Contract v2
+implementation --query 'current objective' --max-bytes 32000`. Contract v2
 includes shared grounding + routing intact or refuses insufficient budget.
 See [entry hooks](AGENT_ENTRYPOINTS.md) and [awareness](PROTOCOL_AWARENESS.md).
 
@@ -43,7 +43,7 @@ All data commands print JSON for scriptability.
 | `capabilities` | Report API/CLI/UI surfaces and standard status. | read-only |
 | `context` | Emit full local context from `electron/hapa-local.js#getContext()`. | read-only |
 | `nodes` | Emit node inventory from `docs/NODE_MAP.md`. | read-only |
-| `onboard --purpose implementation --query 'task' --max-bytes 24000` | Whole-document, byte-budgeted protocol orientation; no private memory or runtime probe. | read-only |
+| `onboard --purpose implementation --query 'task' --max-bytes 32000` | Whole-document, byte-budgeted protocol orientation; no private memory or runtime probe. | read-only |
 | `music` | Emit music library summary/tracks. | read-only |
 | `ships` | Emit ship asset summary. | read-only |
 | `services [--id hapa-raw-library-intelligence]` | Probe known loopback Hapa endpoints; optional exact ID probes only that registered service. Missing, unknown or duplicate selections refuse before network access. | read-only network probes; no launch |

@@ -246,7 +246,7 @@ async function main() {
       return console.log(JSON.stringify(onboardingDelivery.verify(JSON.parse(fs.readFileSync(file,'utf8')),flagValue('--expected-packet'))));
     }
     const options={purpose:flagValue('--purpose','implementation'),query:flagValue('--query',''),
-      maxBytes:flagValue('--max-bytes','24000'),maxFrameBytes:flagValue('--max-frame-bytes','6000')};
+      maxBytes:flagValue('--max-bytes','32000'),maxFrameBytes:flagValue('--max-frame-bytes','6000')};
     if (hasFlag('--delivery') || hasFlag('--part')) {
       const prepared=onboardingDelivery.delivery(options);
       const part=flagValue('--part');

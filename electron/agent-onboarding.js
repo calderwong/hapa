@@ -6,7 +6,7 @@ const hash = text => `sha256:${crypto.createHash('sha256').update(text).digest('
 const purposes = ['research', 'implementation', 'review', 'handoff'];
 const requiredIds = ['hapa-shared-grounding-v1', 'hapa-agent-start-v1'];
 
-function packet({ purpose = 'implementation', query = '', maxBytes = 24000,
+function packet({ purpose = 'implementation', query = '', maxBytes = 32000,
   root = path.resolve(__dirname, '..') } = {}) {
   maxBytes = Number(maxBytes);
   if (!purposes.includes(purpose) || !Number.isInteger(maxBytes) || maxBytes < 4096 || maxBytes > 64000
@@ -54,9 +54,10 @@ function packet({ purpose = 'implementation', query = '', maxBytes = 24000,
     const { score, ...document } = d;
     pack.documents.push(document);
     pack.omissions = oldOmissions.filter(o => o.slug !== d.slug);
-    if (seal() > maxBytes) {
+    const needed = seal();
+    if (needed > maxBytes) {
       pack.documents.pop(); pack.omissions = oldOmissions;
-      if (d.required) throw new Error('budget_insufficient: mandatory shared grounding and routing must fit intact');
+      if (d.required) throw new Error(`budget_insufficient: mandatory shared grounding and routing must fit intact (${needed} bytes with ${d.path}, allowed ${maxBytes})`);
       seal();
     }
   }
