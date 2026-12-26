@@ -434,7 +434,7 @@ most current version of the game state”, and “the Dev-Test should ulimately 
 
 **Before you design anything that has one of the eight colors, look up what it means:** `overwatch color green`, `overwatch color
 blue-orange`, `overwatch color red-blue-green`, or the page `#/colors`. That holds for spells, creatures, cards, lands and screens. What is
-marked there as a proposal is none of your freedom and no canon yet: build on it if you must, say so, and never present it as decided.
+marked there as a proposal is not canon yet: build on it if you must, say so, and never present it as decided.
 Only Calder says what a color means. Take the inks from there too; `overwatch color check` names every copy that differs.
 
 Calder, to Deltawatch, December 26, 2026: “it should be influencing all game design and we need to keep aligned.”
