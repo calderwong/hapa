@@ -89,7 +89,7 @@ It says what is missing: no license, a text that was changed, a `package.json` t
 1. **A new node gets its license with its first commit**, also a private one.
 2. **Whoever takes something in from outside** writes it into the Card in the same commit: name, by whom, license, link, what was changed.
    Nothing without a license is taken in. Public to look at is not the same as free to use.
-3. **Before anything is made public**, `check` has to pass. Making it public is still Calder's decision.
+3. **Before anything is made public**, `check --public` has to pass. It also wants the Card filled in. Making it public is still Calder's decision.
 4. **Contributions from others** come in under the license of the repository, with a `Signed-off-by` line.
 
 ## Credit

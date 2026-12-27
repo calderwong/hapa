@@ -3,7 +3,7 @@
 //   hapa-license                               the shelves and the questions that sort
 //   hapa-license put SHELF [--dir D] [--name N] [--link URL]   writes LICENSE, .hapa/credit.json, NOTICE.md and the field in package.json
 //   hapa-license notice [--dir D]              writes NOTICE.md anew after the Card was filled in
-//   hapa-license check [--dir D] [--json]      says what is missing. Ends with 1 if something is
+//   hapa-license check [--public] [--dir D] [--json]   says what is missing. Ends with 1 if something is. --public asks for the filled in Card as well
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -69,9 +69,10 @@ export function notice(c) {
 
 /** Changes one field and leaves every other letter of package.json as it is. */
 export function withLicense(pkg, license) {
-  JSON.parse(pkg); if (/^\s{0,8}"license"\s*:/m.test(pkg)) return pkg.replace(/^(\s{0,8}"license"\s*:\s*)"[^"]*"/m, `$1"${license}"`);
+  const j = JSON.parse(pkg); if (!pkg.trim().includes('\n')) { const put = Object.hasOwn(j, 'license') ? pkg.replace(/("license"\s*:\s*)"[^"]*"/, `$1"${license}"`) : pkg.replace(/("version"\s*:\s*"[^"]*")/, `$1, "license": "${license}"`); try { if (JSON.parse(put).license === license) return put; } catch { /* then as a whole, below */ } }
+  if (/^\s{0,8}"license"\s*:/m.test(pkg)) return pkg.replace(/^(\s{0,8}"license"\s*:\s*)"[^"]*"/m, `$1"${license}"`);
   const after = /^(\s*)"(?:version|name)"\s*:\s*"[^"]*",?[ \t]*$/m, all = [...pkg.matchAll(new RegExp(after.source, 'gm'))], m = all.find((x) => x[0].includes('"version"')) || all[0];
-  if (!m) { const j = JSON.parse(pkg); return `${JSON.stringify({ ...j, license }, null, 2)}\n`; }
+  if (!m) { return `${JSON.stringify({ ...j, license }, null, 2)}\n`; }
   const comma = m[0].trimEnd().endsWith(','), end = m.index + m[0].length; const out = `${pkg.slice(0, end)}${comma ? '' : ','}\n${m[1].replace(/\n/g, '')}"license": "${license}"${comma ? ',' : ''}${pkg.slice(end)}`; JSON.parse(out); return out;
 }
 
@@ -88,7 +89,8 @@ export function put(dir, shelf, { name, link, replace = false } = {}) {
   return { shelf, license: s.license, wrote };
 }
 
-export function check(dir) {
+/** With `open` it also asks for what has to be known before others get to see it. */
+export function check(dir, { open = false } = {}) {
   const out = [], raw = read(dir, '.hapa/credit.json'); let c = null; if (raw) try { c = JSON.parse(raw); } catch { out.push('.hapa/credit.json is not JSON'); }
   const file = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'].find((f) => read(dir, f) !== null), has = file ? shelfOf(read(dir, file)) : null;
   if (!raw) out.push('There is no Credit Card (.hapa/credit.json). `hapa-license put SHELF` writes one');
@@ -98,16 +100,18 @@ export function check(dir) {
     const p = read(dir, 'package.json'); if (p && c.license) { const l = JSON.parse(p).license; if (l !== c.license) out.push(`package.json says ${l || 'nothing'} and the Card says ${c.license}`); }
   } else if (!file) out.push('There is no LICENSE');
   const named = (c?.contains || []).map((x) => x.where).filter(Boolean), own = (c?.elsewhere || []).map((x) => x.paths.replace(/\/?\*+$/, '')), known = (f) => [...named, ...own].some((w) => f === w || f.startsWith(`${w.replace(/\/$/, '')}/`));
-  const files = tracked(dir); if (!files) out.push('This is no git repository, so nobody looked for borrowed parts'); else for (const f of files) if (f.includes('/') && LICENSE_FILE.test(f) && !/^(LICENSES|docs\/licenses)\//.test(f) && !known(f)) out.push(`${f}: somebody's license lies there, and the Card does not name whose (contains, with "where": "${dirname(f)}")`);
+  const files = tracked(dir); for (const f of ['LICENSE', 'NOTICE.md', '.hapa/credit.json', 'LICENSE-ADDITIONS.md']) if (files && read(dir, f) !== null && !files.includes(f)) out.push(`${f} is there, and git leaves it out (.gitignore): git add -f ${f}`);
+  if (!files) out.push('This is no git repository, so nobody looked for borrowed parts'); else for (const f of files) if (f.includes('/') && LICENSE_FILE.test(f) && !/^(LICENSES|docs\/licenses)\//.test(f) && !known(f)) out.push(`${f}: somebody's license lies there, and the Card does not name whose (contains, with "where": "${dirname(f)}")`);
+  if (open && c) { if (c.gaps?.some((g) => g.startsWith('Not filled in yet'))) out.push('The Card was never filled in: what it is, who made it, what is in it from others, who taught it. Then take that line out of gaps'); if (!c.what) out.push('The Card does not say what it is'); if (!c.made?.length) out.push('The Card does not name who made it'); }
   return { ok: !out.length, shelf: c?.shelf || has, license: c?.license || (has && SHELVES[has].license) || null, missing: out, gaps: c?.gaps || [] };
 }
 
 function main([cmd, ...rest]) {
   const opt = (k) => { const i = rest.indexOf(`--${k}`); return i < 0 ? undefined : rest.splice(i, 2)[1]; }, flag = (k) => { const i = rest.indexOf(`--${k}`); if (i >= 0) rest.splice(i, 1); return i >= 0; };
-  const dir = resolve(opt('dir') || '.'), json = flag('json'), say = (o, lines) => console.log(json ? JSON.stringify(o, null, 2) : lines.join('\n'));
+  const dir = resolve(opt('dir') || '.'), json = flag('json'), open = flag('public'), say = (o, lines) => console.log(json ? JSON.stringify(o, null, 2) : lines.join('\n'));
   if (cmd === 'put') { const r = put(dir, rest.find((x) => !x.startsWith('--')) && rest[0], { name: opt('name'), link: opt('link'), replace: flag('replace') }); return say(r, [`${r.license}. Written: ${r.wrote.join(', ') || 'nothing, it was all there'}`, 'Now fill in .hapa/credit.json: what it is, who made it, what is in it from others, who taught it. Then: hapa-license notice']); }
   if (cmd === 'notice') { const c = JSON.parse(readFileSync(join(dir, '.hapa/credit.json'), 'utf8')), bad = wrong(c); if (bad.length) throw new Error(bad.join('\n')); writeFileSync(join(dir, 'NOTICE.md'), notice(c)); return say({ ok: true }, ['NOTICE.md says what the Card says']); }
-  if (cmd === 'check') { const r = check(dir); say(r, [r.ok ? `Whole: ${r.license || r.shelf}` : `Missing ${r.missing.length}:`, ...r.missing.map((x) => `  ${x}`), ...(r.gaps.length ? ['Named as not known:', ...r.gaps.map((x) => `  ${x}`)] : [])]); process.exitCode = r.ok ? 0 : 1; return; }
+  if (cmd === 'check') { const r = check(dir, { open }); say(r, [r.ok ? `Whole: ${r.license || r.shelf}` : `Missing ${r.missing.length}:`, ...r.missing.map((x) => `  ${x}`), ...(r.gaps.length ? ['Named as not known:', ...r.gaps.map((x) => `  ${x}`)] : [])]); process.exitCode = r.ok ? 0 : 1; return; }
   if (cmd && !['help', '--help', '-h'].includes(cmd)) throw new Error(`Not a command: ${cmd}. There are put, notice and check`);
   say({ ...SHELVES, ...HELD }, ['Ask in this order. The first yes decides, and nobody has to ask Calder:', `  theirs          ${HELD.theirs}  Their license stays`, `  reserved        ${HELD.reserved}  A yes comes first`, ...['orchestration', 'engine', 'connector', 'prototype', 'words'].map((k) => `  ${k.padEnd(15)} ${SHELVES[k].ask}  ${SHELVES[k].license}`), 'In doubt between two: the stricter one. It can be loosened later.', 'Then: hapa-license put SHELF --name "Its name"', 'The rule: docs/LICENSING.md']);
 }
