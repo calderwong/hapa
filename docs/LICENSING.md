@@ -56,7 +56,7 @@ is worth more the more people take it. *The price:* anybody may close it.
 
 **Apache for connectors.** Like MIT, with two additions that count when companies build it in: everybody who contributes also gives a
 license for their patents on it, and a `NOTICE` file has to travel along. That is the only permissive license here that carries a credit
-line onward. The programs that read and write Credit Cards belong here. *The price:* a longer text.
+line onward. The programs that read and write Credit Cards belong here, once they have a repository of their own; until then `hapa-license` is under MIT with the other programs of the front door. *The price:* a longer text.
 
 **CC BY for words.** Made for texts and pictures, and a single link is enough (section 3a2). The credit may name others too, also by a
 pseudonym (3a1): that is the place for Avatars. *The price:* it cannot be taken back, and it does not fit code. Code inside a

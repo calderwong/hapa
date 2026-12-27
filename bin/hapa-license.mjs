@@ -67,11 +67,16 @@ export function notice(c) {
   return `${l.join('\n').trimEnd()}\n`;
 }
 
+/** Whether package.json says what the Card says: its license, or, where folders lie elsewhere, all of them joined with AND. */
+export function agrees(said, c) { if (said === c.license) return true; const all = String(said || '').split(' AND '), own = new Set([c.license, ...(c.elsewhere || []).map((x) => x.license)]); return all.includes(c.license) && all.every((x) => own.has(x)); }
+
 /** Changes one field and leaves every other letter of package.json as it is. */
 export function withLicense(pkg, license) {
   const j = JSON.parse(pkg); if (!pkg.trim().includes('\n')) { const put = Object.hasOwn(j, 'license') ? pkg.replace(/("license"\s*:\s*)"[^"]*"/, `$1"${license}"`) : pkg.replace(/("version"\s*:\s*"[^"]*")/, `$1, "license": "${license}"`); try { if (JSON.parse(put).license === license) return put; } catch { /* then as a whole, below */ } }
-  if (/^\s{0,8}"license"\s*:/m.test(pkg)) return pkg.replace(/^(\s{0,8}"license"\s*:\s*)"[^"]*"/m, `$1"${license}"`);
-  const after = /^(\s*)"(?:version|name)"\s*:\s*"[^"]*",?[ \t]*$/m, all = [...pkg.matchAll(new RegExp(after.source, 'gm'))], m = all.find((x) => x[0].includes('"version"')) || all[0];
+  // Only the outermost field counts: a script may be named license, too.
+  const margin = /^([ \t]*)"/m.exec(pkg)?.[1] ?? '  ', own = new RegExp(`^(${margin}"license"\\s*:\\s*)"[^"]*"`, 'm');
+  if (Object.hasOwn(j, 'license') && own.test(pkg)) return pkg.replace(own, `$1"${license}"`);
+  const all = [...pkg.matchAll(new RegExp(`^(${margin})"(?:version|name)"\\s*:\\s*"[^"]*",?[ \\t]*$`, 'gm'))], m = all.find((x) => x[0].includes('"version"')) || all[0];
   if (!m) { return `${JSON.stringify({ ...j, license }, null, 2)}\n`; }
   const comma = m[0].trimEnd().endsWith(','), end = m.index + m[0].length; const out = `${pkg.slice(0, end)}${comma ? '' : ','}\n${m[1].replace(/\n/g, '')}"license": "${license}"${comma ? ',' : ''}${pkg.slice(end)}`; JSON.parse(out); return out;
 }
@@ -85,7 +90,7 @@ export function put(dir, shelf, { name, link, replace = false } = {}) {
   if (has !== shelf) save('LICENSE', full(shelf));
   if (shelf === 'orchestration') save('LICENSE-ADDITIONS.md', readFileSync(join(TEXTS, 'AGPL-ADDITIONS.md'), 'utf8').replaceAll('NAME', c.name).replaceAll('LINK', c.link));
   save('.hapa/credit.json', `${JSON.stringify(c, null, 2)}\n`); const old = read(dir, 'NOTICE.md'); if (old && !old.includes('hapa-license notice')) c.gaps = [...new Set([...c.gaps, 'NOTICE.md was there before and was left alone: take over what it says'])], save('.hapa/credit.json', `${JSON.stringify(c, null, 2)}\n`); else save('NOTICE.md', notice(c));
-  const pkg = read(dir, 'package.json'); if (pkg) save('package.json', withLicense(pkg, s.license));
+  const pkg = read(dir, 'package.json'); if (pkg && !agrees(JSON.parse(pkg).license, c)) save('package.json', withLicense(pkg, s.license));
   return { shelf, license: s.license, wrote };
 }
 
@@ -97,11 +102,11 @@ export function check(dir, { open = false } = {}) {
   if (c) {
     out.push(...wrong(c)); if (SHELVES[c.shelf]) { if (!file) out.push('There is no LICENSE'); else if (has !== c.shelf) out.push(`${file} is ${has ? SHELVES[has].license : 'not the official text'}, and the Card says ${c.license}`); if (c.shelf === 'orchestration' && !read(dir, 'LICENSE-ADDITIONS.md')) out.push('LICENSE-ADDITIONS.md is missing'); }
     const n = read(dir, 'NOTICE.md'); if (!wrong(c).length && (!n || n.includes('hapa-license notice') && n !== notice(c))) out.push('NOTICE.md does not say what the Card says. `hapa-license notice` writes it anew');
-    const p = read(dir, 'package.json'); if (p && c.license) { const l = JSON.parse(p).license; if (l !== c.license) out.push(`package.json says ${l || 'nothing'} and the Card says ${c.license}`); }
+    const p = read(dir, 'package.json'); if (p && c.license) { const l = JSON.parse(p).license; if (!agrees(l, c)) out.push(`package.json says ${l || 'nothing'} and the Card says ${c.license}`); }
   } else if (!file) out.push('There is no LICENSE');
   const named = (c?.contains || []).map((x) => x.where).filter(Boolean), own = (c?.elsewhere || []).map((x) => x.paths.replace(/\/?\*+$/, '')), known = (f) => [...named, ...own].some((w) => f === w || f.startsWith(`${w.replace(/\/$/, '')}/`));
   const files = tracked(dir); for (const f of ['LICENSE', 'NOTICE.md', '.hapa/credit.json', 'LICENSE-ADDITIONS.md']) if (files && read(dir, f) !== null && !files.includes(f)) out.push(`${f} is there, and git leaves it out (.gitignore): git add -f ${f}`);
-  if (!files) out.push('This is no git repository, so nobody looked for borrowed parts'); else for (const f of files) if (f.includes('/') && LICENSE_FILE.test(f) && !/^(LICENSES|docs\/licenses)\//.test(f) && !known(f)) out.push(`${f}: somebody's license lies there, and the Card does not name whose (contains, with "where": "${dirname(f)}")`);
+  if (!files) out.push('This is no git repository, so nobody looked for borrowed parts'); else for (const f of files) if (f.includes('/') && LICENSE_FILE.test(f) && !/\.(test|spec)\.|\.(m?js|cjs|ts|tsx|py|css)$/i.test(f) && !/^(LICENSES|docs\/licenses)\//.test(f) && !known(f)) out.push(`${f}: somebody's license lies there, and the Card does not name whose (contains, with "where": "${dirname(f)}")`);
   if (open && c) { if (c.gaps?.some((g) => g.startsWith('Not filled in yet'))) out.push('The Card was never filled in: what it is, who made it, what is in it from others, who taught it. Then take that line out of gaps'); if (!c.what) out.push('The Card does not say what it is'); if (!c.made?.length) out.push('The Card does not name who made it'); }
   return { ok: !out.length, shelf: c?.shelf || has, license: c?.license || (has && SHELVES[has].license) || null, missing: out, gaps: c?.gaps || [] };
 }
