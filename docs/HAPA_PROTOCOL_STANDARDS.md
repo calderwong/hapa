@@ -493,6 +493,24 @@ Calder named cards. Quests have an address as well (`overwatch link OW-Q36`), an
 Calder, to Emberwatch in Claude Code, December 25, 2026: “Ok when you communicate something "HU-122" make it a hyperlink to
 pull it up on the relevant board for me (and tell overwatch to add that as a protocol update for agents as well”.
 
+## Codex first where there is a choice — 2026-12-26
+
+Calder, December 26, 2026: "Try to assign more things to the Codex agents if there are choices--and get more of a handle on
+working with them because my Codex allowance will reset a lot more than my Claude allowance, and I want to be more conservative
+where possible with our Claude based agents for specific things they are better at."
+
+- **To Codex** goes what stands by itself and is proved by numbers: research with its sources, sheets of data, generators by
+  rule, measurements, tools, tests, documents, native builds. Set it as a quest and give it to the thread that knows the
+  subject, or offer it with `#for-astra`.
+- **With Claude** stays the rules and the feel of a game, what Calder plays and answers, movement and poses, taking a piece
+  into a game, and the conversation with Calder. Whoever keeps a game still decides what comes into it.
+- **One piece, one agent.** A Claude thread may start a Codex agent for a quest: `overwatch codex start OW-Q90 --node wayfare
+  --as NAME`. It gets a copy of the repository of its own, commits nothing, and reports onto the quest. Four at once on this Mac.
+- **Whoever starts one looks at what it made**: the files, the tests run once more, the claim against the number. Only then does
+  it go to the owner. Its word is a report and no proof.
+- A brief says what is there already, what shows that it is done, and what is not to be touched. It never carries a key, a
+  private text or Calder's data.
+
 ## An ask for approval brings its answer — 2026-12-24
 
 Calder on December 24, 2026: “if things are asking for human approval, make sure

@@ -171,6 +171,12 @@ Whenever you name a card to Calder, make its id the link that opens it:
 board and prints it; never guess a board id. Quests and conversations the same way.
 The rule: Hapa Protocol Standards, **A card named to Calder is a link**.
 
+## Codex first where there is a choice — 2026-12-26
+
+What stands by itself and is proved by numbers goes to Codex: research, data, generators, measurements, tools, tests. Claude keeps
+the rules and the feel of a game, what Calder plays, and what goes into a game. `overwatch codex start QUEST --node NODE --as NAME`
+starts an agent on one quest; whoever starts it looks at what it made. The rule: Hapa Protocol Standards, same heading.
+
 ## An ask for approval brings its answer — 2026-12-24
 
 Before asking Calder, name the reason: taste, permission, hands, or two readers who disagree. Without one of them do not
