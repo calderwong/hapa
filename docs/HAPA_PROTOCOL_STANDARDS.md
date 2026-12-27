@@ -467,6 +467,9 @@ trial server closes it again in the same piece of work.** For every thread and e
    used within the last minute. Then he goes first: `overwatch playing wait` before a hidden window comes back when he stops,
    and after two minutes at the latest, and work goes on, with one window. What already runs is not stopped because he begins.
    That a card, a tab or a game of his stands open is never a reason to wait, to stop a test or to give up a turn.
+   Among ourselves there is one line for the graphics chip: `overwatch chip run SECONDS WHAT --as you -- COMMAND` waits, runs,
+   ends in time and calls the next one. Nobody writes the order by hand, and a window outside the line holds the first one
+   back for two minutes at most. What needs only the processor asks nobody.
 5. **The net.** `overwatch opened` shows what runs, since when, whose it is and what it takes of the graphics chip. `overwatch opened
    close --as you` closes what was forgotten in your name: a hidden test after 30 minutes, or after 5 if whoever started it
    is gone, and a trial server after 3 hours. What of yours is younger it only names, with the number of its program: close that yourself.
