@@ -449,6 +449,9 @@ trial server closes it again in the same piece of work.** For every thread and e
    `overwatch playtest doors` lists the ways in. Its address is tried first: one where nobody answers is refused, and so is a trial server in a temporary folder. A link in a
    chat may stand beside the card and never in its place. After “another round” the same card goes on: `playtest PT-3 next`. Better words for a card that still waits: `playtest PT-3 fix`.
    How it went is said by Calder alone. What nobody can play or look at needs no card.
+   **One card, one decision.** Its first sentence says what Calder decides: “You decide whether …”. What it is about can be seen as
+   soon as it opens, and is still there after a minute. A tool that only helps us, such as a link that sets a place, gets no card.
+   Calder on PT-46, December 26, 2026: “I can't tell what this is trying to test?”
 2. **The card opens a page that stays**: the game Calder plays, the build of the day, a page with a keeper in the dashboard's
    `registry/views.json`. Never a trial server, for its maker closes that, or one press on the dashboard does, and the card
    leads nowhere. If there is only a trial server, the piece is not ready yet.
