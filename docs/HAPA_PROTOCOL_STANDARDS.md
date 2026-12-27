@@ -452,6 +452,10 @@ trial server closes it again in the same piece of work.** For every thread and e
    **One card, one decision.** Its first sentence says what Calder decides: “You decide whether …”. What it is about can be seen as
    soon as it opens, and is still there after a minute. A tool that only helps us, such as a link that sets a place, gets no card.
    Calder on PT-46, December 26, 2026: “I can't tell what this is trying to test?”
+   **A better look for what is there already gets no card**, neither one per creature nor one per thing: it goes in when its
+   maker and its tests are content, in bulk where that is quicker, and “as before” stays as a choice. Calder on PT-46, December
+   26, 2026: “Just mass accept the re-designs vs. making me accept each one of these individually … everything like this is
+   blanket improvement I just want to get in the game.” New creatures, names, how something fights and Red's own body still ask.
 2. **The card opens a page that stays**: the game Calder plays, the build of the day, a page with a keeper in the dashboard's
    `registry/views.json`. Never a trial server, for its maker closes that, or one press on the dashboard does, and the card
    leads nowhere. If there is only a trial server, the piece is not ready yet.
