@@ -1,6 +1,7 @@
 {
   "name": "hapa-node-space",
   "version": "0.1.0",
+  "license": "CC-BY-4.0 AND MIT",
   "private": true,
   "description": "Local Electron host for Hapa Node Space with filesystem, wiki, song library, and protocol flow tooling.",
   "main": "electron/main.js",

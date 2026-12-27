@@ -1,0 +1,58 @@
+{
+  "schema": "hapa.credit/1",
+  "name": "Hapa",
+  "what": "The front door of Hapa: what it is, how to begin, and the rules every node follows",
+  "shelf": "words",
+  "license": "CC-BY-4.0",
+  "elsewhere": [
+    {
+      "paths": "bin/**, electron/**, scripts/**, site/**, tests/**",
+      "license": "MIT",
+      "why": "The programs. The text is in LICENSES/MIT.txt"
+    },
+    {
+      "paths": "docs/licenses/**",
+      "license": "their own",
+      "why": "The official texts of the licenses, unchanged"
+    }
+  ],
+  "reserved": [
+    "The name Hapa and its signs",
+    "Music, pictures and Avatars as characters, unless their own Card says otherwise"
+  ],
+  "link": "https://github.com/calderwong/hapa",
+  "holds": [
+    {
+      "name": "Hapa.ai / Calder Wong"
+    }
+  ],
+  "made": [
+    {
+      "who": "Calder Wong",
+      "did": "the idea, the direction and the decisions",
+      "shows": "44 commits by December 27, 2026"
+    },
+    {
+      "who": "Loom",
+      "did": "worked on it",
+      "shows": "3 commits by December 27, 2026"
+    },
+    {
+      "who": "Astra",
+      "did": "worked on it",
+      "shows": "1 commit by December 27, 2026"
+    },
+    {
+      "who": "Claude Opus 5.6",
+      "did": "wrote along",
+      "shows": "24 commits by December 27, 2026"
+    }
+  ],
+  "contains": [],
+  "learned_from": [],
+  "parents": [],
+  "gaps": [
+    "Which agent wrote which part before December 2026: most commits carry only the name of Calder Wong",
+    "Who taught the ideas in it: nobody has linked that here yet"
+  ]
+}
