@@ -347,6 +347,24 @@ generate and back date it..” and, for which projects: “Yes every project agr
   counts it uses those days, not the day of the entry.
 - Say the number of these cards beside the planned ones. Never delete one to make a count smaller.
 
+## Every repository has its license and its Credit Card — 2026-12-27
+
+Calder gave a license rule in April 2025. It reached a round of nodes in May 2026, and then no page that a new thread reads carried
+it on. In December most repositories had none. He decided anew on December 27, 2026, and asked for a doctrine “that we can bake into
+our protocols as originally intended so I don't have to worry about this again as we keep moving faster”.
+
+1. **With the first commit.** A repository has a `LICENSE`, a Credit Card (`.hapa/credit.json`) and a `NOTICE.md`, also when it is private.
+2. **Nobody asks Calder which.** Seven questions sort it, in [Licenses and credit](LICENSING.md). In doubt between two, the stricter one.
+3. **One command does it:** `node bin/hapa-license.mjs put SHELF --name NAME` in the front door, and `check` says what is missing.
+4. **Taken in is named.** Whoever brings in somebody else's code, picture, text or data writes it on the Card in the same commit: name,
+   by whom, license, link, what was changed. What has no license is not taken in, also when everybody can see it.
+5. **Who did it is named.** The person, Avatar or agent stands under `made`, with the commit or the quest that shows it. Who taught the
+   idea stands under `learned_from`. Nothing is guessed, and there are no percentages.
+6. **Calder is asked for four things only:** the license of a public repository, what others hold a part of, what is a person's (faces,
+   music, pictures, Avatars, the name), and making something public.
+
+What has none yet is on one list: `overwatch license` in `$HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard`.
+
 ## Every node has a Wiki article, without being asked — 2026-12-25
 
 A node that nobody can look up is not finished. Its Wiki article is part of making it,

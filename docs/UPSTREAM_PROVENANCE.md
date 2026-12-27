@@ -6,6 +6,9 @@ Owner: Hapa front door; each node remains responsible for its repo-local notices
 
 This register separates Hapa-owned work from software that Hapa forks, adapts, wraps, or calls. It covers direct strategic dependencies and published Hapa forks; it is not a replacement for package lockfiles, license files, `NOTICE` files, or a full software bill of materials.
 
+Which license something gets, and how credit travels on from there: [Licenses and credit](LICENSING.md). What is written here about one repository
+belongs on its Credit Card (`.hapa/credit.json`, under `contains`) as well.
+
 ## Relationship labels
 
 | Label | Meaning |

@@ -51,7 +51,7 @@ Create the repo / directory following the established shape:
 - If the node serves a first-party local UI, literal-loopback launches MUST automatically establish or resume a bounded browser session through an empty-body same-origin `POST`. Require an exact `Host`/`Origin` match, `Sec-Fetch-Site: same-origin`, and an explicit first-party intent header before issuing a bounded, non-browser-readable `HttpOnly; SameSite=Strict` session cookie (an opaque ID or authenticated envelope). Never require an operator to look up, copy, or paste a code; never expose bearer/bootstrap authority to browser-readable code, URLs, static assets, storage, logs, screenshots, health/status, or receipts; and deny the session route on non-loopback or cross-origin requests. Retain CSRF for browser mutations and bearer authentication for API/CLI clients.
 - If the node serves UI actions that may take longer than one second, the UI must show visible loading/fetching/working state, elapsed/progress language where practical, and a success/error recovery state. No long-running local action should look like a frozen app.
 - `.gitignore` that keeps DBs, artifacts, tokens, venv, build outputs, etc. out of git.
-- `LICENSE` (MIT under Hapa.ai / Calder Wong is the current norm) + preserve third-party notices.
+- `LICENSE`, `NOTICE.md` and the Credit Card `.hapa/credit.json`, written by `bin/hapa-license.mjs put SHELF`. Which license: [Licenses and credit](LICENSING.md). What others made keeps its own notices.
 
 At this point you should be able to:
 ```bash

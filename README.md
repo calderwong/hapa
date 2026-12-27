@@ -39,7 +39,8 @@ a narrower evidence-backed state. Core means important, not production-ready;
 public source is not evidence of live runtime, compatibility, endorsement or
 a repository-wide license. Reuse the nearest useful app/Card/protocol, preserve
 upstream ownership, licenses, attribution and lineage, verify outcomes, and
-write useful learning back. The [open invitation to collaborators](docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)
+write useful learning back. Which license stands for what, and how credit is
+given: [Licenses and credit](docs/LICENSING.md). The [open invitation to collaborators](docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)
 is exploratory, not a promise of partnership, funding or commercial outcome.
 
 Native owners retain truth: source repositories own executable contracts; Wiki

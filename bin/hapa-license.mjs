@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+// Which license a repository gets, and whether it has it. It carries out docs/LICENSING.md and decides nothing by itself.
+//   hapa-license                               the shelves and the questions that sort
+//   hapa-license put SHELF [--dir D] [--name N] [--link URL]   writes LICENSE, .hapa/credit.json, NOTICE.md and the field in package.json
+//   hapa-license notice [--dir D]              writes NOTICE.md anew after the Card was filled in
+//   hapa-license check [--dir D] [--json]      says what is missing. Ends with 1 if something is
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(realpathSync(fileURLToPath(import.meta.url))), TEXTS = join(HERE, '../docs/licenses');
+export const HOLDER = 'Hapa.ai / Calder Wong', DOOR = 'https://github.com/calderwong/hapa', SCHEMA = 'hapa.credit/1';
+export const SHELVES = {
+  orchestration: { license: 'AGPL-3.0-or-later', ask: 'does it say who does what, what was decided, who made it or what we know?', starts: 'GNU AFFERO GENERAL PUBLIC LICENSE' },
+  engine: { license: 'MPL-2.0', ask: 'are games or apps built out of it, or is it part of a game that runs today?', starts: 'Mozilla Public License' },
+  connector: { license: 'Apache-2.0', ask: 'is its only purpose that other products can talk to ours, or carry our credit?', starts: 'Apache License' },
+  prototype: { license: 'MIT', ask: 'is it any other code?', starts: 'MIT License' },
+  words: { license: 'CC-BY-4.0', ask: 'is it made to be read?', starts: 'Attribution 4.0 International' },
+};
+export const HELD = { reserved: 'is it about a person, a letter, music, a picture, an Avatar as a character, or the name of Hapa?', theirs: 'did somebody else make it, or is it a changed copy of theirs?' };
+const flat = (s) => s.replace(/\s+/g, ' ').trim();
+const text = (license) => readFileSync(join(TEXTS, `${license}.txt`), 'utf8');
+const read = (dir, file) => { try { return readFileSync(join(dir, file), 'utf8'); } catch { return null; } };
+const LICENSE_FILE = /(^|\/)(licen[cs]e|copying|notice|unlicense)([-._][\w.-]*)?$/i;
+
+/** Every file that git knows here, or null outside a repository. */
+export function tracked(dir) { try { return execFileSync('git', ['-C', dir, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }).split('\0').filter(Boolean); } catch { return null; } }
+/** The full text of a shelf, with the holder where the MIT asks for one. */
+export function full(shelf, year = new Date().getFullYear()) { const t = text(SHELVES[shelf].license); return shelf === 'prototype' ? t.replace('YEAR', year).replace('HOLDER', HOLDER) : t; }
+/** Which shelf a LICENSE text belongs to, or null. The holder and the year of an MIT text may differ, and lines may follow it. */
+export function shelfOf(found) {
+  if (!found) return null; const f = flat(found);
+  for (const [shelf, s] of Object.entries(SHELVES)) { const body = flat(text(s.license)); if (shelf === 'prototype' ? f.includes(body.slice(body.indexOf('Permission is hereby'))) : f.startsWith(body)) return shelf; }
+  return null;
+}
+
+export function card({ name, shelf, link = DOOR }) {
+  return { schema: SCHEMA, name, what: '', shelf, license: SHELVES[shelf]?.license || null, elsewhere: [], reserved: ['The name Hapa and its signs', 'Music, pictures and Avatars as characters, unless their own Card says otherwise'], link,
+    holds: [{ name: HOLDER }], made: [], contains: [], learned_from: [], parents: [], gaps: ['Not filled in yet: what it is, who made it, what is in it from others, and who taught it'] };
+}
+export function wrong(c) {
+  const out = [], list = (k) => { if (!Array.isArray(c[k])) out.push(`${k} has to be a list`); return Array.isArray(c[k]) ? c[k] : []; };
+  if (c.schema !== SCHEMA) out.push(`schema has to be "${SCHEMA}"`);
+  if (!c.name) out.push('name is missing'); if (!SHELVES[c.shelf] && !HELD[c.shelf]) out.push(`shelf has to be one of ${[...Object.keys(SHELVES), ...Object.keys(HELD)].join(', ')}`);
+  if (SHELVES[c.shelf] && c.license !== SHELVES[c.shelf].license) out.push(`the shelf ${c.shelf} means ${SHELVES[c.shelf].license}, and the Card says ${c.license}`);
+  if (!/^https:\/\/\S+$/.test(c.link || '')) out.push('link has to be an https address');
+  if (!list('holds').some((x) => x.name)) out.push('holds needs a person or a company');
+  for (const x of list('made')) if (!x.who || !x.did) out.push('each entry of made needs who and did');
+  for (const x of list('contains')) if (!x.name || !x.by || !x.license || !x.url) out.push(`contains: ${x.name || 'an entry'} needs name, by, license and url`);
+  for (const x of list('learned_from')) if (!x.name || !x.what) out.push('each entry of learned_from needs name and what');
+  for (const x of list('elsewhere')) if (!x.paths || !x.license) out.push('each entry of elsewhere needs paths and license');
+  list('reserved'); list('parents'); list('gaps'); return out;
+}
+
+/** The Card in words. NOTICE.md is always written out of it, so the two cannot say different things. */
+export function notice(c) {
+  const l = [`# Notice for ${c.name}`, '', '<!-- Written out of .hapa/credit.json by hapa-license. Change the Card, then run: hapa-license notice -->', '', ...(c.what ? [c.what, ''] : []), `Copyright (c) ${c.holds.map((x) => x.name).join(', ')}. ${c.license ? `License: ${c.license}, in the file \`LICENSE\`${c.shelf === 'orchestration' ? ', with the additional terms in `LICENSE-ADDITIONS.md`' : ''}.` : 'No license is given.'}`, ''];
+  if (c.shelf === 'orchestration') l.push(`The line that stays: **Built on ${c.name}, from Hapa · ${c.link}**`, ''); else if (c.shelf === 'words') l.push(`The line that is owed: **After ${c.name} by Hapa · CC BY 4.0 · ${c.link}**`, ''); else if (c.license) l.push(`From Hapa · ${c.link}`, '');
+  const part = (title, rows) => { if (rows.length) l.push(`## ${title}`, '', ...rows.map((r) => `- ${r}`), ''); };
+  part('Under another license', c.elsewhere.map((x) => `\`${x.paths}\`: ${x.license}${x.why ? `. ${x.why}` : ''}`));
+  part('Not given by this license', c.reserved);
+  part('In it from others', c.contains.map((x) => `[${x.name}](${x.url}) by ${x.by}, ${x.license}${x.where ? `, in \`${x.where}\`` : ''}${x.changed ? `. Changed: ${x.changed}` : ''}`));
+  part('Who made it', c.made.map((x) => `**${x.who}**: ${x.did}${x.shows ? ` (${x.shows})` : ''}`));
+  part('Learned from', c.learned_from.map((x) => `${x.url ? `[${x.name}](${x.url})` : x.name}${x.by ? ` by ${x.by}` : ''}: ${x.what}`));
+  part('Built on these Cards', c.parents); part('Not known', c.gaps);
+  return `${l.join('\n').trimEnd()}\n`;
+}
+
+/** Changes one field and leaves every other letter of package.json as it is. */
+export function withLicense(pkg, license) {
+  JSON.parse(pkg); if (/^\s{0,8}"license"\s*:/m.test(pkg)) return pkg.replace(/^(\s{0,8}"license"\s*:\s*)"[^"]*"/m, `$1"${license}"`);
+  const after = /^(\s*)"(?:version|name)"\s*:\s*"[^"]*",?[ \t]*$/m, all = [...pkg.matchAll(new RegExp(after.source, 'gm'))], m = all.find((x) => x[0].includes('"version"')) || all[0];
+  if (!m) { const j = JSON.parse(pkg); return `${JSON.stringify({ ...j, license }, null, 2)}\n`; }
+  const comma = m[0].trimEnd().endsWith(','), end = m.index + m[0].length; const out = `${pkg.slice(0, end)}${comma ? '' : ','}\n${m[1].replace(/\n/g, '')}"license": "${license}"${comma ? ',' : ''}${pkg.slice(end)}`; JSON.parse(out); return out;
+}
+
+export function put(dir, shelf, { name, link, replace = false } = {}) {
+  const s = SHELVES[shelf]; if (!s) throw new Error(HELD[shelf] ? `${shelf}: nothing is written. ${shelf === 'theirs' ? 'Their license stays as it came.' : 'A yes comes first.'}` : `Which shelf? ${Object.keys(SHELVES).join(', ')}`);
+  const now = read(dir, 'LICENSE') ?? read(dir, 'LICENSE.md') ?? read(dir, 'LICENSE.txt'), has = shelfOf(now), wrote = [];
+  if (now && has !== shelf && !replace) throw new Error(`There is a ${has ? SHELVES[has].license : 'different'} license here already. If it was never public and nobody else holds a part, say --replace.`);
+  const save = (file, body) => { if (read(dir, file) === body) return; mkdirSync(dirname(join(dir, file)), { recursive: true }); writeFileSync(join(dir, file), body); wrote.push(file); };
+  let c = read(dir, '.hapa/credit.json'); c = c ? JSON.parse(c) : card({ name: name || basename(resolve(dir)), shelf, link }); if (name) c.name = name; if (link) c.link = link; c.shelf = shelf; c.license = s.license;
+  if (has !== shelf) save('LICENSE', full(shelf));
+  if (shelf === 'orchestration') save('LICENSE-ADDITIONS.md', readFileSync(join(TEXTS, 'AGPL-ADDITIONS.md'), 'utf8').replaceAll('NAME', c.name).replaceAll('LINK', c.link));
+  save('.hapa/credit.json', `${JSON.stringify(c, null, 2)}\n`); const old = read(dir, 'NOTICE.md'); if (old && !old.includes('hapa-license notice')) c.gaps = [...new Set([...c.gaps, 'NOTICE.md was there before and was left alone: take over what it says'])], save('.hapa/credit.json', `${JSON.stringify(c, null, 2)}\n`); else save('NOTICE.md', notice(c));
+  const pkg = read(dir, 'package.json'); if (pkg) save('package.json', withLicense(pkg, s.license));
+  return { shelf, license: s.license, wrote };
+}
+
+export function check(dir) {
+  const out = [], raw = read(dir, '.hapa/credit.json'); let c = null; if (raw) try { c = JSON.parse(raw); } catch { out.push('.hapa/credit.json is not JSON'); }
+  const file = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'].find((f) => read(dir, f) !== null), has = file ? shelfOf(read(dir, file)) : null;
+  if (!raw) out.push('There is no Credit Card (.hapa/credit.json). `hapa-license put SHELF` writes one');
+  if (c) {
+    out.push(...wrong(c)); if (SHELVES[c.shelf]) { if (!file) out.push('There is no LICENSE'); else if (has !== c.shelf) out.push(`${file} is ${has ? SHELVES[has].license : 'not the official text'}, and the Card says ${c.license}`); if (c.shelf === 'orchestration' && !read(dir, 'LICENSE-ADDITIONS.md')) out.push('LICENSE-ADDITIONS.md is missing'); }
+    const n = read(dir, 'NOTICE.md'); if (!wrong(c).length && (!n || n.includes('hapa-license notice') && n !== notice(c))) out.push('NOTICE.md does not say what the Card says. `hapa-license notice` writes it anew');
+    const p = read(dir, 'package.json'); if (p && c.license) { const l = JSON.parse(p).license; if (l !== c.license) out.push(`package.json says ${l || 'nothing'} and the Card says ${c.license}`); }
+  } else if (!file) out.push('There is no LICENSE');
+  const named = (c?.contains || []).map((x) => x.where).filter(Boolean), own = (c?.elsewhere || []).map((x) => x.paths.replace(/\/?\*+$/, '')), known = (f) => [...named, ...own].some((w) => f === w || f.startsWith(`${w.replace(/\/$/, '')}/`));
+  const files = tracked(dir); if (!files) out.push('This is no git repository, so nobody looked for borrowed parts'); else for (const f of files) if (f.includes('/') && LICENSE_FILE.test(f) && !/^(LICENSES|docs\/licenses)\//.test(f) && !known(f)) out.push(`${f}: somebody's license lies there, and the Card does not name whose (contains, with "where": "${dirname(f)}")`);
+  return { ok: !out.length, shelf: c?.shelf || has, license: c?.license || (has && SHELVES[has].license) || null, missing: out, gaps: c?.gaps || [] };
+}
+
+function main([cmd, ...rest]) {
+  const opt = (k) => { const i = rest.indexOf(`--${k}`); return i < 0 ? undefined : rest.splice(i, 2)[1]; }, flag = (k) => { const i = rest.indexOf(`--${k}`); if (i >= 0) rest.splice(i, 1); return i >= 0; };
+  const dir = resolve(opt('dir') || '.'), json = flag('json'), say = (o, lines) => console.log(json ? JSON.stringify(o, null, 2) : lines.join('\n'));
+  if (cmd === 'put') { const r = put(dir, rest.find((x) => !x.startsWith('--')) && rest[0], { name: opt('name'), link: opt('link'), replace: flag('replace') }); return say(r, [`${r.license}. Written: ${r.wrote.join(', ') || 'nothing, it was all there'}`, 'Now fill in .hapa/credit.json: what it is, who made it, what is in it from others, who taught it. Then: hapa-license notice']); }
+  if (cmd === 'notice') { const c = JSON.parse(readFileSync(join(dir, '.hapa/credit.json'), 'utf8')), bad = wrong(c); if (bad.length) throw new Error(bad.join('\n')); writeFileSync(join(dir, 'NOTICE.md'), notice(c)); return say({ ok: true }, ['NOTICE.md says what the Card says']); }
+  if (cmd === 'check') { const r = check(dir); say(r, [r.ok ? `Whole: ${r.license || r.shelf}` : `Missing ${r.missing.length}:`, ...r.missing.map((x) => `  ${x}`), ...(r.gaps.length ? ['Named as not known:', ...r.gaps.map((x) => `  ${x}`)] : [])]); process.exitCode = r.ok ? 0 : 1; return; }
+  if (cmd && !['help', '--help', '-h'].includes(cmd)) throw new Error(`Not a command: ${cmd}. There are put, notice and check`);
+  say({ ...SHELVES, ...HELD }, ['Ask in this order. The first yes decides, and nobody has to ask Calder:', `  theirs          ${HELD.theirs}  Their license stays`, `  reserved        ${HELD.reserved}  A yes comes first`, ...['orchestration', 'engine', 'connector', 'prototype', 'words'].map((k) => `  ${k.padEnd(15)} ${SHELVES[k].ask}  ${SHELVES[k].license}`), 'In doubt between two: the stricter one. It can be loosened later.', 'Then: hapa-license put SHELF --name "Its name"', 'The rule: docs/LICENSING.md']);
+}
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) try { main(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exitCode = 1; }

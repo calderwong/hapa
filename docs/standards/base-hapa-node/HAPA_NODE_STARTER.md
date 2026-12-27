@@ -24,6 +24,17 @@ This is a template. It creates no identity, registration, scheduler or certifica
 | Code and documentation | Sync to the GitHub home | Calder, 2026-12-25 | Always | Push at every commit; `overwatch sync` shows what is missing |
 | Instance data | By `.hapa/sync.json` | The node's rule | Stays until a rule says otherwise | Write the rule |
 | Repository | Make it public | Calder decides | — | Only this needs a yes; updates never do |
+| License and Credit Card | Written with the first commit | Calder, 2026-12-27 | Missing until `hapa-license check` passes | `node bin/hapa-license.mjs put SHELF` in the front door |
+
+## License and credit — required with the first commit
+
+Every new node has a `LICENSE`, a Credit Card (`.hapa/credit.json`) and a `NOTICE.md` before its second commit, also a private one. Nobody asks Calder which. Seven questions in [Licenses and credit](../../LICENSING.md) sort it, and one command writes it:
+
+```bash
+node "$HAPA_DESKTOP_ROOT/hapa/bin/hapa-license.mjs" put engine --name "This node's name"
+```
+
+The shelves are `orchestration` (AGPL-3.0-or-later), `engine` (MPL-2.0), `connector` (Apache-2.0), `prototype` (MIT) and `words` (CC BY 4.0). Then fill in the Card: who holds it, who made it, what is in it from others, who taught it. Whatever is taken in later is named there in the same commit. `check` has to pass at every handoff and before anything is made public. The pinned draft 0.1.0 of the standard says nothing about licenses; until its next version does, this section holds.
 
 ## Purpose and boundaries
 

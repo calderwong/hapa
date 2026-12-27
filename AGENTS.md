@@ -71,6 +71,7 @@ describing or changing one of those capabilities.
   is not a service, Roomlet does not yet have distinct-network/notarized-release
   proof, Trellis stub parity does not prove model quality, and Wisdom Studio's
   Overwind publication adapter remains planned.
+- A repository has its license, its Credit Card and its NOTICE from the first commit: `node bin/hapa-license.mjs`, [the rule](docs/LICENSING.md).
 - Public visibility is not automatically a repository-wide license grant.
   Preserve the owning README's license, upstream, asset, and data boundaries.
 - A public GitHub link is discovery evidence, not live-runtime, partnership,

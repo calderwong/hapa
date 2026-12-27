@@ -126,6 +126,14 @@ documentation, protocols and AGENTS files too. If GitHub went on without you, jo
 copy made follows the node's own `.hapa/sync.json`; without a rule it stays, and nobody is asked. A key never goes.
 The rule, with Calder's words: [Code, documentation and data](CODE_DOCS_AND_DATA.md). What is not on GitHub: `overwatch sync`.
 
+## Every repository has its license and its Credit Card — 2026-12-27
+
+With the first commit, also of a private repository, and without asking Calder: one command sorts it and writes the files.
+`node $HAPA_DESKTOP_ROOT/hapa/bin/hapa-license.mjs` shows the questions, `put SHELF --name NAME` writes, `check` says what is missing.
+Orchestration gets the AGPL, engines the MPL, prototypes MIT, connectors Apache, words CC BY. What others made keeps its own.
+**Whoever takes something in from outside names it on the Card in the same commit**, and takes nothing that has no license.
+Only for a public repository's license Calder is asked. The rule, with the case for each: [Licenses and credit](LICENSING.md).
+
 ## Nothing is left out of a count — 2026-12-25
 
 Never leave Tasks, boards, quests, repositories, nodes or turns out of a count, and never mark work private or hide it,
