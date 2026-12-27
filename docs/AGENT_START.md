@@ -167,7 +167,7 @@ The rule: Hapa Protocol Standards, same heading.
 
 Whenever you name a card to Calder, make its id the link that opens it:
 `[HU-122](http://127.0.0.1:5188/#/review/hapa-umbra/HU-122)`. The command
-`node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs link HU-122` finds the
+`node $HAPA_DESKTOP_ROOT/hapa-overwatch-dashboard/bin/overwatch.mjs link HU-122` (also `PT-33`, `OW-Q36`, `H-71`) finds the
 board and prints it; never guess a board id. Quests and conversations the same way.
 The rule: Hapa Protocol Standards, **A card named to Calder is a link**.
 

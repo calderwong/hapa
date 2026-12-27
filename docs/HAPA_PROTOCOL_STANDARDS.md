@@ -487,7 +487,9 @@ Calder has more than 270 boards. A bare “HU-122” has to be searched for by h
 5. **Where a link leads nowhere, the plain id stays:** commit messages, code, and pages on GitHub that others read. These
    links open on this Mac while the dashboard runs.
 
-Calder named cards. Quests have an address as well (`overwatch link OW-Q36`), and so do conversations
+Calder named cards. A playtest is named the same way, and with what it is: “the new humans for the towns wait for your
+answer, [PT-33](http://127.0.0.1:5188/#/playtests/PT-33)” (`overwatch link PT-33`). A bare “PT-33” told Calder nothing on December 26, 2026.
+Quests have an address as well (`overwatch link OW-Q36`), and so do conversations
 (`http://127.0.0.1:5188/#/talk/TOPIC`): do the same with them.
 
 Calder, to Emberwatch in Claude Code, December 25, 2026: “Ok when you communicate something "HU-122" make it a hyperlink to
