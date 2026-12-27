@@ -160,7 +160,8 @@ Nothing is called ready to try before it has a card in the queue of playtests: `
 decision, and its first sentence says which: “You decide whether …”. The card opens a page that stays, never your trial server. Whoever opens a window, a tab, a hidden test or a trial server closes it in the same piece of
 work, also when the test failed, and only what is their own. `overwatch opened` shows what still runs and whose it is.
 `overwatch opened close --as you` is the net for what was forgotten, and leaves what is only a few minutes old.
-Before a hidden window, a measurement or a long build: `overwatch playing wait 20`. Calder's game goes first.
+Before a hidden window: `overwatch playing wait`. Calder's hand on a game goes first, for two minutes at most.
+A window that is only open stops nobody.
 The rule: Hapa Protocol Standards, same heading.
 
 ## A card named to Calder is a link — 2026-12-25

@@ -462,9 +462,11 @@ trial server closes it again in the same piece of work.** For every thread and e
 3. **Closing belongs to the test.** Whoever starts something keeps the number of the program or tab, and closes exactly that before
    saying that the work is done, also when the test failed or was broken off. Never somebody else's, and never by a name that
    fits several programs.
-4. **Calder's game goes first.** Before a hidden window, a measurement or a long build: `overwatch playing wait 20`. It comes back at
-   once if he plays nothing, otherwise when he stops, or after 20 minutes. It never fails, so it can stand before any command. If the piece cannot
-   wait, one window at a time. It sees what he plays inside Overwatch or in the window Overwatch opened, and nothing else.
+4. **An open window stops nobody.** Calder, December 26, 2026: "it's not a good blocker to stop progress given how often
+   window open in this system". He plays only while his hand is on a game: the game has the keyboard, and mouse or keys were
+   used within the last minute. Then he goes first: `overwatch playing wait` before a hidden window comes back when he stops,
+   and after two minutes at the latest, and work goes on, with one window. What already runs is not stopped because he begins.
+   That a card, a tab or a game of his stands open is never a reason to wait, to stop a test or to give up a turn.
 5. **The net.** `overwatch opened` shows what runs, since when, whose it is and what it takes of the graphics chip. `overwatch opened
    close --as you` closes what was forgotten in your name: a hidden test after 30 minutes, or after 5 if whoever started it
    is gone, and a trial server after 3 hours. What of yours is younger it only names, with the number of its program: close that yourself.
