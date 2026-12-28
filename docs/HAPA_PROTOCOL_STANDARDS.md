@@ -401,6 +401,16 @@ a node had no article because nobody had asked for one: “I shouldn't have to a
 one--make that protocol, tell overwatch, then audit all other nodes that don't have wiki
 articles and plug those gaps”.
 
+## Begin on the newest, merge often, and ask Calder in one place — 2026-12-28
+
+The two rules stand in full in [Agent start](AGENT_START.md). Why they exist: one question, which saved hero goes on, was
+asked in quests and conversations on December 26 and never on a card. Calder never saw it. For two days one page stayed 85
+commits behind its main line, another 312, and a part inside a map was 168 commits old while others built on it.
+
+So: a feature begins on the newest main line and is joined with it again before it is handed in; whatever lags has a reason
+that somebody can read, and the reason runs out after three days; and only a question card in “Waits for you” may hold work
+up. `overwatch quest ID stuck` refuses to wait for Calder without the number of such a card.
+
 ## One build a day, and one command that says whether it holds — 2026-12-26
 
 For every piece of work on the games of the World Turtle. Agreed by the Consul on December 26, 2026, after a day on which

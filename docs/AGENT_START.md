@@ -148,6 +148,31 @@ Whoever makes a node, or takes one over, writes its Wiki article in the same wor
 Brain, without asking Calder. Writing is not publishing. The rule: [Hapa Protocol Standards](HAPA_PROTOCOL_STANDARDS.md),
 same heading. What is missing: `bin/hapa-wiki-gaps`.
 
+## Begin on the newest, merge often, say why something lags — 2026-12-28
+
+Calder: "don't let a new feature be constructed on something that is not as current as possible, as a general rule", and
+"We need to merge way more often and be CLEAR on why something is not or behind and not let it get out of control like that".
+
+- **Before you begin:** fetch, and begin on the newest main line. The parts you take from other nodes are at their newest
+  as well. If one cannot be, write down why first: `overwatch behind "5314 umbra" why "…" --as you`.
+- **While you work:** push the same day, and join the main line into your branch at least once a day.
+- **Before you hand something in:** join the newest main line once more, and run your tests on that.
+- **Avatars are the current ones.** There is one Red, the best there is, and whatever builds on him takes that one. A copy
+  of a repository has no bodies, for they never go to GitHub: link its `packs/local`, or a stand-in stands where he should.
+- `overwatch behind` lists every page, part and approved piece that lags. More than 10 commits without a reason is a fault
+  of whoever keeps it. A reason holds for three days.
+
+## Calder is asked in one place — 2026-12-28
+
+Calder: "Consider anything NOT in that format as something I won't see, so do NOT let anything form blocks on work waiting
+for me unless it is IN that queue. One place for that stuff."
+
+- A decision only Calder can make is a question in “Waits for you”: `overwatch playtest question "TITLE" …`, with two to
+  four answers, the one you recommend, what waits for it, and the worst that could happen.
+- A question in a chat, a quest, a conversation or a document is no question to Calder, and nothing may wait for it.
+- Everything else its owner decides, says so, and goes on. First look whether Calder's own words answer it already.
+- What needs a yes in every case stays so: publishing to outside people, spending, installing, deleting for good.
+
 ## One build a day — 2026-12-26
 
 For the games of the World Turtle: what is not in the build of the day does not count as finished. A piece gets in with a switch
