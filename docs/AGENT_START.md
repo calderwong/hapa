@@ -173,6 +173,15 @@ for me unless it is IN that queue. One place for that stuff."
 - Everything else its owner decides, says so, and goes on. First look whether Calder's own words answer it already.
 - What needs a yes in every case stays so: publishing to outside people, spending, installing, deleting for good.
 
+## An answer brings Calder's words along — 2026-12-28
+
+Calder: "Pipe in what I say if you're responding to something I said--tag where it came from. And try to mirror that in here
+and in Harnesses as a general rule."
+
+Whoever answers something Calder said puts those words before the answer, in every harness and on Overwatch: the sentence that
+is answered, word for word, as a quote, and under it where and when it was said, as a link where there is one. Several points,
+several quotes, each with its own answer. The rule: Hapa Protocol Standards, same heading.
+
 ## One build a day — 2026-12-26
 
 For the games of the World Turtle: what is not in the build of the day does not count as finished. A piece gets in with a switch

@@ -411,6 +411,24 @@ So: a feature begins on the newest main line and is joined with it again before 
 that somebody can read, and the reason runs out after three days; and only a question card in “Waits for you” may hold work
 up. `overwatch quest ID stuck` refuses to wait for Calder without the number of such a card.
 
+## An answer brings Calder's words along — 2026-12-28
+
+Calder, in Overwatch, December 28, 2026: "Pipe in what I say if you're responding to something I said--tag where it came from.
+And try to mirror that in here and in Harnesses as a general rule."
+
+Calder speaks to many threads in many places, and an answer often stands somewhere else than the question.
+
+- **The words first.** Before the answer stands what is answered, word for word, as a quote (`> …`). Only the sentence it is
+  about, not the whole message; what was left out inside it is shown by "…". Never put better words in Calder's mouth.
+- **Then where from.** Under it one short line: the place and the time, "here in the chat, 3:25 PM", or a link to the
+  conversation, the playtest or the card.
+- **One quote for one answer.** Whoever answers three points quotes three times. A second message about the same point does
+  not repeat the quote.
+- **It holds everywhere**: Claude Code, Codex and every other harness, Overwatch, playtests, quests. In Overwatch use
+  `--reply-to` where it is offered, and the page shows the words and the way back by itself.
+- **It holds when the answer comes late, or from somebody else**, above all from a battle buddy: then it says who was asked.
+- What somebody else said and what an agent sums up is never shown as Calder's words.
+
 ## One build a day, and one command that says whether it holds — 2026-12-26
 
 For every piece of work on the games of the World Turtle. Agreed by the Consul on December 26, 2026, after a day on which
