@@ -136,7 +136,8 @@ the work of that day.
 
 1. **First of all, each thing gets three lines:** a number of its own that never changes, the Universe it was born in, and the Universes it has
    been through. The hero gets the Universe he is in. What exists already says "from before the first Universe" and gets no invented origin.
-   Friends won, creatures or people, get the same.
+   Friends won, creatures or people, get the same. The number comes from the hero's own count and the run, never from the seed alone, for the
+   same seed can be played twice.
 2. **The nightly names its Universe itself,** by its build and its seed. Every new line about what somebody builds or owns carries that name.
 3. **A house goes along as a deed:** its plan, its rooms, who lives there, its stock, and what was changed, counted from its own corner. A cellar
    dug under it goes along. A hole in a field stays, and so do foes and a run half played.
@@ -144,7 +145,7 @@ the work of that day.
    stays in the bag. A house is never lost, never squeezed in and never put over somebody else's.
 5. **An old Universe** may be visited as long as its build is kept. Nothing found there is carried out a second time.
 6. **Things with a number lie in the hero's bag.** Amounts such as timber, clay and iron stand in the log of the Realm. Neither keeps a copy of
-   the other.
+   the other. Gold and other amounts get no number: one log counts them, so two purses that began as one are never added up.
 
 **How it fits December 25, "hexagons keep their place":** it is read as holding within one Universe. That is a reading by the Consul and not
 Calder's word.
@@ -159,8 +160,11 @@ Settled on the same day. There is one question, "what is here, at this depth, an
 - **Emberdeep acts on the answer:** the cubes near somebody, and every law of the ground. No other level keeps a ground of its own.
 - **Only what was done is kept,** as strokes and shapes. Red with a shovel, a crew of The State and a cut through a crust all write the same kind
   of line. If The State digs a shaft and Red walks down it, it is the same hole.
+  What came down because of a stroke is written down as well, or tomorrow's laws let something else fall. Ground saved before stays readable.
 - **The first proof is one shaft,** as quick to start and as light at 5,000 m as at 50 m, with every law still working at the bottom. Only then the
   hexagons and the Planet take it, and after that digging grows with the depth. Nobody has measured this yet.
+- **Two stand-ins of Emberdeep go,** each once the shared one is at least as good: its small flood, for the shared water, and the Far Land's own
+  way of laying land, for the planet's.
 
 ## The two tests
 
@@ -186,6 +190,7 @@ played by itself. **The first thing Calder plays:** a ring found in a run, worn 
 1. **The stamp, and one version.** Each thing gets its number and its birthplace, and all levels carry the same Emberdeep by themselves.
 2. **Then three side by side:**
    - **One hero and one bag** for Emberdeep and The Lands. Both old bags are joined on copies first, and nothing is thrown away.
+     Only a shop with a purse of its own waits for this. Everything else goes on.
    - **The State as one module,** before anything new is built on either of the two.
    - **One deep shaft,** the first proof of the one ground.
 3. **The runs of Emberdeep behind the doors of The Lands,** after the bag. **Units that fly, swim and dig,** after The State.
