@@ -786,7 +786,8 @@ sync again."* And: *"I just realized why that globe generation prototype rebuilt
 keeps getting lost in prototypes."*
 
 **What it means.** A capability is something a player can do or see: digging, Earth Magic, boats, the long rifle, songs, the current
-Red. It has one home, and it works in every build of the same universe: Emberdeep, Wayfare, the Wilds, the People, the Kiln, the Globe.
+Red. It has one home, and it works on every level of the one game where it can be used: Emberdeep, the Land, the Realm, the Planet, and with
+the People and in the Kiln.
 
 **The list.** Hapa Overwatch keeps one list of capabilities against builds. Each place in it says one of four things:
 
@@ -807,4 +808,48 @@ at its column before a build goes up and takes at least one gap off it.
 second one was made all the same, both stand in the list as one line that is on its way, with the quest that joins them.
 
 **Going back.** Nothing here is a gate. A build goes up with its gaps, and the list says which they are.
+
+## The ladder of the one game
+
+*Since December 29, 2026.*
+
+Calder: *"Emberdeep = dungeons, dungeon runs.  "The Land" should be overland outside of the dungeon where people are, and can go (includes underground.  "The Realm" should be 4x Hexagons.  "The Planet" should be a full planet with those Hexagons.  "The System" should be a solar system with multiple planets.  "The Galaxy" should be a galaxy of solar systems.  "The Universe" should be all the Galaxies. And then "The Multiverse" will deal with instances of Universes.  Keeping that hiearchy at each level will allow us to work on one of those cleanly, and then use proc-gen to populate the next level with diversity from the engine that handles that zoom.  But zooming in and out from Universe to Galaxy to Solar System to Planet to Hexagon to Triangle to Walkable Land and Dig-able for mining and things, with instanced Dungeons with shared Loot, abilities, resources, and items shared all the way up and down is the connective tissue I want understood and documented in the macro picture and protocols."* And: *"Maintaining a module for walking around as red on overland, a module for maintaining the hex map, and one for
+dungeons... makes design sense. But not if they are treated as different games. And not if The Realm and The Lands are the same game, but
+have different feature sets."*
+
+Multiverse, Universe, Galaxy, System, Planet, Realm, triangle, Land, and below it the instanced dungeons of Emberdeep. The start document
+says what each one is.
+
+**What each level hands down.** An engine is finished for its level when the one below can fill itself from what it hands over.
+
+| Level | It decides, and hands down | Today |
+| --- | --- | --- |
+| **The Multiverse** | Which Universes there are, and by which seed and rules each one is made | Not built |
+| **The Universe** | Its Galaxies: how many, how old, what they are rich in | Not built |
+| **The Galaxy** | Its Systems: the kind of star, where they lie, who travels between them | Not built |
+| **The System** | Its Planets: size, distance from the star, warmth, water, which metals | Not built |
+| **The Planet** | Its hexagons: height, weather, rivers, ores, farmland, where cities can be | It works by itself, and is not joined to the level above or below |
+| **The Realm** | Each hexagon: its town, its people, its work, its look | One can play it |
+| **A triangle** | Its piece of the Land, meter by meter | It works by itself, and is not joined to the level above or below |
+| **The Land** | What lies in it: creatures, houses, ore, and the doors to dungeons | One can play it |
+| **Emberdeep** | Loot, practice and what one brings back | It works by itself, and is not joined to the level above or below |
+
+**The contract between two levels.** The upper one gives an address, a seed and what is true there (for example: warm, by a river, rich
+in tin, a town of 4,000). The lower one makes the rest by rule, with as much variety as it can. The same address and seed give the same
+place every time. The lower one never says otherwise than the upper one: a hexagon that is sea on the Planet is sea in the Land. If a
+level needs to know more, it asks for a new field and does not guess.
+
+**What runs through all of them.** There is one hero, one bag, one set of abilities, one store of resources, and one list of what somebody
+changed. Each has one home that every level reads and writes, always by adding and never by writing over. A level never keeps a store of
+its own for these. Loot from a dungeon is in the bag on the Land. Ore dug in the Land is trade in the Realm. A mine shows on the Planet.
+
+**A dungeon is an instance.** It begins at a door in the Land and ends there. Two people behind the same door can have two runs. What
+they bring back is real on every level.
+
+**Working on one level.** Whoever works on one level leaves the others alone and keeps the contract. Whoever changes the contract tells
+the keepers of the level above and the level below on the same day, and tries the zoom through all three.
+
+**What is missing today, so that nobody thinks it is there.** The Multiverse, the Universe, the Galaxy and the System are words so far.
+The Planet and the Realm do not share their hexagons yet. A hero's bag is kept for each address by itself, so what one finds in Emberdeep
+is not in the bag on the Land. The Land's doors lead to dungeons of their own, not to the runs of Emberdeep. Each of these has a quest.
 

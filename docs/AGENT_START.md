@@ -32,11 +32,11 @@ Calder: *"These not separate games, but one thing. So I don't want something com
 again, especially with no triggered intentions and follow up quests to get it there. And not telling me there was no intention of
 getting it there. If we build something like Earth Magic and digging and put it anywhere, it should be EVERYWHERE."*
 
-Emberdeep, Wayfare, the Wilds, the People, the Kiln and the Globe are one universe. Wayfare can do whatever Emberdeep can, and
-Emberdeep's dungeon runs are entered from Wayfare. The Globe is added to the hexagons and works beside them.
+Emberdeep, the Land, the Realm, the People, the Kiln and the Planet are one game. The Land can do whatever Emberdeep can, and Emberdeep's
+dungeon runs are entered from the Land. The Planet carries the hexagons of the Realm. The levels stand below, in the ladder.
 
 - **Finished means it works in all of them.** That the code has arrived there is not enough: somebody presses the key in each build and
-  sees it happen. The code of Earth Magic lay in the hexagon world's folder for days and did nothing there, because the ground was flat.
+  sees it happen. The code of Earth Magic lay in the folder of the Land for days and did nothing there, because the ground was flat.
 - **A gap has a quest and an owner the same hour.** Where something cannot work yet, whoever built it opens the quest that brings it
   there, says what it waits for, and puts it on the list of what works where. A gap without a quest is a fault.
 - **Calder hears of a gap from us.** Whoever tells him that something is done says in the same line where it does not work yet. That
@@ -49,28 +49,38 @@ Emberdeep's dungeon runs are entered from Wayfare. The Globe is added to the hex
 
 The rule in full: Hapa Protocol Standards, same heading.
 
-## What the places are called — 2026-12-29
+## The ladder: one game, from the Multiverse down to a dungeon — 2026-12-29
 
-Calder: *"'It made it to the lands' translate to 'it made to the hexagon world with the RTS' to me--and some avatars treat that
-differently to the point I don't even know what 'the lands' is anymore. That needs to get clear in documentation"*
+Calder: *"Emberdeep = dungeons, dungeon runs.  "The Land" should be overland outside of the dungeon where people are, and can go (includes underground.  "The Realm" should be 4x Hexagons.  "The Planet" should be a full planet with those Hexagons.  "The System" should be a solar system with multiple planets.  "The Galaxy" should be a galaxy of solar systems.  "The Universe" should be all the Galaxies. And then "The Multiverse" will deal with instances of Universes.  Keeping that hiearchy at each level will allow us to work on one of those cleanly, and then use proc-gen to populate the next level with diversity from the engine that handles that zoom.  But zooming in and out from Universe to Galaxy to Solar System to Planet to Hexagon to Triangle to Walkable Land and Dig-able for mining and things, with instanced Dungeons with shared Loot, abilities, resources, and items shared all the way up and down is the connective tissue I want understood and documented in the macro picture and protocols."*
 
-| Say | It means | It does not mean |
-| --- | --- | --- |
-| **The Realm** (also: the hexagon world, the lands) | The whole hexagon world as one plays it: the map, the RTS view, and on foot as Red | One of the two programs behind it, or a folder |
-| **A land** | One stretch of the Realm: all hexagons of one project | A build |
-| **A hexagon** | One piece of a land, the same place on the map, from above and on foot | |
-| **Emberdeep** | Red's dungeon runs, and the home of his kit | The place where something is finished |
-| **Open Ground, the Far Land** | Two places in Emberdeep whose ground can be dug | "The lands": they have no hexagons |
-| **The Globe** | Whole planets out of a seed, in the same universe, added to the hexagons | A replacement for the Realm |
+| | Level | It is | Today |
+| --- | --- | --- | --- |
+| 1 | **The Multiverse** | All instances of Universes. Another seed, another edition or another person's world is another Universe in it. | Nobody has built it, as far as we know. |
+| 2 | **The Universe** | All the Galaxies. | Nobody has built it, as far as we know. |
+| 3 | **The Galaxy** | A galaxy of solar systems. | Nobody has built it, as far as we know. |
+| 4 | **The System** | A solar system with several planets. | Nobody has built it, as far as we know. Nine planets out of nine seeds stand beside each other, and no star holds them together. |
+| 5 | **The Planet** | A full planet, covered with the hexagons of the Realm. | Works as a page of its own, from orbit down to digging. Its hexagons are not yet the hexagons of the Realm. |
+| 6 | **The Realm** | The 4x map of hexagons: whose they are, squads and battles from above, trade and towns. | Works, and one goes down from it to Red. |
+| 7 | **A triangle** | One of the pieces a hexagon is made of. It decides how the ground of the Land lies: slopes, water, what grows there and what lies below. | Works on the Planet and in the Far Land. The hexagons of the Realm are not made of them yet. |
+| 8 | **The Land** | The ground outside of the dungeons where people are and can go, with everything below it: walking, fighting, building, digging, mining. | Works on every hexagon of the Realm. |
+| 9 | **Emberdeep** | The dungeons, and the runs through them. Each run is an instance of its own that begins at a door in the Land and ends there. | Works by itself. The way in from the Land leads to other dungeons than the runs of Emberdeep. |
 
-Wayfare and Wilds are the two programs that make the Realm: the map with the RTS view, and the ground on foot. Use these two names only
-for the programs.
+- **One can zoom from each level to the next**, down and up again, and it stays the same place.
+- **Each level has one engine**, and one can work on it cleanly by itself. It hands the level below a seed and what is true there. The
+  engine below makes the variety out of that, and never says otherwise than the one above.
+- **Loot, abilities, resources, items and the hero are shared all the way up and down.** One hero, one bag, on every level.
+- **A dungeon is an instance.** What is found, learned or lost in it holds everywhere.
+- **What somebody changed stays**, and every level shows it.
+
+**Words.** The Land is the ground one walks on, and nothing else: "it is in the Land" means that Red can do it there on foot. The Realm
+is the hexagon map. The hexagons of one project are *a country* and no longer "a land". Wayfare, Wilds, Umbra, World and Worldweaver are
+folders with code: in a sentence about the game, name the level.
 
 **How far something is** has three steps. *The code is in the folder:* nobody can play it, so never call this "it is in" or "merged".
 *In Dev-Test:* it can be tried at the address given. *In the nightly:* Calder plays it, and somebody pressed the key there and saw it.
+Whoever says that something has arrived names the level, the step and the address.
 
-Whoever says that something has arrived names the place, the step and the address. The whole list: `overwatch terms places` in the
-Dashboard, and its page Words.
+In full: "The ladder of the one game" in the Hapa Protocol Standards, and `overwatch terms places` in the Dashboard.
 
 ## Storage placement and bounded working sets — 2026-10-29
 
