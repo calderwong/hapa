@@ -786,7 +786,7 @@ sync again."* And: *"I just realized why that globe generation prototype rebuilt
 keeps getting lost in prototypes."*
 
 **What it means.** A capability is something a player can do or see: digging, Earth Magic, boats, the long rifle, songs, the current
-Red. It has one home, and it works on every level of the one game where it can be used: Emberdeep, the Land, the Realm, the Planet, and with
+Red. It has one home, and it works on every level of the one game where it can be used: Emberdeep, The Lands, the Realm, the Planet, and with
 the People and in the Kiln.
 
 **The list.** Hapa Overwatch keeps one list of capabilities against builds. Each place in it says one of four things:
@@ -817,7 +817,7 @@ Calder: *"Emberdeep = dungeons, dungeon runs.  "The Land" should be overland out
 dungeons... makes design sense. But not if they are treated as different games. And not if The Realm and The Lands are the same game, but
 have different feature sets."*
 
-Multiverse, Universe, Galaxy, System, Planet, Realm, triangle, Land, and below it the instanced dungeons of Emberdeep. [One game](ONE_GAME.md)
+Multiverse, Universe, Galaxy, System, Planet, Realm, State, Lands, and below them the instanced dungeons of Emberdeep. [One game](ONE_GAME.md)
 says what each one is, with pictures.
 
 **The two tests.** *"So digging out a gem from The Land or picking one up in a dungeon should be still available to trade that Gem at a
@@ -835,22 +835,30 @@ game. A level says what is there (ground, water, air), and an ability asks for w
 | **The Universe** | Its Galaxies: how many, how old, what they are rich in | Not built |
 | **The Galaxy** | Its Systems: the kind of star, where they lie, who travels between them | Not built |
 | **The System** | Its Planets: size, distance from the star, warmth, water, which metals | Not built |
-| **The Planet** | Its hexagons: height, weather, rivers, ores, farmland, where cities can be | It works by itself, and is not joined to the level above or below |
-| **The Realm** | Each hexagon: its town, its people, its work, its look | One can play it |
-| **A triangle** | Its piece of the Land, meter by meter | It works by itself, and is not joined to the level above or below |
-| **The Land** | What lies in it: creatures, houses, ore, and the doors to dungeons | One can play it |
+| **The Planet** | Its nations and hexagons: height, weather, rivers, ores, farmland, where cities can be | It works by itself, and is not joined to the level above or below |
+| **The Realm** | Each hexagon: its town, its people, its work, its look, and which forces meet there | One can play it |
+| **The State** | What a battle leaves behind: who holds the ground, what was dug, built and broken | It works by itself, and is not joined to the level above or below |
+| **The Lands** | What lies in it: creatures, houses, ore, and the doors to dungeons | One can play it |
 | **Emberdeep** | Loot, practice and what one brings back | It works by itself, and is not joined to the level above or below |
 
 **The contract between two levels.** The upper one gives an address, a seed and what is true there (for example: warm, by a river, rich
 in tin, a town of 4,000). The lower one makes the rest by rule, with as much variety as it can. The same address and seed give the same
-place every time. The lower one never says otherwise than the upper one: a hexagon that is sea on the Planet is sea in the Land. If a
+place every time. The lower one never says otherwise than the upper one: a hexagon that is sea on the Planet is sea in The Lands. If a
 level needs to know more, it asks for a new field and does not guess.
 
 **What runs through all of them.** There is one hero, one bag, one set of abilities, one store of resources, and one list of what somebody
 changed. Each has one home that every level reads and writes, always by adding and never by writing over. A level never keeps a store of
-its own for these. Loot from a dungeon is in the bag on the Land. Ore dug in the Land is trade in the Realm. A mine shows on the Planet.
+its own for these. Loot from a dungeon is in the bag on The Lands. Ore dug in The Lands is trade in the Realm. A mine shows on the Planet.
 
-**A dungeon is an instance.** It begins at a door in the Land and ends there. Two people behind the same door can have two runs. What
+**There are two modules for command, and no level makes its own.** The State is the one module for leading units in real time: one set of orders, one
+hand, one command table. Calder: *"we only want to build RTS functionality ONCE...and use it everywhere."* The Realm is the one module for
+territory, economic systems and forces, and the Galaxy and the Universe extend it. Whoever needs something that is missing widens the
+module at its home.
+
+**Rules vary by what a place says, never by a second engine.** Physics, magic and biology vary throughout the Universe. A place hands down its
+own values, and the same rules engine reads them.
+
+**A dungeon is an instance.** It begins at a door in The Lands and ends there. Two people behind the same door can have two runs. What
 they bring back is real on every level.
 
 **Working on one level.** Whoever works on one level leaves the others alone and keeps the contract. Whoever changes the contract tells
@@ -858,5 +866,5 @@ the keepers of the level above and the level below on the same day, and tries th
 
 **What is missing today, so that nobody thinks it is there.** The Multiverse, the Universe, the Galaxy and the System are words so far.
 The Planet and the Realm do not share their hexagons yet. A hero's bag is kept for each address by itself, so what one finds in Emberdeep
-is not in the bag on the Land. The Land's doors lead to dungeons of their own, not to the runs of Emberdeep. Each of these has a quest.
+is not in the bag on The Lands. The Lands's doors lead to dungeons of their own, not to the runs of Emberdeep. Each of these has a quest.
 

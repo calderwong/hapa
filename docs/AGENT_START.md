@@ -32,11 +32,11 @@ Calder: *"These not separate games, but one thing. So I don't want something com
 again, especially with no triggered intentions and follow up quests to get it there. And not telling me there was no intention of
 getting it there. If we build something like Earth Magic and digging and put it anywhere, it should be EVERYWHERE."*
 
-Emberdeep, the Land, the Realm, the People, the Kiln and the Planet are one game. The Land can do whatever Emberdeep can, and Emberdeep's
-dungeon runs are entered from the Land. The Planet carries the hexagons of the Realm. The levels stand below, in the ladder.
+Emberdeep, The Lands, the Realm, the People, the Kiln and the Planet are one game. The Lands can do whatever Emberdeep can, and Emberdeep's
+dungeon runs are entered from The Lands. The Planet carries the hexagons of the Realm. The levels stand below, in the ladder.
 
 - **Finished means it works in all of them.** That the code has arrived there is not enough: somebody presses the key in each build and
-  sees it happen. The code of Earth Magic lay in the folder of the Land for days and did nothing there, because the ground was flat.
+  sees it happen. The code of Earth Magic lay in the folder of The Lands for days and did nothing there, because the ground was flat.
 - **A gap has a quest and an owner the same hour.** Where something cannot work yet, whoever built it opens the quest that brings it
   there, says what it waits for, and puts it on the list of what works where. A gap without a quest is a fault.
 - **Calder hears of a gap from us.** Whoever tells him that something is done says in the same line where it does not work yet. That
@@ -53,26 +53,34 @@ The rule in full: Hapa Protocol Standards, same heading.
 
 Calder: *"Emberdeep = dungeons, dungeon runs.  "The Land" should be overland outside of the dungeon where people are, and can go (includes underground.  "The Realm" should be 4x Hexagons.  "The Planet" should be a full planet with those Hexagons.  "The System" should be a solar system with multiple planets.  "The Galaxy" should be a galaxy of solar systems.  "The Universe" should be all the Galaxies. And then "The Multiverse" will deal with instances of Universes.  Keeping that hiearchy at each level will allow us to work on one of those cleanly, and then use proc-gen to populate the next level with diversity from the engine that handles that zoom.  But zooming in and out from Universe to Galaxy to Solar System to Planet to Hexagon to Triangle to Walkable Land and Dig-able for mining and things, with instanced Dungeons with shared Loot, abilities, resources, and items shared all the way up and down is the connective tissue I want understood and documented in the macro picture and protocols."*
 
+Later the same day he added The State and wrote: *"Each zoom level teaches how to work with the higher scale."* His notes stand word for word in
+[Calder's notes](ONE_GAME_CALDERS_NOTES.md).
+
 | | Level | It is | Today |
 | --- | --- | --- | --- |
 | 1 | **The Multiverse** | All instances of Universes. Another seed, another edition or another person's world is another Universe in it. | Nobody has built it, as far as we know. |
-| 2 | **The Universe** | All the Galaxies. | Nobody has built it, as far as we know. |
-| 3 | **The Galaxy** | A galaxy of solar systems. | Nobody has built it, as far as we know. |
-| 4 | **The System** | A solar system with several planets. | Nobody has built it, as far as we know. Nine planets out of nine seeds stand beside each other, and no star holds them together. |
-| 5 | **The Planet** | A full planet, covered with the hexagons of the Realm. | Works as a page of its own, from orbit down to digging. Its hexagons are not yet the hexagons of the Realm. |
-| 6 | **The Realm** | The 4x map of hexagons: whose they are, squads and battles from above, trade and towns. | Works, and one goes down from it to Red. |
-| 7 | **A triangle** | One of the pieces a hexagon is made of. It decides how the ground of the Land lies: slopes, water, what grows there and what lies below. | Works on the Planet and in the Far Land. The hexagons of the Realm are not made of them yet. |
-| 8 | **The Land** | The ground outside of the dungeons where people are and can go, with everything below it: walking, fighting, building, digging, mining. | Works on every hexagon of the Realm. |
-| 9 | **Emberdeep** | The dungeons, and the runs through them. Each run is an instance of its own that begins at a door in the Land and ends there. | Works by itself. The way in from the Land leads to other dungeons than the runs of Emberdeep. |
+| 2 | **The Universe** | All the Galaxies: 4x command over territory, economic systems and forces as large as a galaxy. | Nobody has built it, as far as we know. |
+| 3 | **The Galaxy** | A galaxy of solar systems: 4x command over territory, economic systems and armadas of ships. | Nobody has built it, as far as we know. |
+| 4 | **The System** | A solar system with several planets. One travels through space and time there, and commands starships. | Nobody has built it, as far as we know. Nine planets out of nine seeds stand beside each other, and no star holds them together. |
+| 5 | **The Planet** | A whole globe, covered with the hexagons of the Realm. It seeds planets, and the nations, states, lands and dungeons on them. | Works as a page of its own, from orbit down to digging. Its hexagons are not yet the hexagons of the Realm. |
+| 6 | **The Realm** | The 4x map of hexagons: command over territory, over economic systems, and over militaries made of units. | Works, and one goes down from it to a battle and to Red. Its economy is a beginning. |
+| 7 | **The State** | Real-time strategy: command over units that walk, fly, swim and dig The Lands. | One can lead squads over every hexagon. It is built twice today, once in Emberdeep and once for The Lands and the Realm, and becomes one with OW-Q993. Flying, swimming and digging on order are missing or unchecked. |
+| 8 | **The Lands** | The ground outside of the dungeons where people are and can go, with everything below it. One can walk it, dig it and swim in it, fight, build and mine there. | Works on every hexagon of the Realm. Red digs there since today. Whether he can swim there nobody has tried. |
+| 9 | **Emberdeep** | The dungeons and the runs through them, and the modules that every other level uses. Each run is an instance of its own that begins at a door in The Lands and ends there. | Works by itself. The way in from The Lands leads to other dungeons than the runs of Emberdeep. |
 
 - **One can zoom from each level to the next**, down and up again, and it stays the same place.
 - **Each level has one engine**, and one can work on it cleanly by itself. It hands the level below a seed and what is true there. The
   engine below makes the variety out of that, and never says otherwise than the one above.
 - **Loot, abilities, resources, items and the hero are shared all the way up and down.** One hero, one bag, on every level.
+- **Leading units is built once, and that is The State.** Calder: *"The State is just terminology to say we only want to build RTS functionality
+  ONCE...and use it everywhere."* Never write a second set of orders, a second hand or a second command table.
+- **The Galaxy and the Universe extend the Realm.** Territory, economy and forces are one module, with its home in the Realm.
+- **Whoever has an ability and a piece of equipment has both at every scale.** Physics, magic and biology vary from place to place, and the
+  engine for their rules is the same one.
 - **A dungeon is an instance.** What is found, learned or lost in it holds everywhere.
 - **What somebody changed stays**, and every level shows it.
 
-**Words.** The Land is the ground one walks on, and nothing else: "it is in the Land" means that Red can do it there on foot. The Realm
+**Words.** The Lands are the ground one walks on, and nothing else: "it is in The Lands" means that Red can do it there on foot. The Realm
 is the hexagon map. The hexagons of one project are *a country* and no longer "a land". Wayfare, Wilds, Umbra and the like are
 folders with code: in a sentence about the game, name the level.
 
@@ -80,7 +88,7 @@ folders with code: in a sentence about the game, name the level.
 *In Dev-Test:* it can be tried at the address given. *In the nightly:* Calder plays it, and somebody pressed the key there and saw it.
 Whoever says that something has arrived names the level, the step and the address.
 
-**Two tests** say whether it is one game: a gem dug out of the Land or found in a dungeon can be traded on a planet across the galaxy, and an
+**Two tests** say whether it is one game: a Ruby Ring found in a dungeon is still with Red on a ship to a different galaxy, and an
 ability learned in a dungeon works on a ship between two galaxies.
 
 **Read [One game](ONE_GAME.md) before you build anything that a player sees.** It has the pictures, the passport of things and abilities, and
