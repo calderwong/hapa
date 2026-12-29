@@ -36,7 +36,7 @@ Emberdeep, Wayfare, the Wilds, the People, the Kiln and the Globe are one univer
 Emberdeep's dungeon runs are entered from Wayfare. The Globe is added to the hexagons and works beside them.
 
 - **Finished means it works in all of them.** That the code has arrived there is not enough: somebody presses the key in each build and
-  sees it happen. Earth Magic lay in the lands for days and did nothing, because their ground was flat.
+  sees it happen. The code of Earth Magic lay in the hexagon world's folder for days and did nothing there, because the ground was flat.
 - **A gap has a quest and an owner the same hour.** Where something cannot work yet, whoever built it opens the quest that brings it
   there, says what it waits for, and puts it on the list of what works where. A gap without a quest is a fault.
 - **Calder hears of a gap from us.** Whoever tells him that something is done says in the same line where it does not work yet. That
@@ -48,6 +48,29 @@ Emberdeep's dungeon runs are entered from Wayfare. The Globe is added to the hex
   and the builds take it from there by its version.
 
 The rule in full: Hapa Protocol Standards, same heading.
+
+## What the places are called — 2026-12-29
+
+Calder: *"'It made it to the lands' translate to 'it made to the hexagon world with the RTS' to me--and some avatars treat that
+differently to the point I don't even know what 'the lands' is anymore. That needs to get clear in documentation"*
+
+| Say | It means | It does not mean |
+| --- | --- | --- |
+| **The Realm** (also: the hexagon world, the lands) | The whole hexagon world as one plays it: the map, the RTS view, and on foot as Red | One of the two programs behind it, or a folder |
+| **A land** | One stretch of the Realm: all hexagons of one project | A build |
+| **A hexagon** | One piece of a land, the same place on the map, from above and on foot | |
+| **Emberdeep** | Red's dungeon runs, and the home of his kit | The place where something is finished |
+| **Open Ground, the Far Land** | Two places in Emberdeep whose ground can be dug | "The lands": they have no hexagons |
+| **The Globe** | Whole planets out of a seed, in the same universe, added to the hexagons | A replacement for the Realm |
+
+Wayfare and Wilds are the two programs that make the Realm: the map with the RTS view, and the ground on foot. Use these two names only
+for the programs.
+
+**How far something is** has three steps. *The code is in the folder:* nobody can play it, so never call this "it is in" or "merged".
+*In Dev-Test:* it can be tried at the address given. *In the nightly:* Calder plays it, and somebody pressed the key there and saw it.
+
+Whoever says that something has arrived names the place, the step and the address. The whole list: `overwatch terms places` in the
+Dashboard, and its page Words.
 
 ## Storage placement and bounded working sets — 2026-10-29
 
