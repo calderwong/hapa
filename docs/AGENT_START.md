@@ -58,7 +58,7 @@ Later the same day he added The State and wrote: *"Each zoom level teaches how t
 
 | | Level | It is | Today |
 | --- | --- | --- | --- |
-| 1 | **The Multiverse** | All instances of Universes. Another seed, another edition or another person's world is another Universe in it. | Nobody has built it, as far as we know. |
+| 1 | **The Multiverse** | All instances of Universes. Each nightly build is a new one, with its own seed. So is another edition, or another person's world. | Nobody has built it, as far as we know. |
 | 2 | **The Universe** | All the Galaxies: 4x command over territory, economic systems and forces as large as a galaxy. | Nobody has built it, as far as we know. |
 | 3 | **The Galaxy** | A galaxy of solar systems: 4x command over territory, economic systems and armadas of ships. | Nobody has built it, as far as we know. |
 | 4 | **The System** | A solar system with several planets. One travels through space and time there, and commands starships. | Nobody has built it, as far as we know. Nine planets out of nine seeds stand beside each other, and no star holds them together. |

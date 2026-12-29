@@ -20,7 +20,7 @@ one is, what one owns and what one can do is the same in every part.
 
 | | Level | It is | It hands to the level below | It teaches for the level above (*proposal*) | Today |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **The Multiverse** | All instances of Universes. Another seed, another edition or another person's world is another Universe in it. | Which Universes there are, and by which seed and rules each one is made |  | Not built |
+| 1 | **The Multiverse** | All instances of Universes. Each nightly build is a new one, with its own seed. So is another edition, or another person's world. | Which Universes there are, and by which seed and rules each one is made |  | Not built |
 | 2 | **The Universe** | All the Galaxies: 4x command over territory, economic systems and forces as large as a galaxy. | Its Galaxies: how many, how old, what they are rich in | Leading forces as large as a galaxy, with the mechanics of the Realm | Not built |
 | 3 | **The Galaxy** | A galaxy of solar systems: 4x command over territory, economic systems and armadas of ships. | Its Systems: the kind of star, where they lie, who travels between them | Leading armadas, with the mechanics of the Realm | Not built |
 | 4 | **The System** | A solar system with several planets. One travels through space and time there, and commands starships. | Its Planets: size, distance from the star, warmth, water, which metals | Traveling through space and time, and leading ships | Not built |
@@ -86,7 +86,7 @@ moment it exists:
 | --- | --- |
 | **Who it is:** a name of its own that never changes | gem 7f3a… |
 | **What it is:** its kind, its size and its properties | Ruby, flawless, 3 properties |
-| **Where it comes from:** the address on the ladder, and the moment | Planet, hexagon, triangle, 14 m down, December 29, 2026 |
+| **Where it comes from:** the Universe, the address on the ladder in it, and the moment | Universe of December 29, 2026, Planet, hexagon, triangle, 14 m down, December 29, 2026 |
 | **What happened to it:** found, set, sold, given, lost. Only added to | found by Red, set into a rifle, sold on a planet |
 | **Who has it now:** exactly one place at a time | Red's bag |
 | **Which rules it was made by** | the version, so that it can be carried forward |
@@ -113,6 +113,37 @@ place says about itself: how heavy one is there, what the air is, what is alive,
 Fire and of Air are learned once and meet each of these places. A place never brings rules of its own that the engine does not know.
 
 ![A Ruby Ring and an ability on their way](pictures/one-game-journeys.svg)
+
+### Each nightly build is a new Universe
+
+> *"Each Nightly Build  = New Universe Seed*
+>
+> *Players and Avatars carry previous Identities from Universe to Universe, with provenance of how they got to their inventory and character experience state, even if the last universe is gone or unpopulated.  Land/Houses/Stores/Buildings can be a part of an inventory, and populated with the next Universe Seed to maintain characteristics, but location and geography may change with the new universe generation’s seed from the new work."*
+>
+> Calder, December 29, 2026
+
+This gives the Multiverse its everyday meaning: it is the row of all nightly builds. Each one is a Universe with a seed of its own, made from
+the work of that day.
+
+| Goes on into the next Universe | Is made anew |
+| --- | --- |
+| Who somebody is, player and Avatar | Where things lie: planets, hexagons, coasts, roads |
+| Experience, abilities, relationships | Who and what lives there, unless somebody carries it along |
+| Everything in the inventory, each thing with its passport | Prices and what is rare, for the ground is another one |
+| **Land, houses, stores and buildings, if they belong to somebody:** they are in the inventory too | The place they get: same house, same rooms, same store, another address |
+
+**What follows from it.** Everything in this list is a proposal for the Consul and no rule yet.
+
+1. **An inventory never points at a place alone.** A thing carries its passport with it, and the old address in it stays readable when that
+   Universe is gone. A house is kept as what it is (its plan, its rooms, what stands in it, who lives there), not as cubes at a spot.
+2. **The passport gets one more line: the Universe.** "Found in the Universe of December 29, 2026" is a real origin, and an old one is worth telling.
+3. **A Universe is written down by its seed and its version.** So an old one can be made again to visit it, even if nobody lives there.
+4. **Moving in is a step of the build.** Whoever makes a Universe gets the list of what is carried along, and finds a fitting place for each:
+   a mill needs water, a harbor a coast. What finds no place stays in the inventory and says so. It is never lost.
+5. **It fits what was decided on December 25: hexagons keep their place.** That holds within one Universe, where new work only adds land.
+   From one Universe to the next the geography may change.
+6. **Hero and bag have to be one first.** Today a hero is kept by the address of a page, so no nightly can hand him to the next.
+   That is the first thing in the order below.
 
 ## The two tests
 
@@ -144,16 +175,20 @@ fill itself with it. The steps below are a proposal, and each can be seen and pl
 
 ## To talk through with Calder
 
-- **Does the Multiverse stay on top?** The newest notes end at the Universe. Proposal: it stays as the ninth level, because it is where
-  instances of Universes are kept: another seed, or another person's world.
+- **Does the Multiverse stay on top?** Calder answered on December 29, 2026 with the idea above, and that needs it: it stays, as the row of
+  Universes. Each nightly build is a new one.
+- **Does every nightly really move everybody, or is there a gate one goes through?** Proposal: the hero wakes up in the newest Universe, and
+  the old one stays open to visit for as long as its build is kept.
+- **What happens to what nobody owns, a wall somebody built or a hole somebody dug?** Proposal: it stays in its Universe. Whoever wants to
+  keep it claims it, and then it is in the inventory like a house.
 - **What is a Nation?** The notes let the Planet seed "Nations, States, Lands, and Dungeons". Proposal: a Nation is who holds a number of
   hexagons, and takes the place of the word "country". Today each of them is one project.
 - **What are "The [Modules]" of Emberdeep?** Read here as: Emberdeep is also where abilities, items and the rules engine are made really good,
   and every other level takes them from there.
 - **Does an ability need its material on a ship?** Proposal: yes. Earth Magic on a ship lifts cargo, rubble or an asteroid beside it, and
   whoever wants to be ready takes some ground along. That gives the hold of a ship a use.
-- **Does a hero cross from one Universe of the Multiverse to another?** Proposal: the hero and what was learned do. Things come along only
-  through a gate that costs something, or the market of one Universe is flooded by another.
+- **Another person's Universe.** From one nightly to the next everything comes along. Proposal for a Universe of somebody else: hero and
+  learning come along, things only through a gate that costs something, or one market is flooded by another.
 - **Can a thing be lost for good?** Proposal: it can be lost, sold or broken, and its passport stays as a memory. Nothing disappears because
   two parts of the game did not agree.
 

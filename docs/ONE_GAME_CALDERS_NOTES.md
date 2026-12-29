@@ -22,3 +22,12 @@ Our systems for Characters/Avatars and the Spells and Abilities they have and th
 We get really good at simulating physics and magic and biology, and they vary throughout the Universe, but us the same rules engine and module(s).
 
 We generate items, and they are available at all levels of abstraction.
+
+---
+
+*Added by Calder on December 29, 2026, 6:59 AM, as the answer to "Does the Multiverse stay on top of the ladder?":*
+
+Add/extend with this concept before we have a consul-level conversation:
+
+"Each Nightly Build  = New Universe Seed
+Players and Avatars carry previous Identities from Universe to Universe, with provenance of how they got to their inventory and character experience state, even if the last universe is gone or unpopulated.  Land/Houses/Stores/Buildings can be a part of an inventory, and populated with the next Universe Seed to maintain characteristics, but location and geography may change with the new universe generation’s seed from the new work."
