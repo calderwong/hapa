@@ -411,6 +411,30 @@ So: a feature begins on the newest main line and is joined with it again before 
 that somebody can read, and the reason runs out after three days; and only a question card in “Waits for you” may hold work
 up. `overwatch quest ID stuck` refuses to wait for Calder without the number of such a card.
 
+## Checking Corners — 2026-12-28
+
+Calder: *"analyze state and make sure anything that needs to be checked to move forward gets checked and actioned before
+resting, or note what won't move until further action, and make sure the list stays current and visible, and elevated to me
+if there is a blocker I can't or won't see external to the play test view."*
+
+A corner is any place where the next step is ours and nobody is taking it. Whoever has the role of Overwatch goes round at the
+beginning of a watch, about every hour, and before resting, handing over or saving. Every corner gets one of five ends: done,
+given to somebody who is awake, settled by the pair, asked on a card, or hooked to a named condition that wakes it.
+“Nobody has looked yet” is no end, and a block whose reason nobody can say is no block.
+
+For everybody, also without that role:
+
+- **Bringing in comes before beginning.** Finished work that no main line contains is joined before something new starts there.
+- **Before writing an order, four questions.** What comes after it? Whom does it wait for, and who stands in? Did Calder say
+  this “no”, and if not, what does it protect and where does it end? What becomes of the finished work, and who moves its card?
+- **When something is stuck, ask first who set the limit.** Calder's stay, and go to Calder as a card if they are the blocker.
+  A harness's own checks are never worked around. A limit of our own is lifted, unless it protects keys, other people, money
+  or something that cannot be undone, and it becomes a teaching moment with a card of its own that names the rule it changed.
+- **Every “later” has a hook**: a condition, a name and the first step.
+
+The round in full, and the lessons so far: `docs/CHECKING_CORNERS.md` and `registry/lessons.json` in the Hapa Overwatch
+Dashboard.
+
 ## An answer brings Calder's words along — 2026-12-28
 
 Calder, in Overwatch, December 28, 2026: "Pipe in what I say if you're responding to something I said--tag where it came from.
