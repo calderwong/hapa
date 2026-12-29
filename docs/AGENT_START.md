@@ -26,6 +26,29 @@ This stands above every older sentence here and in any node that asks for a yes,
 
 The rule in full: Hapa Protocol Standards, same heading.
 
+## One game, not separate ones — 2026-12-29
+
+Calder: *"These not separate games, but one thing. So I don't want something committed to Emberdeep and not available in Wayfare
+again, especially with no triggered intentions and follow up quests to get it there. And not telling me there was no intention of
+getting it there. If we build something like Earth Magic and digging and put it anywhere, it should be EVERYWHERE."*
+
+Emberdeep, Wayfare, the Wilds, the People, the Kiln and the Globe are one universe. Wayfare can do whatever Emberdeep can, and
+Emberdeep's dungeon runs are entered from Wayfare. The Globe is added to the hexagons and works beside them.
+
+- **Finished means it works in all of them.** That the code has arrived there is not enough: somebody presses the key in each build and
+  sees it happen. Earth Magic lay in the lands for days and did nothing, because their ground was flat.
+- **A gap has a quest and an owner the same hour.** Where something cannot work yet, whoever built it opens the quest that brings it
+  there, says what it waits for, and puts it on the list of what works where. A gap without a quest is a fault.
+- **Calder hears of a gap from us.** Whoever tells him that something is done says in the same line where it does not work yet. That
+  includes "nobody has planned that".
+- **Look before you build.** A prototype that needs ground to dig, a body for Red, water, weapons or a camera takes the one that is
+  there. If it does not fit, make the one that is there fit, so that all of them gain. A second one of the same thing is only made with
+  a quest beside it that says how the two become one.
+- **Every build brings the others closer.** With each one, take at least one gap off the list. A capability is a module with one home,
+  and the builds take it from there by its version.
+
+The rule in full: Hapa Protocol Standards, same heading.
+
 ## Storage placement and bounded working sets — 2026-10-29
 
 For media, indexing, extraction, inference, backup, export, cache or recovery

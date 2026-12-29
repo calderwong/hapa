@@ -776,3 +776,35 @@ Whoever ships an app, a page or a way in that a person can open writes one block
 ```
 
 `whole` is `game`, `worlds`, `parts` or `around`. A folder with several pages writes a list. Overwatch reads it from what runs and shows it on its page Launch, new things on top. Nobody keeps a list by hand. A page without the block is shown all the same, with the node's `intention` beside it.
+
+## One game, not separate ones
+
+*Since December 29, 2026.*
+
+Calder: *"Every single build we need to try to CONVERGE capabilities so everything else has them. We do not want to get this out of
+sync again."* And: *"I just realized why that globe generation prototype rebuilt its own digging system and why red's main avatar
+keeps getting lost in prototypes."*
+
+**What it means.** A capability is something a player can do or see: digging, Earth Magic, boats, the long rifle, songs, the current
+Red. It has one home, and it works in every build of the same universe: Emberdeep, Wayfare, the Wilds, the People, the Kiln, the Globe.
+
+**The list.** Hapa Overwatch keeps one list of capabilities against builds. Each place in it says one of four things:
+
+| It says | Meaning |
+| --- | --- |
+| works | Somebody used it in that build, with the version and the day |
+| on its way | There is a quest with an owner, and the list links to it |
+| does not belong | One sentence says why, and Calder can see it and say otherwise |
+| nobody knows | Nobody has tried it there. This counts as a gap |
+
+A place that is a gap and has no quest makes the check of the Dashboard fail.
+
+**Who does what.** Whoever finishes a capability adds its line on the same day, tries it in each build, and opens a quest for each gap.
+When the thing a gap waits for has landed, that quest begins by itself: it is written as a Triggered Quest. The keeper of a build looks
+at its column before a build goes up and takes at least one gap off it.
+
+**Before something is built a second time.** Search the list first. If a capability is there and does not fit, widen it at its home. If a
+second one was made all the same, both stand in the list as one line that is on its way, with the quest that joins them.
+
+**Going back.** Nothing here is a gate. A build goes up with its gaps, and the list says which they are.
+
