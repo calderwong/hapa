@@ -809,6 +809,26 @@ second one was made all the same, both stand in the list as one line that is on 
 
 **Going back.** Nothing here is a gate. A build goes up with its gaps, and the list says which they are.
 
+### How we keep from building things twice
+
+*Settled by the World Turtle Consul on December 29, 2026: put by Emberwatch, with a yes from Wildwatch and Waywatch. Calder asked for it: "the
+working construct between everyone to not create duplicate effort and maintain the ability to converge systems and extend them together." He
+can overturn it.*
+
+1. **Done means two things.** The old one is gone, and the game calls the new one. A quest that replaces something names the file that goes and
+   stays open until then. Before it goes, somebody lists what only the old one can do and tries it by hand.
+2. **Widen it at its home.** Whoever misses something in a shared module puts it in there themselves, with a test. The keeper is told, not asked.
+3. **A copy says what it is:** the commit it came from and its hash. So a double is seen by content and not by name.
+4. **A double stops nobody.** A machine writes it into the list of what works where, with both files and the day. A prototype turns nothing red.
+5. **New versions move by themselves** when the tests of the level that takes them are green. Two hold everywhere: an old save opens with
+   everything, and a recorded run plays back the same on the build it was recorded with. What does not hold becomes a quest.
+6. **One home for each fact, too.** For the hero, the goods and the ore one log writes, and everybody else reads.
+7. **A prototype needs no date.** Taking the shared modules is the first step of bringing it in, once Calder has accepted it.
+8. **The Ruby Ring is played by a machine** after every nightly: found on one level, worn on the next. A person looks when it stops.
+9. **"Works" says how it is known:** a test passed, or somebody saw it in the running game. On the first day a row had only the test, and was wrong.
+
+After two weeks, on January 12, 2027, the Consul looks at it again: does the list of doubles cry out too often, or has no old file gone?
+
 ## The ladder of the one game
 
 *Since December 29, 2026.*

@@ -132,18 +132,35 @@ the work of that day.
 | Everything in the inventory, each thing with its passport | Prices and what is rare, for the ground is another one |
 | **Land, houses, stores and buildings, if they belong to somebody:** they are in the inventory too | The place they get: same house, same rooms, same store, another address |
 
-**What follows from it.** Everything in this list is a proposal for the Consul and no rule yet.
+**What follows from it.** Settled by the World Turtle Consul on December 29, 2026. Calder can overturn it.
 
-1. **An inventory never points at a place alone.** A thing carries its passport with it, and the old address in it stays readable when that
-   Universe is gone. A house is kept as what it is (its plan, its rooms, what stands in it, who lives there), not as cubes at a spot.
-2. **The passport gets one more line: the Universe.** "Found in the Universe of December 29, 2026" is a real origin, and an old one is worth telling.
-3. **A Universe is written down by its seed and its version.** So an old one can be made again to visit it, even if nobody lives there.
-4. **Moving in is a step of the build.** Whoever makes a Universe gets the list of what is carried along, and finds a fitting place for each:
-   a mill needs water, a harbor a coast. What finds no place stays in the inventory and says so. It is never lost.
-5. **It fits what was decided on December 25: hexagons keep their place.** That holds within one Universe, where new work only adds land.
-   From one Universe to the next the geography may change.
-6. **Hero and bag have to be one first.** Today a hero is kept by the address of a page, so no nightly can hand him to the next.
-   That is the first thing in the order below.
+1. **First of all, each thing gets three lines:** a number of its own that never changes, the Universe it was born in, and the Universes it has
+   been through. The hero gets the Universe he is in. What exists already says "from before the first Universe" and gets no invented origin.
+   Friends won, creatures or people, get the same.
+2. **The nightly names its Universe itself,** by its build and its seed. Every new line about what somebody builds or owns carries that name.
+3. **A house goes along as a deed:** its plan, its rooms, who lives there, its stock, and what was changed, counted from its own corner. A cellar
+   dug under it goes along. A hole in a field stays, and so do foes and a run half played.
+4. **Its new place** is beside the same Task, if there is one. Else the land offers places that fit, and one chooses. If there is none, the deed
+   stays in the bag. A house is never lost, never squeezed in and never put over somebody else's.
+5. **An old Universe** may be visited as long as its build is kept. Nothing found there is carried out a second time.
+6. **Things with a number lie in the hero's bag.** Amounts such as timber, clay and iron stand in the log of the Realm. Neither keeps a copy of
+   the other.
+
+**How it fits December 25, "hexagons keep their place":** it is read as holding within one Universe. That is a reading by the Consul and not
+Calder's word.
+
+**Only Calder decides** whether one goes over by a door, when one chooses, or by itself every night. Nothing above waits for that.
+
+### One ground, from the grass to the core
+
+Settled on the same day. There is one question, "what is here, at this depth, and how much of it is left?", and it has two owners.
+
+- **The seed of the planet answers it,** down to the core. Materials, addresses and dice come from the one library for them.
+- **Emberdeep acts on the answer:** the cubes near somebody, and every law of the ground. No other level keeps a ground of its own.
+- **Only what was done is kept,** as strokes and shapes. Red with a shovel, a crew of The State and a cut through a crust all write the same kind
+  of line. If The State digs a shaft and Red walks down it, it is the same hole.
+- **The first proof is one shaft,** as quick to start and as light at 5,000 m as at 50 m, with every law still working at the bottom. Only then the
+  hexagons and the Planet take it, and after that digging grows with the depth. Nobody has measured this yet.
 
 ## The two tests
 
@@ -163,12 +180,16 @@ is not there outside, and what was learned in one has to be learned again in the
 > *"The development strategy is to prototype one thing really well and identify procedural generation opportunities to turn it into a module.  We make one really good planet with all the necessary simulations and systems, and then use that planet to procedurally populate a Galaxy.  We make that Galaxy really good, and then the same tactic to populate a universe."*
 
 So each round has four steps: make one thing really good, find what in it a rule can make, turn that into a module, and let the level above
-fill itself with it. The steps below are a proposal, and each can be seen and played by itself.
+fill itself with it. The Consul settled the first four on December 29, 2026; the others are a proposal. Each can be seen and
+played by itself. **The first thing Calder plays:** a ring found in a run, worn in The Lands, and on the map Red travels faster with it.
 
-1. **One hero and one bag** for Emberdeep and The Lands, with a passport for each thing. Both old bags are joined, and nothing is thrown away.
-2. **The State as one module,** before anything new is built on either of the two.
-3. **The runs of Emberdeep behind the doors of The Lands,** there and back with what was found.
-4. **The Planet carries the hexagons of the Realm,** so a place on the globe and a place on the map are the same place, and one digs in one way.
+1. **The stamp, and one version.** Each thing gets its number and its birthplace, and all levels carry the same Emberdeep by themselves.
+2. **Then three side by side:**
+   - **One hero and one bag** for Emberdeep and The Lands. Both old bags are joined on copies first, and nothing is thrown away.
+   - **The State as one module,** before anything new is built on either of the two.
+   - **One deep shaft,** the first proof of the one ground.
+3. **The runs of Emberdeep behind the doors of The Lands,** after the bag. **Units that fly, swim and dig,** after The State.
+4. **The Planet carries the hexagons of the Realm,** after the shaft: a place on the globe and a place on the map are the same place.
 5. **One really good planet:** weather, ores, farmland, trade, nations, cities and life, all on that one globe, down to the dungeon.
 6. **That planet becomes a module,** and the first System has two planets out of it: the first time the ring changes planets.
 7. **One really good Galaxy,** filled by it. Then the Universe and the Multiverse in the same way.
@@ -177,10 +198,7 @@ fill itself with it. The steps below are a proposal, and each can be seen and pl
 
 - **Does the Multiverse stay on top?** Calder answered on December 29, 2026 with the idea above, and that needs it: it stays, as the row of
   Universes. Each nightly build is a new one.
-- **Does every nightly really move everybody, or is there a gate one goes through?** Proposal: the hero wakes up in the newest Universe, and
-  the old one stays open to visit for as long as its build is kept.
-- **What happens to what nobody owns, a wall somebody built or a hole somebody dug?** Proposal: it stays in its Universe. Whoever wants to
-  keep it claims it, and then it is in the inventory like a house.
+- **How does one come into the next Universe?** By a door, when one chooses (the proposal), or by itself every night. It is on a card for Calder.
 - **What is a Nation?** The notes let the Planet seed "Nations, States, Lands, and Dungeons". Proposal: a Nation is who holds a number of
   hexagons, and takes the place of the word "country". Today each of them is one project.
 - **What are "The [Modules]" of Emberdeep?** Read here as: Emberdeep is also where abilities, items and the rules engine are made really good,
