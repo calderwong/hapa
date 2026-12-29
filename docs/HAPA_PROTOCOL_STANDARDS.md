@@ -765,4 +765,14 @@ Push scoped source checkpoints to the same task branch during work, at handoff, 
 
 See [Git and Remote First](GIT_REMOTE_FIRST.md).
 
+## Whatever can be opened says so itself
 
+Calder, December 29, 2026: “Make sure we have processes to track new things and protocols to register and them here as new stuff happens so we don't need manual update checks in the future.”
+
+Whoever ships an app, a page or a way in that a person can open writes one block into the node's `hapa-node.json`, in the same commit:
+
+```json
+"launch": { "name": "What one opens", "says": "What one can do there, in one sentence", "whole": "parts", "port": 5212, "path": "/" }
+```
+
+`whole` is `game`, `worlds`, `parts` or `around`. A folder with several pages writes a list. Overwatch reads it from what runs and shows it on its page Launch, new things on top. Nobody keeps a list by hand. A page without the block is shown all the same, with the node's `intention` beside it.
