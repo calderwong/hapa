@@ -1,5 +1,35 @@
 # Hapa Protocol Standards
 
+## If it can be taken back, do it — 2026-12-28
+
+Calder, December 28, 2026, about 11:30 PM, in the chat with Overwatch: *"IF we can revert something, we really DON'T need anything
+anywhere closer to the settings you put in place for a lot of these situations. And we should be able to revert pretty much everything
+with the append-only provenance protocols, which is WHY we have them--internalize that thought and concept, and formalize into our
+protocols so that you and everyone else will not forget to apply going forward."* And before it: *"they are making it more unsafe as the
+end result to poor bureaucracy"*.
+
+**It stands above every other section here and in the files of any node** that asks for a yes, a keeper, a review, a reader or a waiting
+time. Where they differ, this holds.
+
+1. **Safety is that we can go back, not that somebody was asked.** Commits are only added, records are only added, a build keeps the one
+   before it, a card keeps its rounds. So the check before an action is one question: *can we get back to how it was?*
+2. **Yes: do it, and write it down.** What was done, and how one goes back: the commit, the build before, the copy of the save. That line
+   is the whole approval.
+3. **Not yet: make it so, then do it.** A copy before a save or a database changes its form, one thing per commit, a switch, an own port.
+   A few minutes of that are worth more than a day of waiting.
+4. **No: that is a card for Calder,** and everything beside it goes on. The list is short: a key or private words getting out; publishing,
+   or writing to people outside; money; deleting for good and rewriting history; running foreign code, which is what installing is;
+   speaking or deciding as Calder. Their taste, their story and an experiment nobody asked for are theirs as well, but work never waits
+   for a verdict of taste: it goes into the nightly, and Calder sees it there.
+5. **Every Avatar merges and ships.** Into the main line of any node and into the nightly, whoever keeps it. The keeper is told, not asked.
+   Two never write the same file at the same time, and a push goes forward only: that is how it stays possible to take back.
+6. **What waiting costs counts as risk.** On the evening this was written, 80 finished branches, eight cards Calder had accepted and a
+   finished release lay still behind gates that agents had made, and each of them drifted further from the rest every hour.
+7. **No new gate without its reason.** Whoever writes “needs a yes”, “only the keeper”, “branch only” or “not before” names beside it what
+   could not be taken back. Without that it does not hold, and whoever meets it takes it out and says so.
+8. **A refusal of a harness is not ours to lift and not ours to spread.** It is not worked around by another tool or another agent.
+   Calder hears at once what was refused and why. It holds for that one action and becomes no rule for anybody else.
+
 ## Storage placement and bounded working sets — 2026-10-29
 
 Mandatory storage design gate: [Storage Placement](STORAGE_PLACEMENT.md) and its
@@ -458,14 +488,20 @@ Calder speaks to many threads in many places, and an answer often stands somewhe
 For every piece of work on the games of the World Turtle. Agreed by the Consul on December 26, 2026, after a day on which
 many pieces were finished and Calder asked five times where they were.
 
-1. **What is not in the build of the day does not count as finished.** One address, every evening, one owner (Kilnwatch).
-   The owner takes what lies ready, waits for nobody and may say no. The first page of the build names three things to try, and
-   what is not in, with the reason. What breaks the build comes out again.
-2. **To get in, a piece brings** a switch back to “As before”; its own tests; its worst known fault; what a drag costs with it
+*Opened on December 28, 2026.* Calder: *"Avatars need to be able to ship and merge things into the nightly, because the nightly--with
+EVERYTHING attempted to be tied together is where the actual playtesting needs take place the most. We can not hold stuff for me to play
+test on branches that are out of sync anyway."*
+
+1. **The nightly is Dev-Test, everything new tied together, and any Avatar ships into it.** One address, every evening and whenever there is
+   something new. Kilnwatch and Kilnward keep the machine running and hold no gate. Only what breaks the build, the start or a save stays
+   out, by itself, and the first page says what, why and who mends it. A playtest card opens the nightly or Dev-Test, not a branch.
+   What is not in it does not count as finished.
+2. **A piece brings along,** on its card, and its lack holds up nobody: a switch back to “As before”; its own tests; its worst known fault; what a drag costs with it
    and without it; and a link that its maker has opened in a real window, from an empty browser, up to the thing itself.
 3. **Tests run by themselves.** One command, `whole` (Harborwatch), belongs to putting a build up and takes under five minutes:
    the tests of each game and how many there were last time, one walk through the game as a player with errors counted, one drag at
-   Calder's size and rate. Red means that the old build stays and that the owner of that game gets one line. It never becomes a
+   Calder's size and rate. Red at the build, the start or a save: the piece that did it stays out and the rest goes up. Any other red goes up
+   with it, named on the first page, and the owner of that game gets one line. It never becomes a
    card, a quest or a question to Calder. A check counts once it has been seen red. Whoever mends a fault adds the check that would
    have caught it. At most ten for each game: a new one pushes out the weakest. While building, only the test of what one touches.
 4. **Measure where Calder plays.** Calder's display takes 100 pictures a second, so a picture has 10 ms for everything
@@ -491,7 +527,8 @@ For every thread and every harness that works on a game. The commands are `node 
 1. **Push your feature branch early and name its quest in the commit** (`OW-Q305`, `HU-150`). Nothing else is needed: the branch, what
    is in it and whether it merges are read from Git, and Calder sees it as a card on the page Flow, `#/flow`.
 2. **`dev-test` belongs to the machine.** In each game repository one branch of this name gathers the main line and every branch that
-   merges, every half hour. Nobody works on it, and nobody merges it back. What holds goes into the main line through its keeper, as before.
+   merges, every half hour. Nobody works on it, and nobody merges it back. Whoever finished a branch
+   merges it into the main line, whichever node it is, and tells the keeper. Until then it is played through `dev-test` all the same.
 3. **A branch that does not merge** shows what stands against it: `overwatch flow REPO`. Whoever made it puts it together, or says why it
    stays out: `overwatch flow aside wilds:NAME WHY`. No branch is deleted for that.
 4. **A film comes with each playtest.** `overwatch playtest ready` has one of 4 to 8 seconds cut. If it misses the point, say what the
@@ -613,7 +650,8 @@ general review-stuff protocol”.
    or what it hits, when somebody would notice, whether it can be undone. One sentence,
    never “nothing”.
 
-First decide whether a person is needed at all. There are four reasons to ask one:
+First decide whether a person is needed at all. What can be taken back is done and not asked (**If it can be taken back, do it**, above).
+For the rest there are four reasons to ask one:
 
 - **taste**: two good answers exist and only the owner's wish decides;
 - **permission**: a yes lets something new out or makes it last (make a repository public,

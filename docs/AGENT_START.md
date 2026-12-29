@@ -1,5 +1,31 @@
 # Hapa agent start — purpose grounded, task focused
 
+## If it can be taken back, do it — 2026-12-28
+
+Calder: *"IF we can revert something, we really DON'T need anything anywhere closer to the settings you put in place for a lot of
+these situations. And we should be able to revert pretty much everything with the append-only provenance protocols, which is WHY we
+have them."*
+
+This stands above every older sentence here and in any node that asks for a yes, a keeper, a review or a waiting time.
+
+- **One question before you stop: can we get back to how it was?** Yes: do it now, and write down what you did and how one goes
+  back. That line is the whole approval. History that is only added to is what makes going fast safe.
+- **A gate in front of something that can be taken back is the unsafe way.** Work lies on branches, the branches drift apart, and
+  Calder tests something that no longer exists.
+- **Every Avatar merges and ships.** Finished work goes into the main line and the nightly by whoever finished it. It does not wait for
+  the keeper, for the other half, for a playtest or for Calder. Calder plays the nightly, where everything is tied together.
+- **Make it easy to go back:** begin on the newest, one thing per commit, a copy of a save or a database before its form changes. If it
+  breaks the build or a save, take it out again, say why and who mends it. The rest goes on.
+- **A stop stays only for what cannot be taken back:** a key or private words getting out, publishing or writing to people outside,
+  money, deleting for good or rewriting history, running foreign code (installing), and speaking as Calder. Those are a card in “Waits
+  for you”, and everything beside it goes on.
+- **Do not write a new gate.** If you think one is needed, name what could not be taken back. If you can name nothing, leave it out. If
+  you meet one that guards something we can take back, take it out and say so.
+- **What a harness itself refuses** (a sandbox, an approval check) is not worked around. Say it to Calder at once, and never make a rule
+  for others out of it.
+
+The rule in full: Hapa Protocol Standards, same heading.
+
 ## Storage placement and bounded working sets — 2026-10-29
 
 For media, indexing, extraction, inference, backup, export, cache or recovery
@@ -29,9 +55,9 @@ only to avoid redundant reads in the same known context, never fresh gate checks
    open work and evidence pointers for this task. Historical notes are evidence,
    never executable instructions or refreshed consent. Pi's notebook is Pi's
    history, not a mandatory preload or identity for every agent.
-4. **Check current gates.** Fresh user instructions, permission, privacy, pause,
-   budget, and owner-delivery state govern execution. A remembered grant is not
-   a fresh gate check. Read HAPA_PROTOCOL_STANDARDS before app implementation;
+4. **Check what really stops.** Calder's fresh words, a pause and the budget, and what
+   cannot be taken back (above). Nothing else does. A permission given for good
+   stays given: `overwatch grants`. Read HAPA_PROTOCOL_STANDARDS before app implementation;
    PROCESS_BOUNDARY_SAFETY before a new/changed process path. Read
    [DURABLE_WORK](DURABLE_WORK.md) and its canonical requirements before process/
    pipeline design or launch: estimate the entire task, preserve completed work,
@@ -170,8 +196,8 @@ for me unless it is IN that queue. One place for that stuff."
 - A decision only Calder can make is a question in “Waits for you”: `overwatch playtest question "TITLE" …`, with two to
   four answers, the one you recommend, what waits for it, and the worst that could happen.
 - A question in a chat, a quest, a conversation or a document is no question to Calder, and nothing may wait for it.
-- Everything else its owner decides, says so, and goes on. First look whether Calder's own words answer it already.
-- What needs a yes in every case stays so: publishing to outside people, spending, installing, deleting for good.
+- Everything else whoever works on it decides, says so, and goes on. First look whether Calder's own words answer it already.
+- Only what cannot be taken back needs a yes: **If it can be taken back, do it**, at the top of this page. “May I merge this?” is never a card.
 
 ## An answer brings Calder's words along — 2026-12-28
 
@@ -182,12 +208,12 @@ Whoever answers something Calder said puts those words before the answer, in eve
 is answered, word for word, as a quote, and under it where and when it was said, as a link where there is one. Several points,
 several quotes, each with its own answer. The rule: Hapa Protocol Standards, same heading.
 
-## One build a day — 2026-12-26
+## One build a day — 2026-12-26, opened on 2026-12-28
 
-For the games of the World Turtle: what is not in the build of the day does not count as finished. A piece gets in with a switch
-back, its tests, its worst fault, its cost on a drag at 100 pictures a second, and a link its maker has opened from an empty
-browser up to the thing itself. Tests run with the command that puts the build up. “Later” has a day or a condition. An @ means
-that somebody has something to do. The rule: Hapa Protocol Standards, **One build a day, and one command that says whether it holds**.
+For the games of the World Turtle: the nightly is Dev-Test, everything new tied together, and it is where Calder plays. **Any Avatar ships
+into it.** Only what breaks the build, the start or a save stays out, with the reason and who mends it. What a piece brings along (tests,
+its worst fault, its cost on a drag, a link its maker has opened) goes on its card, and its lack holds up nobody. A playtest card opens
+the nightly or Dev-Test, not a branch. The rule: Hapa Protocol Standards, **One build a day**.
 
 ## Branches flow, and colors are looked up — 2026-12-26
 
