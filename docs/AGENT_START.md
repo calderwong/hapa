@@ -73,14 +73,18 @@ Calder: *"Emberdeep = dungeons, dungeon runs.  "The Land" should be overland out
 - **What somebody changed stays**, and every level shows it.
 
 **Words.** The Land is the ground one walks on, and nothing else: "it is in the Land" means that Red can do it there on foot. The Realm
-is the hexagon map. The hexagons of one project are *a country* and no longer "a land". Wayfare, Wilds, Umbra, World and Worldweaver are
+is the hexagon map. The hexagons of one project are *a country* and no longer "a land". Wayfare, Wilds, Umbra and the like are
 folders with code: in a sentence about the game, name the level.
 
 **How far something is** has three steps. *The code is in the folder:* nobody can play it, so never call this "it is in" or "merged".
 *In Dev-Test:* it can be tried at the address given. *In the nightly:* Calder plays it, and somebody pressed the key there and saw it.
 Whoever says that something has arrived names the level, the step and the address.
 
-In full: "The ladder of the one game" in the Hapa Protocol Standards, and `overwatch terms places` in the Dashboard.
+**Two tests** say whether it is one game: a gem dug out of the Land or found in a dungeon can be traded on a planet across the galaxy, and an
+ability learned in a dungeon works on a ship between two galaxies.
+
+**Read [One game](ONE_GAME.md) before you build anything that a player sees.** It has the pictures, the passport of things and abilities, and
+the order of work.
 
 ## Storage placement and bounded working sets — 2026-10-29
 

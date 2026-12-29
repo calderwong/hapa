@@ -817,8 +817,15 @@ Calder: *"Emberdeep = dungeons, dungeon runs.  "The Land" should be overland out
 dungeons... makes design sense. But not if they are treated as different games. And not if The Realm and The Lands are the same game, but
 have different feature sets."*
 
-Multiverse, Universe, Galaxy, System, Planet, Realm, triangle, Land, and below it the instanced dungeons of Emberdeep. The start document
-says what each one is.
+Multiverse, Universe, Galaxy, System, Planet, Realm, triangle, Land, and below it the instanced dungeons of Emberdeep. [One game](ONE_GAME.md)
+says what each one is, with pictures.
+
+**The two tests.** *"So digging out a gem from The Land or picking one up in a dungeon should be still available to trade that Gem at a
+planet across a galaxy later. And an ability learned in a dungeon should still be able to be used on a space ship traveling from one galaxy
+to another."* Whoever adds or changes a level runs both as far as the ladder reaches, and writes down the step at which they stop.
+
+**Passports.** Each thing and each ability carries who it is, what it is, where it comes from and what happened to it. The fields are in One
+game. A level says what is there (ground, water, air), and an ability asks for what it needs: no level keeps a list of abilities.
 
 **What each level hands down.** An engine is finished for its level when the one below can fill itself from what it hands over.
 
