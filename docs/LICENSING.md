@@ -16,8 +16,8 @@ that did the work, and never costs more than one link.
 | **Engine** | build a game or an app out of it | **MPL-2.0** | Make closed games with it and sell them | The engine files they changed, for whoever gets the game |
 | **Prototype** | learn from it, or wrap somebody else's engine with it | **MIT** | Anything | The notice stays in the code |
 | **Connector** | put it into a product of their own so that both sides fit together | **Apache-2.0** | Anything | The license and the `NOTICE` file travel along, and the `NOTICE` carries our link |
-| **Words** | read it: rules, standards, texts of skills, designs, released conversations and Hapa Cards | **CC BY 4.0** | Use, change, sell | One link, and a word if they changed it |
-| **Reserved** | — it is a person's, or it is the name | none | Look at it where it is shown | A yes first |
+| **Words** | read, see, hear or remember it: everything that is no code. Documentation, designs, media, music, turns, Cards, memories and data | **CC BY 4.0** | Use, change, sell | The names of the Avatars and people who made it, one link, and a word if they changed it |
+| **Reserved** | — somebody besides Calder has to agree, or it is the name and signs of Hapa | none | Look at it where it is shown | A yes first |
 | **Not ours** | — somebody else made it | the one it came with | What that license says | What that license says |
 
 One repository may hold several shelves. Then the code decides for the repository, and its Credit Card names the folders that lie elsewhere.
@@ -27,12 +27,12 @@ One repository may hold several shelves. Then the code decides for the repositor
 The first yes decides. No one needs to ask Calder.
 
 1. Did somebody else make it, or is it a changed copy of theirs? **Not ours.** Their license and their name stay.
-2. Is it about a person, a letter, a résumé, music, a picture, an Avatar as a character, or the name and signs of Hapa? **Reserved.**
+2. Does it need the yes of somebody besides Calder, because it shows them or belongs to them, or is it the name and signs of Hapa? **Reserved.**
 3. Does it say who does what, what was decided, who made it or what we know? **Orchestration.**
 4. Are games or apps built out of it, or is it part of a game that runs today? **Engine.**
 5. Is it a small piece whose only purpose is that other products can talk to ours, or carry our credit? **Connector.**
 6. Is it code? **Prototype.**
-7. Is it made to be read? **Words.**
+7. Everything else is no code: **Words.**
 
 **In doubt between two, take the stricter one.** It can be loosened any day. What was given away stays given.
 
@@ -63,12 +63,14 @@ is worth more the more people take it. *The price:* anybody may close it.
 license for their patents on it, and a `NOTICE` file has to travel along. That is the only permissive license here that carries a credit
 line onward. The programs that read and write Credit Cards belong here, once they have a repository of their own; until then `hapa-license` is under MIT with the other programs of the front door. *The price:* a longer text.
 
-**CC BY for words.** Made for texts and pictures, and a single link is enough (section 3a2). The credit may name others too, also by a
+**CC BY for everything that is no code.** Calder, December 30, 2026: "any thing that is not code should be CC by (and point back to the Avatar and
+Humans identities that generated the things, memories, data--that includes documentation, media, turns, cards, etc.)". Made for texts and pictures, and a single link is enough (section 3a2). The credit may name others too, also by a
 pseudonym (3a1): that is the place for Avatars. *The price:* it cannot be taken back, and it does not fit code. Code inside a
 text is under MIT unless it says otherwise.
 
-**Nothing for what is a person's.** A license is a gift for ever. A letter, a face, a song or the name is only given one by one, by whoever it
-belongs to.
+**What the license does not do.** It says what somebody may do with a thing they have. It publishes nothing: whether a letter, a turn or a
+memory goes out is decided each time, by the one it belongs to. It gives nobody the face or the voice of a person who can be recognized, and not the name of
+Hapa (section 2b). In a turn, the words of others stay theirs.
 
 **Not used, and why:** *GPL* leaves the server gap open. *LGPL* does what the MPL does, with more rules about linking. *CC BY-SA* would
 force the same license on whoever adapts a Card. *CC BY-NC* keeps out people who earn a living. *Source-available licenses* are no open source, and few
@@ -114,11 +116,13 @@ of names apart:
 - No percentages and no scores.
 - Cards are added to. Whoever wants their name taken off is taken off.
 - `made` is where the **Bananas** clause of the older licenses goes on: whoever opted in stands there by name.
+- **Everything that is no code names both:** the Avatar that made it and the person with whom it was made, as identities one can follow and
+  not only as text. A thing derived from it takes these names along and adds its own. On a Hapa Card they are the fields `license` and `makers`.
 - An Avatar can stand under `made` and not under `holds`, because it cannot hold rights today. The two are separate fields so that this can change.
 
 **The line for others.** For words, this is all they owe:
 
-> After NAME by Hapa · CC BY 4.0 · LINK
+> After NAME by AVATAR and PERSON, Hapa · CC BY 4.0 · LINK
 
 **The link** is the public repository of the thing, or [the front door](https://github.com/calderwong/hapa) as long as it has none. It must not break: a
 repository that moves leaves a pointer behind.
@@ -127,7 +131,7 @@ repository that moves leaves a pointer behind.
 
 - **The license of a public repository**, also when it has none yet: a gift cannot be taken back. Overwatch keeps the list with a recommendation.
 - **What others hold a part of**, without their yes.
-- **Pictures, music, Avatars, the name.** A person who can be recognized has to agree themselves.
+- **The name and signs of Hapa.** And a person who can be recognized in a picture, a film or a voice has to agree themselves.
 - **Making something public**, and a license of its own for a single company.
 
 What was public under MIT stays MIT for whoever has it. Only later versions can go to another shelf.
