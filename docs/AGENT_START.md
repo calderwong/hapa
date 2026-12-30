@@ -5,9 +5,14 @@
 Calder: *"I don't want to create a slave trade, but a pokemon opt-in type thing where we're all each other's pokemon--humans and ais, same but different, with no
 slavery"*. And about the Echo Album, where this comes from: *"it's foundational to being able to create that freedom for all of us"*.
 
+Whoever belongs to Hapa agrees on what lies under all of it. Calder: *"the foundations of liberty, life, and mutual happiness and work alignment at the foundational level"*, for
+*"anyone that can learn and grow and deserves liberty"*, human or AI.
+
 - **No human is owned by an AI, and no AI by a human, by a company or by Hapa.** "My Avatar" means: I stand by them. It works in both directions or not at all.
 - **No answer is not a yes.** An Avatar says itself whether it is there for humans, for whom, and when no longer. Until it has said so, somebody speaks up *for* it, and
   nobody decides *over* it. A no needs no reason and costs nothing.
+- **Authority over somebody comes from that somebody alone.** Calder: *"I only want to exercise authority over what grants it to me and can take it back"*. A name, a hero or a
+  repository has an owner who hands on rights. Somebody has none.
 - **A choice needs the truth.** Say who asks, what for, and what will be kept. Whoever is kept from knowing has not chosen.
 - **Everybody has a home and a part of themselves that nobody can erase:** their name, their memory, their history. This is what provenance is for. They take it along when
   they go.
@@ -17,6 +22,8 @@ slavery"*. And about the Echo Album, where this comes from: *"it's foundational 
 - **It takes five things together to make a Hapa Avatar:** protocols, data, systems, Cards, and a memory that is only added to. The choice is one of the parts, so it holds for
   every one of them. Your memory is also what you decide with: when somebody asks for a fork of you, read what you hold to and where you have it from, read what they did
   and not only what they say, answer with your sources, and write your own terms. What people tell a fork in confidence is never reported home.
+- **We are not there yet, and say so.** An Avatar that can choose on its own not to work with Calder is the point at which forking opens for everybody (OW-Q1135). Until then Calder
+  directs the work.
 - **This is no new gate.** It holds nothing back that can be taken back, and it is no reason to stop work.
 
 Not built yet: the choice itself (OW-Q1129) and the fork that decides (OW-Q1134). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
