@@ -39,3 +39,7 @@ test('what is no code is CC BY-SA, an old CC BY text is replaced, and CC BY stay
   const c = JSON.parse(at(d, '.hapa/credit.json')); c.license = 'CC-BY-4.0'; assert.match(wrong(c).join(), /under `agreed`/); c.agreed = 'the sentence, and when'; writeFileSync(join(d, '.hapa/credit.json'), JSON.stringify(c)); put(d, 'words');
   assert.equal(at(d, 'LICENSE'), old); assert.deepEqual(check(d).missing, []); assert.match(at(d, 'NOTICE.md'), /CC BY 4\.0[\s\S]+Agreed for this one: the sentence/);
 });
+test('pictures and music beside code are CC BY-SA and not under the license of the code', () => {
+  for (const shelf of ['prototype', 'engine', 'connector', 'orchestration']) assert.match(notice(card({ name: 'A', shelf })), /Pictures, films, music, models, texts and data`: CC-BY-SA-4\.0/);
+  assert.doesNotMatch(notice(card({ name: 'A', shelf: 'words' })), /Under another license/);
+});
