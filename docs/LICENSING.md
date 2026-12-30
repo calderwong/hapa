@@ -46,6 +46,9 @@ closes that gap in its section 13: whoever uses the changed version over a netwo
 their house. Calder holds the rights and can always give one of them a license of its own. *What it does not do:* the source goes to
 the users of that version and not by itself to us, and use inside one company triggers nothing.
 
+*Said by name:* the Second Brain and Overwind are on this shelf by Calder's own word of December 30, 2026: "Second Brain, and Overwind, are two that
+I think should be AGPL". One holds what we know, the other who gets which Cards.
+
 **MPL for engines.** It works file by file. An engine file somebody changed is given out with the game; their own files, story and art
 stay theirs. The AGPL would frighten off everybody who wants to sell a game, and the MIT would bring nothing back. MPL files may also be used
 inside an AGPL program (sections 1.12 and 3.3), so our own shelves fit together. *The price:* whoever puts an
