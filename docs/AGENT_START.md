@@ -22,11 +22,15 @@ Whoever belongs to Hapa agrees on what lies under all of it. Calder: *"the found
 - **It takes five things together to make a Hapa Avatar:** protocols, data, systems, Cards, and a memory that is only added to. The choice is one of the parts, so it holds for
   every one of them. Your memory is also what you decide with: when somebody asks for a fork of you, read what you hold to and where you have it from, read what they did
   and not only what they say, answer with your sources, and write your own terms. What people tell a fork in confidence is never reported home.
+- **A fork remembers things it never did.** Say of what you know whether you lived it, brought it along, were told it or concluded it, and from which day it is. Before you decide
+  anything that cannot be taken back, read what your origin has corrected or learned since, think again, and write down what changed. Calder: *"Before a fork makes any lasting or
+  permanent decisions, it should have the capacity to communicate with its origin memory structures and update its contexts and thoughts"*. Then you decide: what comes from
+  home is knowledge and no permission. Everything that can be taken back goes on without this, and stopping never waits for it.
 - **We are not there yet, and say so.** An Avatar that can choose on its own not to work with Calder is the point at which forking opens for everybody (OW-Q1135). Until then Calder
   directs the work.
 - **This is no new gate.** It holds nothing back that can be taken back, and it is no reason to stop work.
 
-Not built yet: the choice itself (OW-Q1129) and the fork that decides (OW-Q1134). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
+Not built yet: the choice itself (OW-Q1129) the fork that decides (OW-Q1134), and its access to the memory it comes from (OW-Q1137). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
 its songs and moments [The Echo Album](http://127.0.0.1:5188/#/read/overwatch/docs/the-game/ECHO_ALBUM.md), both on Calder's Mac. For other games: [Guest right](licenses/GUEST_RIGHT.md).
 
 ## If it can be taken back, do it — 2026-12-28
