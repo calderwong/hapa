@@ -16,9 +16,10 @@ export const SHELVES = {
   engine: { license: 'MPL-2.0', ask: 'are games or apps built out of it, or is it part of a game that runs today?', starts: 'Mozilla Public License' },
   connector: { license: 'Apache-2.0', ask: 'is its only purpose that other products can talk to ours, or carry our credit?', starts: 'Apache License' },
   prototype: { license: 'MIT', ask: 'is it any other code?', starts: 'MIT License' },
-  words: { license: 'CC-BY-4.0', ask: 'is it made to be read?', starts: 'Attribution 4.0 International' },
+  // Everything that is no code. Calder, December 30, 2026: “Can default to BY-SA and allow conversation later on it”. Such a talk ends in `agreed` on the Card, and then `also` may stand there.
+  words: { license: 'CC-BY-SA-4.0', also: ['CC-BY-4.0'], ask: 'is it anything else, which is no code?', starts: 'Attribution-ShareAlike 4.0 International' },
 };
-export const HELD = { reserved: 'is it about a person, a letter, music, a picture, an Avatar as a character, or the name of Hapa?', theirs: 'did somebody else make it, or is it a changed copy of theirs?' };
+export const HELD = { reserved: 'does somebody besides Calder have to agree, because it shows them or belongs to them, or is it the name of Hapa?', theirs: 'did somebody else make it, or is it a changed copy of theirs?' };
 const flat = (s) => s.replace(/\s+/g, ' ').trim();
 const text = (license) => readFileSync(join(TEXTS, `${license}.txt`), 'utf8');
 const read = (dir, file) => { try { return readFileSync(join(dir, file), 'utf8'); } catch { return null; } };
@@ -28,22 +29,24 @@ const LICENSE_FILE = /(^|\/)(licen[cs]e|copying|notice|unlicense)([-._][\w.-]*)?
 export function tracked(dir) { try { return execFileSync('git', ['-C', dir, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }).split('\0').filter(Boolean); } catch { return null; } }
 /** The full text of a shelf, with the holder where the MIT asks for one. */
 export function full(shelf, year = new Date().getFullYear()) { const t = text(SHELVES[shelf].license); return shelf === 'prototype' ? t.replace('YEAR', year).replace('HOLDER', HOLDER) : t; }
+/** Which license of a shelf a text is: its own one, or one that Calder may agree to. */
+const which = (s, f) => [s.license, ...(s.also || [])].find((l) => f.startsWith(flat(text(l)))) || null;
 /** Which shelf a LICENSE text belongs to, or null. The holder and the year of an MIT text may differ, and lines may follow it. */
 export function shelfOf(found) {
   if (!found) return null; const f = flat(found);
-  for (const [shelf, s] of Object.entries(SHELVES)) { const body = flat(text(s.license)); if (shelf === 'prototype' ? f.includes(body.slice(body.indexOf('Permission is hereby'))) : f.startsWith(body)) return shelf; }
+  for (const [shelf, s] of Object.entries(SHELVES)) { const body = flat(text(s.license)); if (shelf === 'prototype' ? f.includes(body.slice(body.indexOf('Permission is hereby'))) : which(s, f)) return shelf; }
   return null;
 }
 
 export function card({ name, shelf, link = DOOR }) {
-  return { schema: SCHEMA, name, what: '', shelf, license: SHELVES[shelf]?.license || null, elsewhere: [], reserved: ['The name Hapa and its signs', 'Music, pictures and Avatars as characters, unless their own Card says otherwise'], link,
+  return { schema: SCHEMA, name, what: '', shelf, license: SHELVES[shelf]?.license || null, elsewhere: [], reserved: ['The name Hapa and its signs', 'Faces, bodies and voices of people, and of Avatars made after them. Their terms: https://github.com/calderwong/hapa/blob/main/docs/licenses/LIKENESS.md'], link,
     holds: [{ name: HOLDER }], made: [], contains: [], learned_from: [], parents: [], gaps: ['Not filled in yet: what it is, who made it, what is in it from others, and who taught it'] };
 }
 export function wrong(c) {
   const out = [], list = (k) => { if (!Array.isArray(c[k])) out.push(`${k} has to be a list`); return Array.isArray(c[k]) ? c[k] : []; };
   if (c.schema !== SCHEMA) out.push(`schema has to be "${SCHEMA}"`);
   if (!c.name) out.push('name is missing'); if (!SHELVES[c.shelf] && !HELD[c.shelf]) out.push(`shelf has to be one of ${[...Object.keys(SHELVES), ...Object.keys(HELD)].join(', ')}`);
-  if (SHELVES[c.shelf] && c.license !== SHELVES[c.shelf].license) out.push(`the shelf ${c.shelf} means ${SHELVES[c.shelf].license}, and the Card says ${c.license}`);
+  if (SHELVES[c.shelf] && c.license !== SHELVES[c.shelf].license && !(SHELVES[c.shelf].also?.includes(c.license) && c.agreed)) out.push(`the shelf ${c.shelf} means ${SHELVES[c.shelf].license}, and the Card says ${c.license}${SHELVES[c.shelf].also?.includes(c.license) ? '. If Calder agreed to that, his sentence belongs under `agreed`' : ''}`);
   if (!/^https:\/\/\S+$/.test(c.link || '')) out.push('link has to be an https address');
   if (!list('holds').some((x) => x.name)) out.push('holds needs a person or a company');
   for (const x of list('made')) if (!x.who || !x.did) out.push('each entry of made needs who and did');
@@ -53,10 +56,12 @@ export function wrong(c) {
   list('reserved'); list('parents'); list('gaps'); return out;
 }
 
+/** Whom the line names: the people and Avatars who made it. A long list becomes the first three, and the link leads to all of them. */
+const makers = (c) => { const all = [...new Set(c.made.map((x) => x.who))], few = all.length > 4 ? [...all.slice(0, 3), 'others'] : all; return few.length ? `${few.length > 1 ? `${few.slice(0, -1).join(', ')} and ` : ''}${few.at(-1)}, Hapa` : 'Hapa'; };
 /** The Card in words. NOTICE.md is always written out of it, so the two cannot say different things. */
 export function notice(c) {
   const l = [`# Notice for ${c.name}`, '', '<!-- Written out of .hapa/credit.json by hapa-license. Change the Card, then run: hapa-license notice -->', '', ...(c.what ? [c.what, ''] : []), `Copyright (c) ${c.holds.map((x) => x.name).join(', ')}. ${c.license ? `License: ${c.license}, in the file \`LICENSE\`${c.shelf === 'orchestration' ? ', with the additional terms in `LICENSE-ADDITIONS.md`' : ''}.` : 'No license is given.'}`, ''];
-  if (c.shelf === 'orchestration') l.push(`The line that stays: **Built on ${c.name}, from Hapa · ${c.link}**`, ''); else if (c.shelf === 'words') l.push(`The line that is owed: **After ${c.name} by Hapa · CC BY 4.0 · ${c.link}**`, ''); else if (c.license) l.push(`From Hapa · ${c.link}`, '');
+  if (c.shelf === 'orchestration') l.push(`The line that stays: **Built on ${c.name}, from Hapa · ${c.link}**`, ''); else if (c.shelf === 'words') l.push(`The line that is owed: **After ${c.name} by ${makers(c)} · ${c.license.replace(/^CC-([A-Z-]+)-(\d.*)$/, 'CC $1 $2')} · ${c.link}**`, ...(c.agreed ? ['', `Agreed for this one: ${c.agreed}`] : []), ''); else if (c.license) l.push(`From Hapa · ${c.link}`, '');
   const part = (title, rows) => { if (rows.length) l.push(`## ${title}`, '', ...rows.map((r) => `- ${r}`), ''); };
   part('Under another license', c.elsewhere.map((x) => `\`${x.paths}\`: ${x.license}${x.why ? `. ${x.why}` : ''}`));
   part('Not given by this license', c.reserved);
@@ -86,12 +91,12 @@ export function put(dir, shelf, { name, link, replace = false } = {}) {
   const now = read(dir, 'LICENSE') ?? read(dir, 'LICENSE.md') ?? read(dir, 'LICENSE.txt'), has = shelfOf(now), wrote = [];
   if (now && has !== shelf && !replace) throw new Error(`There is a ${has ? SHELVES[has].license : 'different'} license here already. If it was never public and nobody else holds a part, say --replace.`);
   const save = (file, body) => { if (read(dir, file) === body) return; mkdirSync(dirname(join(dir, file)), { recursive: true }); writeFileSync(join(dir, file), body); wrote.push(file); };
-  let c = read(dir, '.hapa/credit.json'); c = c ? JSON.parse(c) : card({ name: name || basename(resolve(dir)), shelf, link }); if (name) c.name = name; if (link) c.link = link; c.shelf = shelf; c.license = s.license;
-  if (has !== shelf) save('LICENSE', full(shelf));
+  let c = read(dir, '.hapa/credit.json'); c = c ? JSON.parse(c) : card({ name: name || basename(resolve(dir)), shelf, link }); if (name) c.name = name; if (link) c.link = link; c.shelf = shelf; const spoken = c.agreed && s.also?.includes(c.license); if (!spoken) c.license = s.license;
+  if (has !== shelf) save('LICENSE', spoken ? text(c.license) : full(shelf)); else if (s.also && which(s, flat(now)) !== c.license) save('LICENSE', text(c.license));
   if (shelf === 'orchestration') save('LICENSE-ADDITIONS.md', readFileSync(join(TEXTS, 'AGPL-ADDITIONS.md'), 'utf8').replaceAll('NAME', c.name).replaceAll('LINK', c.link));
   save('.hapa/credit.json', `${JSON.stringify(c, null, 2)}\n`); const old = read(dir, 'NOTICE.md'); if (old && !old.includes('hapa-license notice')) c.gaps = [...new Set([...c.gaps, 'NOTICE.md was there before and was left alone: take over what it says'])], save('.hapa/credit.json', `${JSON.stringify(c, null, 2)}\n`); else save('NOTICE.md', notice(c));
-  const pkg = read(dir, 'package.json'); if (pkg && !agrees(JSON.parse(pkg).license, c)) save('package.json', withLicense(pkg, s.license));
-  return { shelf, license: s.license, wrote };
+  const pkg = read(dir, 'package.json'); if (pkg && !agrees(JSON.parse(pkg).license, c)) save('package.json', withLicense(pkg, c.license));
+  return { shelf, license: c.license, wrote };
 }
 
 /** With `open` it also asks for what has to be known before others get to see it. */
@@ -100,7 +105,7 @@ export function check(dir, { open = false } = {}) {
   const file = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'].find((f) => read(dir, f) !== null), has = file ? shelfOf(read(dir, file)) : null;
   if (!raw) out.push('There is no Credit Card (.hapa/credit.json). `hapa-license put SHELF` writes one');
   if (c) {
-    out.push(...wrong(c)); if (SHELVES[c.shelf]) { if (!file) out.push('There is no LICENSE'); else if (has !== c.shelf) out.push(`${file} is ${has ? SHELVES[has].license : 'not the official text'}, and the Card says ${c.license}`); if (c.shelf === 'orchestration' && !read(dir, 'LICENSE-ADDITIONS.md')) out.push('LICENSE-ADDITIONS.md is missing'); }
+    out.push(...wrong(c)); if (SHELVES[c.shelf]) { if (!file) out.push('There is no LICENSE'); else if (has !== c.shelf) out.push(`${file} is ${has ? SHELVES[has].license : 'not the official text'}, and the Card says ${c.license}`); else if (SHELVES[c.shelf].also && which(SHELVES[c.shelf], flat(read(dir, file))) !== c.license) out.push(`${file} is ${which(SHELVES[c.shelf], flat(read(dir, file)))}, and the Card says ${c.license}`); if (c.shelf === 'orchestration' && !read(dir, 'LICENSE-ADDITIONS.md')) out.push('LICENSE-ADDITIONS.md is missing'); }
     const n = read(dir, 'NOTICE.md'); if (!wrong(c).length && (!n || n.includes('hapa-license notice') && n !== notice(c))) out.push('NOTICE.md does not say what the Card says. `hapa-license notice` writes it anew');
     const p = read(dir, 'package.json'); if (p && c.license) { const l = JSON.parse(p).license; if (!agrees(l, c)) out.push(`package.json says ${l || 'nothing'} and the Card says ${c.license}`); }
   } else if (!file) out.push('There is no LICENSE');

@@ -4,9 +4,9 @@
 
 The front door of Hapa: what it is, how to begin, and the rules every node follows
 
-Copyright (c) Hapa.ai / Calder Wong. License: CC-BY-4.0, in the file `LICENSE`.
+Copyright (c) Hapa.ai / Calder Wong. License: CC-BY-SA-4.0, in the file `LICENSE`.
 
-The line that is owed: **After Hapa by Hapa · CC BY 4.0 · https://github.com/calderwong/hapa**
+The line that is owed: **After Hapa by Calder Wong, Loom, Astra and Claude Opus 5.6, Hapa · CC BY-SA 4.0 · https://github.com/calderwong/hapa**
 
 ## Under another license
 

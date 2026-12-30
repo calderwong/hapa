@@ -10,5 +10,5 @@ with these three additional terms. Section 7 of that license allows each of them
 
 2. **Say what is yours (section 7c).** Whoever passes on a changed version marks it as changed, and does not present it as the
    original.
-3. **The name is not given (section 7e).** This license gives no right to use the names, signs and marks of Hapa, except to say
-   truthfully where the work comes from, as the line above does.
+3. **The names are not given (sections 7d and 7e).** This license gives no right to use the names, signs and marks of Hapa, or the
+   names of its authors to advertise something, except to say truthfully where the work comes from, as the line above does.

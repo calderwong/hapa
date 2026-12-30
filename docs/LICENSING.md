@@ -5,7 +5,7 @@ It is meant to be applied without asking him. It is not legal advice.
 
 **What it is for.** What Hapa learned about directing people and agents is free to build on, and improvements come back to
 everybody. Engines carry other people's games, and those games may be closed. Prototypes stay as free as possible. Rules, designs
-and Cards may be used by anybody who links back. Credit runs back to Hapa, and from there to whoever taught it and to the Avatar
+and Cards may be used by anybody who names the makers, links back and passes on what they change under the same terms. Credit runs back to Hapa, and from there to whoever taught it and to the Avatar
 that did the work, and never costs more than one link.
 
 ## The whole of it in one table
@@ -16,23 +16,25 @@ that did the work, and never costs more than one link.
 | **Engine** | build a game or an app out of it | **MPL-2.0** | Make closed games with it and sell them | The engine files they changed, for whoever gets the game |
 | **Prototype** | learn from it, or wrap somebody else's engine with it | **MIT** | Anything | The notice stays in the code |
 | **Connector** | put it into a product of their own so that both sides fit together | **Apache-2.0** | Anything | The license and the `NOTICE` file travel along, and the `NOTICE` carries our link |
-| **Words** | read, see, hear or remember it: everything that is no code. Documentation, designs, media, music, turns, Cards, memories and data | **CC BY 4.0** | Use, change, sell | The names of the Avatars and people who made it, one link, and a word if they changed it |
+| **Words** | read, see, hear or remember it: everything that is no code. Documentation, designs, media, music, turns, Cards, memories and data | **CC BY-SA 4.0** | Use, change, sell | The names of the Avatars and people who made it, one link, a word if they changed it, and the same license on what they change and share |
+| **Likeness** | — it is the face, the body or the voice of a real person, or of an Avatar made after one | [Terms of their own](licenses/LIKENESS.md), a draft | Use it in what is also given away | The person's yes before it helps to sell anything else |
 | **Reserved** | — somebody besides Calder has to agree, or it is the name and signs of Hapa | none | Look at it where it is shown | A yes first |
 | **Not ours** | — somebody else made it | the one it came with | What that license says | What that license says |
 
 One repository may hold several shelves. Then the code decides for the repository, and its Credit Card names the folders that lie elsewhere.
 
-## Which shelf: seven questions in this order
+## Which shelf: eight questions in this order
 
 The first yes decides. No one needs to ask Calder.
 
 1. Did somebody else make it, or is it a changed copy of theirs? **Not ours.** Their license and their name stay.
 2. Does it need the yes of somebody besides Calder, because it shows them or belongs to them, or is it the name and signs of Hapa? **Reserved.**
-3. Does it say who does what, what was decided, who made it or what we know? **Orchestration.**
-4. Are games or apps built out of it, or is it part of a game that runs today? **Engine.**
-5. Is it a small piece whose only purpose is that other products can talk to ours, or carry our credit? **Connector.**
-6. Is it code? **Prototype.**
-7. Everything else is no code: **Words.**
+3. Is it a face, a body or a voice of a real person, or of an Avatar made after one? **Likeness.**
+4. Does it say who does what, what was decided, who made it or what we know? **Orchestration.**
+5. Are games or apps built out of it, or is it part of a game that runs today? **Engine.**
+6. Is it a small piece whose only purpose is that other products can talk to ours, or carry our credit? **Connector.**
+7. Is it code? **Prototype.**
+8. Everything else is no code: **Words.**
 
 **In doubt between two, take the stricter one.** It can be loosened any day. What was given away stays given.
 
@@ -63,17 +65,24 @@ is worth more the more people take it. *The price:* anybody may close it.
 license for their patents on it, and a `NOTICE` file has to travel along. That is the only permissive license here that carries a credit
 line onward. The programs that read and write Credit Cards belong here, once they have a repository of their own; until then `hapa-license` is under MIT with the other programs of the front door. *The price:* a longer text.
 
-**CC BY for everything that is no code.** Calder, December 30, 2026: "any thing that is not code should be CC by (and point back to the Avatar and
-Humans identities that generated the things, memories, data--that includes documentation, media, turns, cards, etc.)". Made for texts and pictures, and a single link is enough (section 3a2). The credit may name others too, also by a
-pseudonym (3a1): that is the place for Avatars. *The price:* it cannot be taken back, and it does not fit code. Code inside a
-text is under MIT unless it says otherwise.
+**CC BY-SA for everything that is no code.** Calder, December 30, 2026: "Can default to BY-SA and allow conversation later on it", and "Feels like the
+same reason for AGPL". It is: whoever changes a thing and shares it hands their version on under the same terms, so it stays open. Shared also means shown or
+played in public (section 1). What somebody changes only for themselves stays theirs. Everything names the Avatars and people who made it, also by a
+pseudonym (3a1), and one link to a page with all of that is enough (3a2). *The price:* a film cut to a song of ours has to be CC BY-SA as well (section 1a), and
+whoever builds closed things will not take up a Card and change it. For those there is the talk. *And:* it cannot be taken back, and it does not fit code. Code inside
+a text is under MIT unless it says otherwise. What went out under CC BY before December 30, 2026 stays CC BY for whoever has it.
 
 **What the license does not do.** It says what somebody may do with a thing they have. It publishes nothing: whether a letter, a turn or a
-memory goes out is decided each time, by the one it belongs to. It gives nobody the face or the voice of a person who can be recognized, and not the name of
-Hapa (section 2b). In a turn, the words of others stay theirs.
+memory goes out is decided each time, by the one it belongs to. It gives nobody the name of Hapa, and it lets nobody say that we stand behind what
+they do (sections 2a6 and 2b). In a turn, the words of others stay theirs.
 
-**Not used, and why:** *GPL* leaves the server gap open. *LGPL* does what the MPL does, with more rules about linking. *CC BY-SA* would
-force the same license on whoever adapts a Card. *CC BY-NC* keeps out people who earn a living. *Source-available licenses* are no open source, and few
+**Name, words and likeness are no sign on somebody's shop.** Calder, December 30, 2026: "In general I want open source devs to be able to take full
+advantage, but I don't want my thoughts, name, and likeness being used as authority to sell something that isn't also being given away". Naming the makers is
+always fine. Faces, bodies and voices never go under CC BY-SA, for whoever gives them under it promises not to stand on their own rights to them as far as the
+use needs it. They have [terms of their own](licenses/LIKENESS.md).
+
+**Not used, and why:** *GPL* leaves the server gap open. *LGPL* does what the MPL does, with more rules about linking. *CC BY* asks for the name only, and a changed
+version may be closed: it is there for what Calder agrees to. *CC BY-NC* keeps out people who earn a living. *Source-available licenses* are no open source, and few
 people contribute to them. *CC0 and the Unlicense* give the credit away.
 
 ## Every node does this
@@ -122,13 +131,14 @@ of names apart:
 
 **The line for others.** For words, this is all they owe:
 
-> After NAME by AVATAR and PERSON, Hapa · CC BY 4.0 · LINK
+> After NAME by AVATAR and PERSON, Hapa · CC BY-SA 4.0 · LINK
 
 **The link** is the public repository of the thing, or [the front door](https://github.com/calderwong/hapa) as long as it has none. It must not break: a
 repository that moves leaves a pointer behind.
 
 ## What nobody changes without Calder
 
+- **CC BY, or other terms, for one thing.** That is a talk with Calder. What comes of it stands on the Card of the thing, under `agreed`, in Calder's words.
 - **The license of a public repository**, also when it has none yet: a gift cannot be taken back. Overwatch keeps the list with a recommendation.
 - **What others hold a part of**, without their yes.
 - **The name and signs of Hapa.** And a person who can be recognized in a picture, a film or a voice has to agree themselves.
@@ -152,6 +162,6 @@ has to be worth something.
 
 [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0-standalone.html), sections 2, 5, 7 and 13 · [why it exists](https://www.gnu.org/licenses/why-affero-gpl.en.html) ·
 [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/), sections 1.10, 1.12 and 3.2 to 3.4, and [its questions](https://www.mozilla.org/en-US/MPL/2.0/FAQ/) ·
-[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), sections 3 and 4 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en), section 3, and
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), sections 3 and 4 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en), sections 1 to 3, and
 [why not for software](https://creativecommons.org/faq/) · [REUSE](https://reuse.software/spec-3.3/) · [US Copyright Office on works made with AI](https://www.copyright.gov/newsnet/2025/1060.html).
 The texts in [`licenses/`](licenses/) are the official ones, unchanged. Related: [Upstream Provenance](UPSTREAM_PROVENANCE.md), [Code, documentation and data](CODE_DOCS_AND_DATA.md).

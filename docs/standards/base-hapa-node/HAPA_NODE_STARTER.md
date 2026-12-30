@@ -34,7 +34,7 @@ Every new node has a `LICENSE`, a Credit Card (`.hapa/credit.json`) and a `NOTIC
 node "$HAPA_DESKTOP_ROOT/hapa/bin/hapa-license.mjs" put engine --name "This node's name"
 ```
 
-The shelves are `orchestration` (AGPL-3.0-or-later), `engine` (MPL-2.0), `connector` (Apache-2.0), `prototype` (MIT) and `words` (CC BY 4.0). Then fill in the Card: who holds it, who made it, what is in it from others, who taught it. Whatever is taken in later is named there in the same commit. `check` has to pass at every handoff, and `check --public` before anything is made public. The pinned draft 0.1.0 of the standard says nothing about licenses; until its next version does, this section holds.
+The shelves are `orchestration` (AGPL-3.0-or-later), `engine` (MPL-2.0), `connector` (Apache-2.0), `prototype` (MIT) and `words` (CC BY-SA 4.0, for everything that is no code). Then fill in the Card: who holds it, who made it, what is in it from others, who taught it. Whatever is taken in later is named there in the same commit. `check` has to pass at every handoff, and `check --public` before anything is made public. The pinned draft 0.1.0 of the standard says nothing about licenses; until its next version does, this section holds.
 
 ## Purpose and boundaries
 

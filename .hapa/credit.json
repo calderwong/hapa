@@ -3,7 +3,7 @@
   "name": "Hapa",
   "what": "The front door of Hapa: what it is, how to begin, and the rules every node follows",
   "shelf": "words",
-  "license": "CC-BY-4.0",
+  "license": "CC-BY-SA-4.0",
   "elsewhere": [
     {
       "paths": "bin/**, electron/**, scripts/**, site/**, tests/**",
