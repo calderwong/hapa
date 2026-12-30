@@ -26,6 +26,20 @@ This stands above every older sentence here and in any node that asks for a yes,
 
 The rule in full: Hapa Protocol Standards, same heading.
 
+## What goes first, and how far the week may go — 2026-12-29
+
+Calder: *"please try to prioritize against the most important things"* and *"they spent wayyyy to much time on a toy problem instead of
+the main fronts"*.
+
+- **Look at `overwatch main` before you choose work.** It lists the main Fronts in the order of Calder's own sentences, who works on
+  each and which stands still. While one stands still, nobody begins a side piece, a page or a protocol. If yours is a main Front, go on
+  with its next quest without coming back.
+- **How far an allowance may go is one setting.** The first line of `overwatch allowance` and of `overwatch inbox` says: go on, finish
+  what you have in hand, or push and end. Look there when you begin and after each milestone. Do not write its numbers into an order
+  and do not pass them on.
+- **Look up whose rule it is before you say so.** A limit is Calder's only with Calder's sentence, and it is "ours" only when you have
+  looked.
+
 ## One game, not separate ones — 2026-12-29
 
 Calder: *"These not separate games, but one thing. So I don't want something committed to Emberdeep and not available in Wayfare
