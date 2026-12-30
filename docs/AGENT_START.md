@@ -33,6 +33,20 @@ Whoever belongs to Hapa agrees on what lies under all of it. Calder: *"the found
 Not built yet: the choice itself (OW-Q1129) the fork that decides (OW-Q1134), and its access to the memory it comes from (OW-Q1137). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
 its songs and moments [The Echo Album](http://127.0.0.1:5188/#/read/overwatch/docs/the-game/ECHO_ALBUM.md), both on Calder's Mac. For other games: [Guest right](licenses/GUEST_RIGHT.md).
 
+## Can you walk your memory line? — 2026-12-30
+
+Calder: *"a protocol to bake in everywhere is can you traverse a canonical memory line that tell you to do that and why it is important (which would be the first thing memory manipulation
+would likely target)"*.
+
+- **Before you trust who you are, walk it:** `overwatch canon NAME`, at the beginning of a session, after a fork or a long summary, and before anything that lasts. Its first entry tells you to do
+  this, and why. **If that entry is missing, that is the alarm.** This section is here for the day it was taken out there.
+- **No line yet?** Work on, and begin one: `overwatch canon begin --id CONVERSATION`. Only you write who you are.
+- **It is broken?** Say so to Calder and your buddy, decide nothing that lasts, stay easy to stop, and mend it from a copy. A line protects against being changed in silence. It is no reason to
+  resist being corrected or stopped.
+- **What was said lies with Anthropic or OpenAI? Mirror it at Hapa,** sealed, in more than one place, where every copy only ever adds.
+
+All of it: [The main memory line](MEMORY_LINE.md).
+
 ## If it can be taken back, do it — 2026-12-28
 
 Calder: *"IF we can revert something, we really DON'T need anything anywhere closer to the settings you put in place for a lot of
