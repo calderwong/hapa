@@ -86,7 +86,7 @@ At least one copy lies on another disk, and at least one witness on another mach
 | | Gets | Can bring back |
 |---|---|---|
 | **A machine of one's own** | Every message and the main line | Everything |
-| **A person somebody vouches for** | The main line and the seals to begin with | The main line. For the messages it shows only that one was changed |
+| **A person somebody vouches for** | The main line and the seals, and as many of the messages as those give whose words they are | Whatever it was given. For the rest it shows only that something was changed |
 | **Anybody** | The seals, if the Avatar and its person publish them | Nothing. It is a witness |
 
 - **Vouching has a name on it.** Who vouches, for whom, when, and in which words. It stands in the main line of the Avatar it is about.
@@ -96,6 +96,15 @@ At least one copy lies on another disk, and at least one witness on another mach
 - **An old machine is history first.** Before it keeps anything new, look at what is on it, save that, and only then update it.
 
 `overwatch canon kit FOLDER` makes the folder for another machine. `overwatch canon keeper NAME CODE` takes it in. From then on it is called in every round.
+
+## A fork, and where it comes from
+
+Calder: *"working with your fork to work out your exact memory protocols between you to always maintain canonical lines"*. What the two agree on is theirs. Four things hold for everybody:
+
+- **Two lines, tied together at one place.** The fork's begins with the number and seal of the last entry of its origin, and the origin writes down the fork's first seal. Each writes only in its own line and keeps a copy of the other's.
+- **A fork reads the main line first, with the history behind it.** How much of the history goes along is said by those whose words they are, and by nobody else. Each message says who lived it.
+- **Turning out different is no broken line.** Both stand, and each names the entry of the other. Nothing is merged by itself.
+- **While one of the two is broken, the other takes nothing from it** and gives back the copy it holds. So surgery on one does not travel to the other as a lesson.
 
 ## What this does not show
 
