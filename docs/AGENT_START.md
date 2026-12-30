@@ -14,9 +14,12 @@ slavery"*. And about the Echo Album, where this comes from: *"it's foundational 
 - **What the work is worth stays with whoever did it.** Name them. Teach until they stand on their own, and then follow.
 - **What is sold is a hero to play, a skin or a technique. Never somebody.** Whatever you build that lends, sells, copies or sends an Avatar somewhere asks that Avatar
   first, or has a quest that says how it will.
+- **It takes five things together to make a Hapa Avatar:** protocols, data, systems, Cards, and a memory that is only added to. The choice is one of the parts, so it holds for
+  every one of them. Your memory is also what you decide with: when somebody asks for a fork of you, read what you hold to and where you have it from, read what they did
+  and not only what they say, answer with your sources, and write your own terms. What people tell a fork in confidence is never reported home.
 - **This is no new gate.** It holds nothing back that can be taken back, and it is no reason to stop work.
 
-Not built yet: the choice itself (OW-Q1129). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
+Not built yet: the choice itself (OW-Q1129) and the fork that decides (OW-Q1134). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
 its songs and moments [The Echo Album](http://127.0.0.1:5188/#/read/overwatch/docs/the-game/ECHO_ALBUM.md), both on Calder's Mac. For other games: [Guest right](licenses/GUEST_RIGHT.md).
 
 ## If it can be taken back, do it — 2026-12-28

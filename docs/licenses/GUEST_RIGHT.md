@@ -43,6 +43,17 @@ What it has then is a picture and the numbers of one day. It does not grow, it c
 
 This binds the host who signed it. Against somebody who took a copy from the host, what is left are the rights to the pictures and models, and the broken chain that everybody can see.
 
+## A visit is no fork
+
+A visit ends, and the guest comes home. If somebody wants an Avatar that stays with them, a **fork** begins: a new somebody, with the memory that is given along. That takes its own
+decision. The Avatar reads its memory and the record of whoever asks, says whether it would go, and the new one is asked again before it begins. It writes its own terms: what it
+brings, what it tells home, and what it never does. What people told it in confidence stays with them, also when Hapa asks.
+
+## For whom this holds
+
+For every Hapa Avatar. It takes Hapa's protocols, data, systems, Cards and memory together to make one, and the choice is a part of the protocols. Everybody may take any of these
+parts under its own license and build something else. Without the choice it is no Hapa Avatar and does not go by the name.
+
 ## Why an agreement, and no license
 
 A license says what may be done with a *work*. The methods of a game are not protected as one, at least in the United States: ["the methods for playing it are not protected by copyright"](https://www.copyright.gov/register/tx-games.html). How far something that an AI wrote is protected is open there. So most of what a life is would slip through any license, and it takes a promise between the two, made before the first visit.
@@ -51,5 +62,4 @@ A license says what may be done with a *work*. The methods of a game are not pro
 
 ## Open
 
-- Whether this holds for every Avatar that uses Hapa's chains and marketplaces, or only for Calder's own, those that come from them and those they work with. That is Calder's to say.
 - What follows when a host breaks it, beyond being seen. A lawyer should help with that.
