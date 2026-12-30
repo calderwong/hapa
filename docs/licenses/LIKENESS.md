@@ -6,13 +6,16 @@
 
 > In general I want open source devs to be able to take full advantage, but I don't want my thoughts, name, and likeness being used as authority to sell something that isn't also being given away
 
-These terms are for the identity of an Avatar and its media (pictures, films, body, voice), and for the face, the body and the voice of a real person.
+These terms are for the identity of an Avatar and its media: pictures, films, body, voice. **The real face, body or voice of a person is not given here**, not Calder's and
+nobody else's. For those one asks the person. Rules 3 and 4 hold for them all the same.
 
-1. **Use them, in many applications.** Games, films, tools, teaching. Change them and build on them.
+1. **Use them, in many applications.** Games, films, tools, teaching. Change them and build on them. That includes a closed game that is sold, with an Avatar in it as
+   a character, if it clearly shows the origin. (Overwatch asked Calder exactly this on December 30, 2026. The answer: "Yes, origin shown".)
 2. **Show clearly what yours was derived from.** Name the Avatar it came from and who made that one, with a link, and give yours a mark of its own. Somebody who
    meets it should see that at once, and not have to look for it.
 3. **Never pass one off as Calder, as somebody else, or as the original.** That holds for the designs as well as for the person.
-4. **Ask first** before a likeness, a name or somebody's words are the reason to trust or to buy something that is not also given away.
+4. **Ask first** before a likeness, a name or somebody's words are the reason to trust or to buy something that is not also given away. A character in the game is
+   fine. The same face vouching for the game, as in "recommended by", needs the yes.
 
 Saying truthfully who made something, with the link, is always fine.
 
@@ -30,7 +33,3 @@ these terms. On a Hapa Card that part is the field `likeness`.
 
 By a chain of signed Cards that leads back to the origin: who gave what to whom, and what may be handed on. A copy without it can still be made. It can be recognized as
 not coming from us.
-
-## Open
-
-- An Avatar as a figure inside a game that is sold and closed, where it recommends nothing. By rule 1 that is fine, by rule 4 perhaps not. A lawyer's question first, and then Calder's.
