@@ -39,7 +39,7 @@ export function shelfOf(found) {
 }
 
 export function card({ name, shelf, link = DOOR }) {
-  return { schema: SCHEMA, name, what: '', shelf, license: SHELVES[shelf]?.license || null, elsewhere: [], reserved: ['The name Hapa and its signs', 'Faces, bodies and voices of people, and of Avatars made after them. Their terms: https://github.com/calderwong/hapa/blob/main/docs/licenses/LIKENESS.md'], link,
+  return { schema: SCHEMA, name, what: '', shelf, license: SHELVES[shelf]?.license || null, elsewhere: [], reserved: ['The name Hapa and its signs', 'Avatars as identities, their pictures, films, bodies and voices, and those of people. Their terms: https://github.com/calderwong/hapa/blob/main/docs/licenses/LIKENESS.md'], link,
     holds: [{ name: HOLDER }], made: [], contains: [], learned_from: [], parents: [], gaps: ['Not filled in yet: what it is, who made it, what is in it from others, and who taught it'] };
 }
 export function wrong(c) {

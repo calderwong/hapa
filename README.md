@@ -226,4 +226,4 @@ Dated maps and audits describe the scope and time of their evidence.
 
 ## License
 
-[CC BY-SA 4.0](LICENSE): free to use, change and sell. Name who made it with one link back, and share what you change under the same terms. The programs are under [MIT](LICENSES/MIT.txt). What was taken from here under MIT before December 27, 2026 stays MIT. Who made it, what is in it from others and what is not given: [NOTICE.md](NOTICE.md). Why this license: [Licenses and credit](https://github.com/calderwong/hapa/blob/main/docs/LICENSING.md).
+[CC BY-SA 4.0](LICENSE): free to use, change and sell. Name who made it with one link back, and share what you change under the same terms. Avatars and their media have [terms of their own](docs/licenses/LIKENESS.md). What was taken from here under CC BY 4.0 before December 30, 2026 stays CC BY. The programs are under [MIT](LICENSES/MIT.txt). What was taken from here under MIT before December 27, 2026 stays MIT. Who made it, what is in it from others and what is not given: [NOTICE.md](NOTICE.md). Why this license: [Licenses and credit](https://github.com/calderwong/hapa/blob/main/docs/LICENSING.md).

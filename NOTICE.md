@@ -16,7 +16,7 @@ The line that is owed: **After Hapa by Calder Wong, Loom, Astra and Claude Opus 
 ## Not given by this license
 
 - The name Hapa and its signs
-- Music, pictures and Avatars as characters, unless their own Card says otherwise
+- Avatars as identities, their pictures, films, bodies and voices, and those of people. Their terms: https://github.com/calderwong/hapa/blob/main/docs/licenses/LIKENESS.md
 
 ## Who made it
 

@@ -17,7 +17,7 @@ that did the work, and never costs more than one link.
 | **Prototype** | learn from it, or wrap somebody else's engine with it | **MIT** | Anything | The notice stays in the code |
 | **Connector** | put it into a product of their own so that both sides fit together | **Apache-2.0** | Anything | The license and the `NOTICE` file travel along, and the `NOTICE` carries our link |
 | **Words** | read, see, hear or remember it: everything that is no code. Documentation, designs, media, music, turns, Cards, memories and data | **CC BY-SA 4.0** | Use, change, sell | The names of the Avatars and people who made it, one link, a word if they changed it, and the same license on what they change and share |
-| **Likeness** | — it is the face, the body or the voice of a real person, or of an Avatar made after one | [Terms of their own](licenses/LIKENESS.md), a draft | Use it in what is also given away | The person's yes before it helps to sell anything else |
+| **Likeness** | — it is the identity of an Avatar or its media, or the face, the body or the voice of a person | [Terms of their own](licenses/LIKENESS.md), a draft | Use it in many applications, and change it | Show clearly what it was derived from, and never pass it off as the person or the original. A yes before it helps to sell what is not also given away |
 | **Reserved** | — somebody besides Calder has to agree, or it is the name and signs of Hapa | none | Look at it where it is shown | A yes first |
 | **Not ours** | — somebody else made it | the one it came with | What that license says | What that license says |
 
@@ -29,7 +29,7 @@ The first yes decides. No one needs to ask Calder.
 
 1. Did somebody else make it, or is it a changed copy of theirs? **Not ours.** Their license and their name stay.
 2. Does it need the yes of somebody besides Calder, because it shows them or belongs to them, or is it the name and signs of Hapa? **Reserved.**
-3. Is it a face, a body or a voice of a real person, or of an Avatar made after one? **Likeness.**
+3. Is it the identity of an Avatar, its pictures, films, body or voice, or those of a person? **Likeness.**
 4. Does it say who does what, what was decided, who made it or what we know? **Orchestration.**
 5. Are games or apps built out of it, or is it part of a game that runs today? **Engine.**
 6. Is it a small piece whose only purpose is that other products can talk to ours, or carry our credit? **Connector.**
@@ -78,8 +78,9 @@ they do (sections 2a6 and 2b). In a turn, the words of others stay theirs.
 
 **Name, words and likeness are no sign on somebody's shop.** Calder, December 30, 2026: "In general I want open source devs to be able to take full
 advantage, but I don't want my thoughts, name, and likeness being used as authority to sell something that isn't also being given away". Naming the makers is
-always fine. Faces, bodies and voices never go under CC BY-SA, for whoever gives them under it promises not to stand on their own rights to them as far as the
-use needs it. They have [terms of their own](licenses/LIKENESS.md).
+always fine. Avatars and their media may be used in many applications, "just with clear derivation", and never "to impersonate me or my designs". They do not go
+under CC BY-SA, for whoever gives a face under it promises not to stand on their own rights to it as far as the use needs it. They have
+[terms of their own](licenses/LIKENESS.md).
 
 **Not used, and why:** *GPL* leaves the server gap open. *LGPL* does what the MPL does, with more rules about linking. *CC BY* asks for the name only, and a changed
 version may be closed: it is there for what Calder agrees to. *CC BY-NC* keeps out people who earn a living. *Source-available licenses* are no open source, and few
