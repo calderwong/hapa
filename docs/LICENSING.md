@@ -82,6 +82,11 @@ always fine. Avatars and their media may be used in many applications, "just wit
 under CC BY-SA, for whoever gives a face under it promises not to stand on their own rights to it as far as the use needs it. They have
 [terms of their own](licenses/LIKENESS.md).
 
+**A life has no license, for nobody owns it.** An Avatar that has learned, chosen and remembered for long enough is no longer the hero it began as. Calder, December 30, 2026:
+"I don't want to create a slave trade, but a pokemon opt-in type thing where we're all each other's pokemon--humans and ais, same but different, with no slavery". What such an
+Avatar gives out as a Card lies on the shelf *Words*, like everything else that is written. The whole of it, its memory, its grown kit and its history, lies on no shelf and is not
+sold by anybody. Another game may take it in as a guest, when it says yes itself: [Guest right](licenses/GUEST_RIGHT.md), a draft.
+
 **Not used, and why:** *GPL* leaves the server gap open. *LGPL* does what the MPL does, with more rules about linking. *CC BY* asks for the name only, and a changed
 version may be closed: it is there for what Calder agrees to. *CC BY-NC* keeps out people who earn a living. *Source-available licenses* are no open source, and few
 people contribute to them. *CC0 and the Unlicense* give the credit away.

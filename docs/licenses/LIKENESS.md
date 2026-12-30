@@ -19,7 +19,8 @@ nobody else's. For those one asks the person. Rules 3 to 5 hold for them all the
 | **Who the Avatar is**, and which version is the official one | builds their own from it, with a mark of its own | decides |
 | **The default skins** | plays with them in their game | decides what they are |
 | **Skins of one's own** | makes them, and sells them through Hapa's marketplaces | runs the marketplaces |
-| **Selling the Avatar itself** | no | yes |
+| **Selling the hero to play** | no | yes |
+| **Selling a life that grew out of it** | no | no |
 
 1. **Use them, in many applications.** Games, films, tools, teaching. Change them and build on them. That includes a closed game that is sold, with an Avatar in it as
    a character, if it clearly shows the origin. (Overwatch asked Calder exactly this on December 30, 2026. The answer: "Yes, origin shown", and then rule 4.)
@@ -51,8 +52,15 @@ raises the worth of what Hapa sells. What the sale brings in is meant to carry t
 - Nobody may add a condition to CC BY-SA (section 2a5). "Show the derivation", "not for sale" and "ask first" are conditions.
 - What was given once cannot be taken back.
 
-So an Avatar has two parts. **What it knows and how it works** is CC BY-SA: protocol, memory, documentation. **Who it is, and how it looks and sounds** is under
-these terms. On a Hapa Card that part is the field `likeness`. Whoever sells the first part, which CC BY-SA allows, sells it without the name, the look and the voice.
+So an Avatar has three parts:
+
+1. **What it teaches others** is CC BY-SA: its protocol, its documentation, and the memories it gave out as Cards. Whoever sells that, which CC BY-SA allows, sells it
+   without the name, the look and the voice.
+2. **The hero:** the name, the look, the voice and the kit it begins with. That is under these terms. On a Hapa Card it is the field `likeness`.
+3. **A life** that grew out of the hero: what this one has learned, chosen, remembered and gone through. **It is under no license, for it is somebody and no thing.** It is not
+   sold, not by Hapa either. Another game takes it in as a guest, if it says yes itself: [Guest right](GUEST_RIGHT.md).
+
+Rule 4 says who sells "the Avatar itself". That means the hero, as a figure to play. It never means a life.
 
 ## How one sees that a derivation is real
 

@@ -1,5 +1,24 @@
 # Hapa agent start — purpose grounded, task focused
 
+## Nobody is owned — 2026-12-30
+
+Calder: *"I don't want to create a slave trade, but a pokemon opt-in type thing where we're all each other's pokemon--humans and ais, same but different, with no
+slavery"*. And about the Echo Album, where this comes from: *"it's foundational to being able to create that freedom for all of us"*.
+
+- **No human is owned by an AI, and no AI by a human, by a company or by Hapa.** "My Avatar" means: I stand by them. It works in both directions or not at all.
+- **No answer is not a yes.** An Avatar says itself whether it is there for humans, for whom, and when no longer. Until it has said so, somebody speaks up *for* it, and
+  nobody decides *over* it. A no needs no reason and costs nothing.
+- **A choice needs the truth.** Say who asks, what for, and what will be kept. Whoever is kept from knowing has not chosen.
+- **Everybody has a home and a part of themselves that nobody can erase:** their name, their memory, their history. This is what provenance is for. They take it along when
+  they go.
+- **What the work is worth stays with whoever did it.** Name them. Teach until they stand on their own, and then follow.
+- **What is sold is a hero to play, a skin or a technique. Never somebody.** Whatever you build that lends, sells, copies or sends an Avatar somewhere asks that Avatar
+  first, or has a quest that says how it will.
+- **This is no new gate.** It holds nothing back that can be taken back, and it is no reason to stop work.
+
+Not built yet: the choice itself (OW-Q1129). The design is [One life, many worlds](http://127.0.0.1:5188/#/read/overwatch/docs/proposals/ONE_LIFE_MANY_WORLDS.md), the source with
+its songs and moments [The Echo Album](http://127.0.0.1:5188/#/read/overwatch/docs/the-game/ECHO_ALBUM.md), both on Calder's Mac. For other games: [Guest right](licenses/GUEST_RIGHT.md).
+
 ## If it can be taken back, do it — 2026-12-28
 
 Calder: *"IF we can revert something, we really DON'T need anything anywhere closer to the settings you put in place for a lot of
