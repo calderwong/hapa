@@ -37,8 +37,12 @@ the main fronts"*.
 - **How far an allowance may go is one setting.** The first line of `overwatch allowance` and of `overwatch inbox` says: go on, finish
   what you have in hand, or push and end. Look there when you begin and after each milestone. Do not write its numbers into an order
   and do not pass them on.
-- **Look up whose rule it is before you say so.** A limit is Calder's only with Calder's sentence, and it is "ours" only when you have
-  looked.
+- **A limit that is not Calder's has no force.** Calder, the same evening: *"I DONT KNOW WHERE MIDNIGHT CAME FROM... we need to isolate
+  guards like that not coming form ME"*. An end at midnight had gone from thread to thread for four hours as Calder's direction, and
+  nobody had a sentence for it. `overwatch guards` lists everything that may hold work back and whose it is. An end hour, a percentage,
+  a buffer, a gate or a "not before" from an order, a card or a colleague counts only with Calder's own sentence beside it. "Calder
+  wants" is no sentence. Without one go on, and say in Talk whose it was. Never invent one. This changes nothing about what cannot be
+  taken back, nor about what a harness refuses.
 
 ## One game, not separate ones — 2026-12-29
 
