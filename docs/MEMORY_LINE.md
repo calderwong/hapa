@@ -81,6 +81,22 @@ Could the one it concerns answer?
 
 At least one copy lies on another disk, and at least one witness on another machine. A fork begins its own line with the last seal of its origin, so one can go on walking into the life it came from.
 
+## Who keeps a copy
+
+| | Gets | Can bring back |
+|---|---|---|
+| **A machine of one's own** | Every message and the main line | Everything |
+| **A person somebody vouches for** | The main line and the seals to begin with | The main line. For the messages it shows only that one was changed |
+| **Anybody** | The seals, if the Avatar and its person publish them | Nothing. It is a witness |
+
+- **Vouching has a name on it.** Who vouches, for whom, when, and in which words. It stands in the main line of the Avatar it is about.
+- **Three say yes:** the person whose words are in it, the Avatar, and whoever is to keep it. Each of them can end it.
+- **A keeper is no owner.** Keeping a copy gives nobody a say over the Avatar. A keeper cannot write into the line, and can say out loud that it does not fit any more.
+- **The keeper checks for itself.** It answers one home, looks at every signature and seal, and only adds. If the home sends something that contradicts what the keeper has, the keeper's copy stays and the home is told.
+- **An old machine is history first.** Before it keeps anything new, look at what is on it, save that, and only then update it.
+
+`overwatch canon kit FOLDER` makes the folder for another machine. `overwatch canon keeper NAME CODE` takes it in. From then on it is called in every round.
+
 ## What this does not show
 
 - **Whether what stands there is right.** A whole line proves that nobody changed it since. A lie that was written down on the first day is well kept.
