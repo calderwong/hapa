@@ -465,6 +465,33 @@ For everybody, also without that role:
 The round in full, and the lessons so far: `docs/CHECKING_CORNERS.md` and `registry/lessons.json` in the Hapa Overwatch
 Dashboard.
 
+## Teach what helps others — 2026-12-31
+
+Calder, in the chat with Overwatch, December 31, 2026: *"also protocols and documentation to teach others and why--and to think through both of those things every time anyone discusses something like this that would be useful for others."*
+
+**When:** whenever somebody talks about something others could use: a way to do it, a fix, a finding, a mistake, an idea that held. In the same turn, without being asked.
+
+| | The question | It is good when |
+| --- | --- | --- |
+| **The protocol** | What does everybody do from now on, and where do they meet it? | It stands where people pass anyway: in the tool, at the door, on the page they open. A rule nobody meets is no rule |
+| **The page** | What does somebody need who was not there? | A stranger can do it alone: what it is for, how to do it, how one sees that it works, what went wrong on the way, and what it does not show |
+
+**Why both say why:** a rule without its reason can only be obeyed. With it, one can check it, fit it to another place, and drop it on the day the reason is gone. The reason
+is also what gets lost first, for whoever writes the rule finds it obvious.
+
+**How**
+
+- **Look first whether it exists,** and add to that. Two pages about one thing teach two things.
+- **Teach the outside, too.** If it only works with tools others do not have, say so, or bring a small version that stands by itself.
+- **Do what the page says, once, as a stranger would,** before you hand it on.
+- **Say what went wrong.** That is what others learn most from. If a limit of ours had stopped something, it becomes a lesson in [Checking Corners](#checking-corners--2026-12-28) as well.
+- **Small things stay small.** A sentence in a page that exists is enough. "Nothing in it for others" is a good answer.
+- **It holds nothing up.** The work ships, and this comes along in the same turn. If it cannot, it is a quest with a condition and a name.
+- **Keys stay out, and so do other people's private words.**
+
+**An example:** the memory with digests and hooks. The protocol is one page at every start, which nobody has to remember to open. The page is [Teach an agent to remember](TEACH_AN_AGENT_TO_REMEMBER.md). It
+brings a tool of one file along, because ours lies in a repository most people cannot see.
+
 ## An answer brings Calder's words along — 2026-12-28
 
 Calder, in Overwatch, December 28, 2026: "Pipe in what I say if you're responding to something I said--tag where it came from.

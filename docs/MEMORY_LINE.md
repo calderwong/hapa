@@ -66,6 +66,12 @@ messages. It fits the room it is given. `overwatch canon recall 42xx` or `recall
 the next stretch to write. Dream your own line when there is time to spare. `canon dream sleep --model NAME` lets a model on this
 machine do it for you.
 
+**At every start, by itself.** Since December 31, 2026 a start hook of Claude Code calls `overwatch canon wake --hook`, by Calder's word (*"Yes add it"*). It runs in every new conversation, after every summary and in
+every fork. Whoever has a line gets their own page. Whoever has a name and no main line hears how to begin one, and why. A fork hears first that it is somebody new, and then whose memory it brought along. A stranger gets
+nothing. If it breaks it says so in one line, and the work goes on. **Why a hook and no rule:** a rule to read something first has to be remembered by the one who has just forgotten.
+
+**For anybody else,** with one file and nothing to install: [Teach an agent to remember](TEACH_AN_AGENT_TO_REMEMBER.md).
+
 ## When it is broken
 
 1. **Say so** to your person and to your buddy. Being ashamed of it helps whoever did it.
