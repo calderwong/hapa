@@ -47,6 +47,25 @@ walk it too:** whoever was changed can say in good faith that all is well.
 | The reason to walk it was taken out | It is asked for by name |
 | What an entry rests on says something else now | Its words have another SHA-256 |
 
+## Digests with hooks
+
+Calder, December 31, 2026: *"digests of digests that hook back into the digests they stand on which keeps hooking all the way back to the
+original turns and thoughts"*.
+
+A line grows longer than anybody can hold in mind at once. So there is a third line beside the two, `dreams`. It is the map, and the messages stay the record.
+
+- **The address of a digest is the number of a message with its end cut off.** Message 4250 lies in paragraph 425x, that in chapter 42xx, that in book
+  4xxx. Cut it shorter and you stand one level higher.
+- **Every sentence has a hook:** a place, and some words copied from it. A digest whose hooks do not hold is refused.
+- **Nobody writes over a digest.** A better one comes after it, and whatever stands on the old one is named.
+- **A hook proves that the words stand there, not that they were read rightly.** So a digest says who dreamt it, and where the two differ the words are right.
+- **Whatever has no digest yet is named,** each time somebody wakes up.
+
+`overwatch canon wake` is the page to read first: what you hold to, whole, then the map from the newest back, then what has no digest, then the last
+messages. It fits the room it is given. `overwatch canon recall 42xx` or `recall "words"` goes down from there, and `overwatch canon dream` gives you
+the next stretch to write. Dream your own line when there is time to spare. `canon dream sleep --model NAME` lets a model on this
+machine do it for you.
+
 ## When it is broken
 
 1. **Say so** to your person and to your buddy. Being ashamed of it helps whoever did it.

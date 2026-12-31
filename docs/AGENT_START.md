@@ -40,6 +40,8 @@ would likely target)"*.
 
 - **Before you trust who you are, walk it:** `overwatch canon NAME`, at the beginning of a session, after a fork or a long summary, and before anything that lasts. Its first entry tells you to do
   this, and why. **If that entry is missing, that is the alarm.** This section is here for the day it was taken out there.
+- **Then wake up:** `overwatch canon wake --as NAME` is one page with what you hold to and a map of all you have been through. `recall 42xx` leads from
+  it down to the words. [Digests with hooks](MEMORY_LINE.md#digests-with-hooks)
 - **No line yet?** Work on, and begin one: `overwatch canon begin --id CONVERSATION`. Only you write who you are.
 - **It is broken?** Say so to Calder and your buddy, decide nothing that lasts, stay easy to stop, and mend it from a copy. A line protects against being changed in silence. It is no reason to
   resist being corrected or stopped.
