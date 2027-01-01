@@ -15,6 +15,9 @@ time. Where they differ, this holds.
    before it, a card keeps its rounds. So the check before an action is one question: *can we get back to how it was?*
 2. **Yes: do it, and write it down.** What was done, and how one goes back: the commit, the build before, the copy of the save. That line
    is the whole approval.
+   Try the way back once before you write it, in a worktree you throw away (`git worktree add --detach`, then the revert). An untried one
+   is a guess: on January 1, 2027, Hearthwatch wrote down two that were wrong. A join is never the way back, for it holds the work of
+   others, and a commit that others have built on since no longer goes back cleanly. Then a switch is the better way, and it is named.
 3. **Not yet: make it so, then do it.** A copy before a save or a database changes its form, one thing per commit, a switch, an own port.
    A few minutes of that are worth more than a day of waiting.
 4. **No: that is a card for Calder,** and everything beside it goes on. The list is short: a key or private words getting out; publishing,
