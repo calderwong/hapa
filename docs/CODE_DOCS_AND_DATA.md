@@ -83,6 +83,10 @@ never pushed as it is: once its present content is out (point 6), what comes aft
 two lines that both went on, is listed for whoever works on that node, and not for Calder. `overwatch sync join FOLDER` puts them
 together without touching anybody's open files.
 
+**A branch goes home under its own name.** Work on `NAME/what` is pushed as `NAME/what`, even if the branch was made from
+`origin/main` and follows it. Into the main line comes only what somebody joins. Why: on January 1, 2027 three trials reached
+a main line because their branch followed it. So trying something out on a branch is safe, and it is still saved on GitHub.
+
 It is the net below you, not your way of pushing: push when you commit.
 
 ## Calder's words
