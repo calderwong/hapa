@@ -43,3 +43,11 @@ test('pictures and music beside code are CC BY-SA and not under the license of t
   for (const shelf of ['prototype', 'engine', 'connector', 'orchestration']) assert.match(notice(card({ name: 'A', shelf })), /Pictures, films, music, models, texts and data`: CC-BY-SA-4\.0/);
   assert.doesNotMatch(notice(card({ name: 'A', shelf: 'words' })), /Under another license/);
 });
+test('what people wrote by hand into NOTICE.md stays, letter by letter, and whatever leaves is named', (t) => {
+  const d = repo(t); put(d, 'engine', { name: 'Thing' }); const theirs = '## Somebody else\'s model\n\n`model/` is derived from their weights, Apache License 2.0.\nKeep this notice.';
+  writeFileSync(join(d, 'NOTICE.md'), `${at(d, 'NOTICE.md').trimEnd()}\n\n${theirs}\n`); assert.ok(!check(d).missing.some((x) => x.startsWith('NOTICE.md')), 'a section by hand is no contradiction to the Card');
+  const c = JSON.parse(at(d, '.hapa/credit.json')); c.made = [{ who: 'Plumbwatch', did: 'Found it' }]; writeFileSync(join(d, '.hapa/credit.json'), JSON.stringify(c)); assert.ok(check(d).missing.some((x) => x.startsWith('NOTICE.md')));
+  const r = JSON.parse(execFileSync(process.execPath, [tool, 'notice', '--dir', d, '--json'], { encoding: 'utf8' })); assert.equal(r.kept, 1); assert.deepEqual(r.gone, []); assert.ok(at(d, 'NOTICE.md').endsWith(`${theirs}\n`)); assert.match(at(d, 'NOTICE.md'), /\*\*Plumbwatch\*\*: Found it/);
+  put(d, 'engine'); assert.ok(at(d, 'NOTICE.md').includes(theirs)); assert.ok(!check(d).missing.some((x) => x.startsWith('NOTICE.md')));
+  writeFileSync(join(d, 'NOTICE.md'), at(d, 'NOTICE.md').replace('## Who made it\n\n', '## Who made it\n\n- A line nobody put into the Card\n')); const s = JSON.parse(execFileSync(process.execPath, [tool, 'notice', '--dir', d, '--json'], { encoding: 'utf8' })); assert.deepEqual(s.gone, ['- A line nobody put into the Card']);
+});

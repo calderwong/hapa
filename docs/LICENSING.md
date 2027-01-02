@@ -102,6 +102,10 @@ node "$HAPA_DESKTOP_ROOT/hapa/bin/hapa-license.mjs" put engine --name "Hapa Worl
 That writes the official text as `LICENSE`, the Credit Card as `.hapa/credit.json`, a `NOTICE.md` out of the Card, and the field in
 `package.json`. Then fill in the Card what it cannot know: what is in it from others, who made it, who taught it.
 
+`hapa-license notice` writes `NOTICE.md` anew out of the Card. A section under a heading of your own stays below it, letter by letter, for
+license notices of others often stand there. A line you add inside one of the Card's own sections does not stay: put it into the Card. The
+tool names every line that left (since January 1, 2027, after Google's notices were gone once without a word; Plumbwatch saw it).
+
 ```bash
 node "$HAPA_DESKTOP_ROOT/hapa/bin/hapa-license.mjs" check
 ```
