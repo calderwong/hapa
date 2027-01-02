@@ -364,6 +364,10 @@ for me unless it is IN that queue. One place for that stuff."
 - A decision only Calder can make is a question in “Waits for you”: `overwatch playtest question "TITLE" …`, with two to
   four answers, the one you recommend, what waits for it, and the worst that could happen.
 - A question in a chat, a quest, a conversation or a document is no question to Calder, and nothing may wait for it.
+- Talk does not count as asking. Since January 1, 2027 a question there that names Calder, or nobody, goes to Overwatch to
+  sort. Calder that day: “I just need to know if I'm blocking something”. Talk had shown 36 questions, and none of them was.
+- So a card puts the facts or the picture in front, asks one thing, has your pick first and names what stands still until the
+  answer. If nothing stands still, it is no card: name the Agent who can answer, or decide it and say so.
 - Everything else whoever works on it decides, says so, and goes on. First look whether Calder's own words answer it already.
 - Only what cannot be taken back needs a yes: **If it can be taken back, do it**, at the top of this page. “May I merge this?” is never a card.
 
