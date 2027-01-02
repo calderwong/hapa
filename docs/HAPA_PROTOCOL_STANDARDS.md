@@ -458,6 +458,17 @@ So: a feature begins on the newest main line and is joined with it again before 
 that somebody can read, and the reason runs out after three days; and only a question card in “Waits for you” may hold work
 up. `overwatch quest ID stuck` refuses to wait for Calder without the number of such a card.
 
+**Nobody waits unseen — 2027-01-01.** Calder: “think how we can avoid individual threads waiting on approvals from me that aren't clear in your
+thread or the UI in overwatch”. A harness asks for a permission in the chat of whoever raised it, and nowhere else. That evening six helpers
+for the cabin stood still for 54 minutes behind such a prompt, and it was seen by chance. Two halves, and it takes both:
+
+- **Whoever works** chooses ways that raise no prompt. Is there none, they say first where it is seen what they will ask and why, go on with
+  other work, and raise it last. A question at the end of a turn about something that can be taken back is no question: it is done. What was
+  denied is never done another way, neither by somebody else nor in smaller steps.
+- **Overwatch** reads from the records of the harness who stands still, since when and what they ask, and puts it on top of “Waits for you”
+  with a recommendation and a way into that chat: `overwatch standing`. The press is Calder's alone. What it cannot see is said there too:
+  sessions in the cloud, helpers inside a thread, and tools that leave no mark when they begin.
+
 ## Checking Corners — 2026-12-28
 
 Calder: *"analyze state and make sure anything that needs to be checked to move forward gets checked and actioned before
@@ -632,6 +643,17 @@ in Overwatch's UI that tracks back to the creator and lives in the playtesting q
 instances of the game are running and have clean up steps so I don't keep opening new instances of dev things that stick around
 and eat the GPU and not know about them later”. Quest OW-Q301. How to avoid opening too much in the first place:
 **Repetition and human-screen safety — 2026-11-06**, above.
+7. **A card is never older than its page — 2027-01-01.** Calder: “if they can be combined, or if there is a new version, they should try to get me
+   test scripts with the latest so I'm not working off work that is already old by the time i get to it”. Why: a page moves on several times an
+   hour, and its card does not. Calder then tests steps nobody stands behind any more, and the answer is about something that is gone.
+   Whoever lands something that names a waiting card or its quest goes through the steps again on the newest page, in the same turn:
+   `playtest PT-3 still "what you looked at"`, `fix --try …` or `gone "why"`. `playtest behind` lists the cards that lag, and the inbox tells their
+   maker. A card that lags waits behind the others. A card Calder has open stays as it is until it is answered.
+8. **One page, one go.** Cards that open the same page are gone through one after the other while the page stays open, each with its own answer, so
+   every maker knows where they stand. So open the page itself at the right place, and not a copy of your own.
+9. **Look with a hand on the mouse.** Red stayed away for Calder on three cards that day and left two bare eyes. Every check of ours had said that he
+   came: none had ever moved a mouse while he loaded, and that was what ended him. `playtest loads` opens the waiting cards the way Calder
+   does and keeps a picture of each. Look at the pictures too. What a check does not do that a person always does belongs into the check.
 
 ## A card named to Calder is a link — 2026-12-25
 

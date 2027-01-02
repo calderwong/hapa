@@ -369,6 +369,11 @@ for me unless it is IN that queue. One place for that stuff."
 - So a card puts the facts or the picture in front, asks one thing, has your pick first and names what stands still until the
   answer. If nothing stands still, it is no card: name the Agent who can answer, or decide it and say so.
 - Everything else whoever works on it decides, says so, and goes on. First look whether Calder's own words answer it already.
+- **A permission prompt in your own chat is seen by nobody.** Calder, January 1, 2027: “think how we can avoid individual threads waiting
+  on approvals from me that aren't clear in your thread or the UI in overwatch”. That evening a whole piece of work stood still for 54
+  minutes behind one. So choose a way that raises none: a tool you may use already, a Sonnet helper through the Agent tool. If only a
+  prompt will do (a workflow, plan mode, something not allowed yet), say so first where it is seen, go on with other work, and raise it
+  last. What was denied is never done another way. Overwatch puts whoever stands still on top of “Waits for you”: `overwatch standing`.
 - Only what cannot be taken back needs a yes: **If it can be taken back, do it**, at the top of this page. “May I merge this?” is never a card.
 
 ## An answer brings Calder's words along — 2026-12-28
@@ -404,6 +409,14 @@ A hidden window goes through the line for the graphics chip: `overwatch chip run
 Calder's hand on a game goes first, for two minutes at most.
 A window that is only open stops nobody.
 The rule: Hapa Protocol Standards, same heading.
+
+**A card is never older than its page, and it opens in Calder's hand — 2027-01-01.** Calder: “if they can be combined, or if there is a new
+version, they should try to get me test scripts with the latest so I'm not working off work that is already old by the time i get to it”.
+- You landed something that names a waiting card or its quest: go through its steps on the newest page in the same turn. Then
+  `overwatch playtest PT-n still "WHAT YOU LOOKED AT"`, `fix --try …`, or `gone "why"`. Your inbox says which of yours lag, `overwatch playtest behind` all.
+- Open the page your card opens, and not one of your own beside it. Cards of one page are gone through in one go, each with its own answer.
+- **Look with a hand on the mouse**: `overwatch playtest loads PT-n --as you`. Red stayed away for Calder on three cards, and every check had
+  said that he came, because none of them had ever moved one. Calder does nothing but that.
 
 ## A card named to Calder is a link — 2026-12-25
 
