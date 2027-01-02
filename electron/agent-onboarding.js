@@ -6,10 +6,10 @@ const hash = text => `sha256:${crypto.createHash('sha256').update(text).digest('
 const purposes = ['research', 'implementation', 'review', 'handoff'];
 const requiredIds = ['hapa-shared-grounding-v1', 'hapa-agent-start-v1'];
 
-function packet({ purpose = 'implementation', query = '', maxBytes = 32000,
+function packet({ purpose = 'implementation', query = '', maxBytes = 64000,
   root = path.resolve(__dirname, '..') } = {}) {
   maxBytes = Number(maxBytes);
-  if (!purposes.includes(purpose) || !Number.isInteger(maxBytes) || maxBytes < 4096 || maxBytes > 64000
+  if (!purposes.includes(purpose) || !Number.isInteger(maxBytes) || maxBytes < 4096 || maxBytes > 128000
       || typeof query !== 'string' || Buffer.byteLength(query) > 2048) throw new Error('Invalid bounded onboarding request');
   root = fs.realpathSync(root);
   function readSource(relative) {

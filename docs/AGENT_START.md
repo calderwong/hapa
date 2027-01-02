@@ -270,7 +270,7 @@ In full: [inception](AGENT_ONBOARDING.md#delivery-focused-context-inception--202
   freshness and scoped indexing.
 
 `node bin/hapa-node-space.js onboard --purpose implementation --query 'task'
---max-bytes 32000` returns a whole-document orientation packet with revisions,
+--max-bytes 64000` returns a whole-document orientation packet with revisions,
 omissions and exact serialized byte cost. It does **not** retrieve private
 memories, prove current gates, or certify task readiness. Follow owner retrieval
 for evidence. Required instructions never become optional to meet a budget.

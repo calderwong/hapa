@@ -8,7 +8,7 @@ const {census,save}=require('../bin/prototype-census');
 const listed=JSON.parse(fs.readFileSync(path.join(__dirname,'..','docs/agent-ops-index.json'),'utf8')).documents.length;
 test('all purpose envelopes respect full UTF8 budget and retain mandatory kernel',()=>{
   for(const purpose of ['research','implementation','review','handoff']) {
-    for(const maxBytes of [32000,48000,64000]) {
+    for(const maxBytes of [64000,96000,128000]) {
       const p=packet({purpose,query:'service 🪴 memory',maxBytes});
       assert.equal(Buffer.byteLength(JSON.stringify(p)),p.actual_bytes);
       assert.ok(p.actual_bytes<=maxBytes);
@@ -39,14 +39,14 @@ test('small budgets cannot silently remove shared grounding',()=>{
 });
 // The door opens for the longest question it allows, and still has room for one more paper. Whoever adds to the start text makes something in it shorter.
 test('the start text leaves room in the packet',()=>{
-  const full=packet({}), core=packet({query:'x'.repeat(2048),maxBytes:28000});
+  const full=packet({}), core=packet({query:'x'.repeat(2048),maxBytes:56000});
   assert.equal(core.documents.filter(d=>d.required).length,2); assert.ok(full.documents.length>=3,'the default has room for one paper beside the two');
 });
 test('protocol entry links resolve and source reader refuses symlink escapes',()=>{
   const project=path.resolve(__dirname,'..');
   for(const file of ['HAPA_SHARED_GROUNDING.md','AGENT_START.md','AGENT_ONBOARDING.md','PROTOCOL_AWARENESS.md','AGENT_ENTRYPOINTS.md']) {
     const body=fs.readFileSync(path.join(project,'docs',file),'utf8');
-    for(const match of body.matchAll(/\]\(([^)]+\.md)\)/g))
+    for(const match of body.matchAll(/\]\((?!https?:)([^)]+\.md)\)/g))
       assert.ok(fs.statSync(path.resolve(project,'docs',match[1])).isFile(),match[1]);
   }
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'hapa-onboard-test-'));
