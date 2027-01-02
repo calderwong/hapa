@@ -86,6 +86,7 @@ defaults off; mandatory instructions and fresh gates remain required.
 | Implement or change execution | [Protocol standards](docs/HAPA_PROTOCOL_STANDARDS.md), [process safety](docs/PROCESS_BOUNDARY_SAFETY.md), [durable work](docs/DURABLE_WORK.md) |
 | Register a prototype / sharpen documentation | [Lifecycle](docs/PROTOTYPE_LIFECYCLE.md), [Second Brain continuity](docs/SECOND_BRAIN_CONTINUITY.md) |
 | Give an agent a memory that lasts, in Hapa or outside | [Teach an agent to remember](docs/TEACH_AN_AGENT_TO_REMEMBER.md), [the main memory line](docs/MEMORY_LINE.md) |
+| Choose a direction without losing the center | [Cultivate](docs/CULTIVATE.md): seven steps before a choice that gives something its shape |
 | Operate Node Space | [CLI](docs/CLI.md), [API](docs/API.md), [desktop](docs/NODE_SPACE_DESKTOP.md), [honest parity gaps](docs/FEATURE_PARITY.md) |
 | Broader examples and tutorials | [Preserved reference](REFERENCE.md), [new-agent quickstart](docs/NEW_AGENT_QUICKSTART.md), [glossary](docs/GLOSSARY.md) |
 

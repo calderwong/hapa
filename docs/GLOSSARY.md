@@ -118,7 +118,7 @@ The idea that songs and music function as compressed emotional or narrative memo
 A small file that brings a whole state back: a conversation, a project, or somebody with a call-sign. The test: could both of us get back from this alone? Also a place where people and agents sit down and leave something for each other. Three Campfires make a hot tub, three hot tubs a Carrack. All of them: `overwatch campfires`, or the place Campfires in the Hapa Overwatch Dashboard. Not the same as Hapa-Campfire, the fire one can watch.
 
 **To cultivate**
-To gather what happened, distill it, put things side by side, keep some, turn some down, add what is new, and lose nothing. Calder also says: consolidate our gains. What remains of it is a Campfire. The Suite below is one tool with that name.
+To gather what happened, distill it, put things side by side, keep some, turn some down, add what is new, and lose nothing. Calder also says: consolidate our gains. What remains of it is a Campfire. Since January 1, 2027 it is also seven steps before a choice that gives something its shape: [Cultivate](CULTIVATE.md). The Suite below is one tool with that name.
 
 **Cultivation (Cultivation Suite / Mechanics)**
 The growth, need-minting, evolution, and long-term persistence systems for cards, agents, worlds, and the ecosystem itself. Still heavily in prototype/exploration (see `hapa-cultivation-suite`).

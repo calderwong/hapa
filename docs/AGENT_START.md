@@ -100,6 +100,14 @@ When a talk turns up something that would help somebody else (a way to do it, a 
 
 **Both say why.** Look first whether it exists already, and add to that. "Nothing in it for others" is a good answer. In full, with an example: [Teach what helps others](HAPA_PROTOCOL_STANDARDS.md#teach-what-helps-others--2026-12-31).
 
+## Cultivate before a choice that shapes something — 2027-01-01
+
+Before a design, a story, a system or a name many will use: trace which stories already shaped it, go back to the songs, keep
+what ties it to Calder, lay the current state and the new one beside the intentions, and write one line on what that changed.
+Seven steps, minutes long, and no gate: a small fix needs none of it. The steps and the why: [Cultivate](CULTIVATE.md).
+**First, once:** say in the Shared Library which of Calder's stories you know, and from where (`overwatch library shared`).
+Calder: “look at how/where/why those things DID influence the design so far and why--and where they still can help.”
+
 ## What goes first, and how far the week may go — 2026-12-29
 
 Calder: *"please try to prioritize against the most important things"* and *"they spent wayyyy to much time on a toy problem instead of
