@@ -417,6 +417,9 @@ version, they should try to get me test scripts with the latest so I'm not worki
 - Open the page your card opens, and not one of your own beside it. Cards of one page are gone through in one go, each with its own answer.
 - **Look with a hand on the mouse**: `overwatch playtest loads PT-n --as you`. Red stayed away for Calder on three cards, and every check had
   said that he came, because none of them had ever moved one. Calder does nothing but that.
+- **Give each step its OK**: `--try "WORDS" --do "press Whole; press Walks"`. Calder presses OK, and the page sets itself up and shows what you mean.
+  On a waiting card: `overwatch playtest PT-n fix --do "…"`. What a page can be told: `overwatch script names URL`. Try it: `overwatch script try URL "…"`.
+  Camera and light are in it too, so a film is written the same way.
 
 ## A card named to Calder is a link — 2026-12-25
 

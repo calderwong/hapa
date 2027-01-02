@@ -654,6 +654,14 @@ and eat the GPU and not know about them later”. Quest OW-Q301. How to avoid op
 9. **Look with a hand on the mouse.** Red stayed away for Calder on three cards that day and left two bare eyes. Every check of ours had said that he
    came: none had ever moved a mouse while he loaded, and that was what ended him. `playtest loads` opens the waiting cards the way Calder
    does and keeps a picture of each. Look at the pictures too. What a check does not do that a person always does belongs into the check.
+10. **A step shows itself.** Calder, January 1, 2027: “these "Try this" instructions should have a "OK" button that tweaks all the settings to show me
+   exactly what it means. Small investment now, huge time and comms saving immediatly moving forward.” Why: a step in words has to be understood,
+   found and set by hand, and two people rarely set it the same. So give each `--try` a `--do` in the words of the page's own buttons:
+   `--try "Press Walks and look from his left" --do "press Whole; press Left side; press Walks"`. Each script stands alone and begins with a known
+   state, for the third OK may be pressed first. It ends on what is to be judged. What only a hand can do stays in the words, and the script brings
+   everything up to there (`--do -` if there is nothing to bring). `script names URL` lists what a page can be told, `script try URL "…"` plays it,
+   `playtest loads` plays all of them. Words and script say the same. Whoever renames a button looks for the scripts that name it. Films use the
+   same lines, with camera and light in them: one language, learned once. `overwatch script` says where it is written down. Quest OW-Q1298.
 
 ## A card named to Calder is a link — 2026-12-25
 
